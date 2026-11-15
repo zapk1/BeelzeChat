@@ -3695,7 +3695,7 @@ form input[type="text"] {
             top: 50%; 
             left: 50%; 
             transform: translate(-50%, -50%); 
-            z-index: 300000; 
+            z-index: 2147483000; 
             display: flex; 
             flex-direction: column; 
             gap: 12px; 
@@ -4081,6 +4081,43 @@ form input[type="text"] {
     </style>
 </head>
 <body>
+
+<!-- LOCK HOLD — opaque from the very first frame for a remembered Connection / Rich account,
+     so app content can never be seen before the lock state is known -->
+<div id="bzLockHold" style="display:none;pointer-events:none;position:fixed;inset:0;z-index:9999996;background:#e8eaf6;align-items:center;justify-content:center;padding:24px;">
+  <div style="background:#fff;border-radius:24px;padding:28px 24px;width:300px;text-align:center;box-shadow:0 20px 60px rgba(63,81,181,0.25);">
+    <div style="position:relative;width:60px;height:60px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;">
+      <i data-lucide="message-circle" style="position:absolute;top:0;left:0;width:60px;height:60px;color:#0f172a;stroke-width:1.5;"></i>
+      <i data-lucide="crown" style="position:relative;width:30px;height:30px;color:#0f172a;stroke-width:1.5;z-index:2;"></i>
+    </div>
+    <div style="font-size:19px;font-weight:800;color:#0f172a;letter-spacing:0.3px;">BeelzeChat</div>
+    <div id="bzLockHoldText" style="font-size:12.5px;color:#64748b;font-weight:600;margin-top:6px;">Checking your account…</div>
+  </div>
+</div>
+<script>
+/* Shown on the FIRST frame for a remembered Connection / Rich account — before the app
+   paints — and taken down only once Firestore says the account is NOT locked (or the
+   Pay R1,000 signal is already on screen). No content can be seen before that answer. */
+(function () {
+  try {
+    var u = JSON.parse(localStorage.getItem('sxchatUser') || 'null');
+    var isConn = u && u.id && (u.accountType === 'connection' || u.accountType === 'rich' || u.connectionAccount === true || u.connectionFee === 1000);
+    if (!isConn) return;
+    var h = document.getElementById('bzLockHold');
+    if (!h) return;
+    h.style.display = 'flex';
+    window._bzHoldOn = true;
+    if (u.connectionLocked === true) document.getElementById('bzLockHoldText').textContent = 'This account is locked — opening your payment screen…';
+    /* safety: if the check can never answer, do not trap the app behind the cover */
+    setTimeout(function () {
+      if (window._bzHoldOn && !document.getElementById('bzConnPay')) {
+        h.style.display = 'none';
+        window._bzHoldOn = false;
+      }
+    }, 9000);
+  } catch (e) {}
+})();
+</script>
 
 <div id="toastContainer" class="toast-container"></div>
 
@@ -6472,11 +6509,13 @@ function showLoadingScreen(force) {
     if (window._loadingIv) clearInterval(window._loadingIv);
     // 100% is ONLY ever written by finishLoading(). Here the bar climbs toward the
     // last REAL step (setLoadingPct) — never a random run to the end.
-    window._bzLoadCap = 5;
+    window._bzLoadCap = 95;
     let _pct = 0;
     window._loadingIv = setInterval(() => {
-        const cap = Math.max(5, Math.min(window._bzLoadCap || 90, 99));
-        if (_pct < cap) _pct = Math.min(cap, _pct + Math.max(0.4, (cap - _pct) * 0.18));
+        const cap = Math.max(5, Math.min(window._bzLoadCap || 95, 99));
+        // Count up to the cap, then keep crawling to 99 — the bar is NEVER frozen.
+        if (_pct < cap) _pct = Math.min(cap, _pct + Math.max(0.6, (cap - _pct) * 0.06));
+        else if (_pct < 99) _pct = Math.min(99, _pct + 0.04);
         const v = Math.floor(_pct);
         if (rb) rb.style.width = v + '%';
         if (rp) rp.textContent = v + '%';
@@ -6490,7 +6529,7 @@ function showLoadingScreen(force) {
 
 // Real progress report — call it at each real step of creating/loading an account.
 window.setLoadingPct = function(pct, text) {
-    window._bzLoadCap = Math.max(0, Math.min(pct, 99));
+    window._bzLoadCap = Math.max(window._bzLoadCap || 0, Math.min(pct, 99));
     if (text) { const st = document.getElementById('loadingStatusText'); if (st) st.textContent = text; }
 };
 window.loadingStep = window.setLoadingPct;
@@ -6502,9 +6541,7 @@ window.finishLoading = function() {
     const rp = document.getElementById('realLoadingPct');
     const ipb = document.getElementById('innerPhoneBar');
     const ipt = document.getElementById('innerPhonePct');
-    if (rb) rb.style.width = '100%';
-    if (rp) rp.textContent = '100%';
-    if (ipb) ipb.style.width = '100%';
+    /* never write 100% here — a loader shown later must not start already full */
     if (ipt) ipt.textContent = 'Ready!';
         // Only bring the app shell back if nothing else is open — this was what painted the
     // feed and chat list on top of an open chat.
@@ -11778,7 +11815,7 @@ window.bzShowFreeSignup = function() {
         <div style="text-align:center;padding:10px 0 16px;">
             ${bzBrandLogo(52)}
             <div style="font-weight:900;font-size:19px;color:#0f172a;margin-top:8px;">Create Connection Account</div>
-            <div style="font-size:13px;color:#64748b;">Create it now — R175 / month keeps it open</div>
+                        <div style="font-size:13px;color:#64748b;">Create it now — R1,000 / month keeps it open</div>
         </div>
         <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;">
             <input type="text" id="bzFreeName" placeholder="Full name" style="width:100%;padding:13px 14px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:15px;outline:none;box-sizing:border-box;">
@@ -11834,7 +11871,7 @@ window.bzCreateFreeAccount = async function() {
             userAgent: navigator.userAgent, googleAuth: false, richVerified: false,
             accountType: 'connection', connectionAccount: true, connectionLocked: true,
             lockAfter: Date.now() + 39000,   /* 39s grace — change 39000 to 20000 for 20 seconds */
-            connectionFee: 175, connectionPayments: {}, connectionSince: Date.now()
+            connectionFee: 1000, connectionPayments: {}, connectionSince: Date.now()
         });
         document.getElementById('bzFreeSignup')?.remove();
         showToast('success', 'Account created', 'Welcome to BeelzeChat!');        // onAuthStateChanged finishes loading the app automatically
@@ -15713,26 +15750,30 @@ setTimeout(() => {
   };
 
   /* ---- 2. PAY NOTICE: shown after signup, and when admin locks the account ---- */
-  window.bzShowPayNotice = function (locked) {
+window.bzShowPayNotice = function (locked) {
+    /* Already on screen in the same state? Leave it alone. Rebuilding it wipes the
+       button's own loading spinner and can swallow a tap that is in progress. */
+    if (document.getElementById('bzConnPay') && window._bzPayLocked === (locked === true)) return;
     var old = document.getElementById('bzConnPay'); if (old) old.remove();
     window._bzPayLocked = locked === true;
     var ov = document.createElement('div');
     ov.id = 'bzConnPay';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:9999999;background:rgba(15,23,42,0.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999997;background:#e8eaf6;display:flex;align-items:center;justify-content:center;padding:20px;';
     ov.innerHTML =
       '<div style="background:#fff;border-radius:22px;width:100%;max-width:360px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);border:1px solid ' + NAVY + ';">' +
         logo(60) +
         '<div style="font-weight:900;font-size:19px;color:' + NAVY + ';margin-top:10px;">Pay your Connection Account</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#334155;margin:14px 0 6px;text-align:left;line-height:1.5;">' +
           '<div>• This account uses our database and storage.</div>' +
-          '<div>• It connects you to the people, services and jobs you came for.</div>' +
+          '<div>• Have full access to run unlimited ads. </div>' +
+          '<div>• It connects you to the people, services and jobs .</div>' +
           '<div>• It takes a team to run and maintain it — that team gets paid.</div>' +
         '</div>' +
         '<div style="font-weight:900;font-size:26px;color:' + NAVY + ';margin:10px 0 2px;">R1,000<span style="font-size:13px;font-weight:700;color:#64748b;"> / month</span></div>' +
         '<div style="font-size:12px;color:#64748b;margin-bottom:16px;">Pay R1,000 for one month — your account unlocks as soon as payment is confirmed.</div>' +
-        '<button onclick="bzConnPay()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:' + NAVY + ';color:#fff;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:14px;cursor:pointer;"><i data-lucide="credit-card" style="width:16px;height:16px;color:#fff;stroke-width:1;"></i> Pay R175</button>' +
+        '<button onclick="bzConnPay()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:' + NAVY + ';color:#fff;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:14px;cursor:pointer;"><i data-lucide="credit-card" style="width:16px;height:16px;color:#fff;stroke-width:1;"></i> Pay R1,000</button>' +
         (locked
-          ? '<button onclick="bzConnSignOut()" style="width:100%;margin-top:8px;background:#fff;color:' + BLUE + ';border:1px solid ' + BLUE + ';border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">Sign out</button>'
+                    ? '<button id="bzConnSignOutBtn" onclick="bzConnSignOut()" style="width:100%;margin-top:8px;background:#fff;color:' + BLUE + ';border:1px solid ' + BLUE + ';border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">Sign out</button>'
           : '<button onclick="document.getElementById(\'bzConnPay\').remove();document.body.style.overflow=\'\';" style="width:100%;margin-top:8px;background:#fff;color:' + NAVY + ';border:1px solid #cbd5e1;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">Continue for now</button>') +
       '</div>';
     document.body.appendChild(ov);
@@ -15746,28 +15787,51 @@ setTimeout(() => {
     try { me = JSON.parse(localStorage.getItem('sxchatUser') || 'null'); } catch (e) {}
     if (!me || !me.id) { showToast('error', 'Not signed in', 'Sign in again to pay'); return; }
     var btn = document.querySelector('#bzConnPay button');
-    if (btn) {
-      btn.disabled = true;
-      btn.innerHTML = '<i data-lucide="loader-circle" style="width:16px;height:16px;color:#fff;animation:spin 0.8s linear infinite;"></i> Opening PayFast...';
-      if (window.lucide) lucide.createIcons();
-    }
+    var btnHtml = btn ? btn.innerHTML : '';
+    // Plain DIV spinner — lucide never replaces it, so it cannot stop spinning.
+    var spinHTML = '<div style="width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px;"></div>';
+    var resetPayBtn = function () {
+      var w = document.getElementById('bzConnPayWait'); if (w) w.remove();
+      if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; if (window.lucide) lucide.createIcons(); }
+    };
+    if (btn) { btn.disabled = true; btn.innerHTML = spinHTML + ' Opening PayFast...'; }
+    // Full-screen wait card — sits ABOVE the popup and stays until PayFast takes over,
+    // so the popup closing or rebuilding can never kill the loading state.
+    var waitOv = document.createElement('div');
+    waitOv.id = 'bzConnPayWait';
+    waitOv.style.cssText = 'position:fixed;inset:0;z-index:10000000;background:rgba(15,23,42,0.78);display:flex;align-items:center;justify-content:center;padding:24px;';
+    waitOv.innerHTML = '<div style="background:#fff;border-radius:20px;padding:26px 22px;max-width:300px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);">' +
+      '<div style="width:46px;height:46px;margin:0 auto 14px;border:4px solid #e2e8f0;border-top-color:#3F51B5;border-radius:50%;animation:spin 0.9s linear infinite;"></div>' +
+      '<div style="font-weight:800;font-size:15px;color:#0f172a;">Connecting you to PayFast…</div>' +
+      '<div id="bzConnPayWaitMsg" style="font-size:12px;color:#64748b;margin-top:6px;">Please wait — don\'t close this page.</div>' +
+    '</div>';
+    document.body.appendChild(waitOv);
     try {
       var orderRef = 'BZCONN-' + me.id.replace(/[^a-zA-Z0-9]/g, '') + '-' + Date.now();
       localStorage.setItem('bz_pendingConnPay', JSON.stringify({ uid: me.id, orderRef: orderRef }));
-      var res = await fetch('https://beelzechat.white-mouse-5467.workers.dev', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: '1000.00',
-          itemName: 'BeelzeChat Connection Account',
-          itemDesc: 'R1,000 / month — connection account',
-          nameFirst: (me.name || '').split(' ')[0],
-          email: me.identifier || '',
-          orderRef: orderRef
-        })
-      });
-      var data = await res.json();
-      if (!data.url || !data.fields) { showToast('error', 'Payment error', 'Could not start payment'); return; }
+      // Ask the worker up to 3 times — a slow/cold worker must never kill the button.
+      // The wait card keeps spinning the whole time.
+      var data = null;
+      for (var attempt = 0; attempt < 3; attempt++) {
+        var res = await fetch('https://beelzechat.white-mouse-5467.workers.dev', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            amount: '1000.00',
+            itemName: 'BeelzeChat Connection Account',
+            itemDesc: 'R1,000 / month — connection account',
+            nameFirst: (me.name || '').split(' ')[0],
+            email: me.identifier || '',
+            orderRef: orderRef
+          })
+        });
+        try { data = await res.json(); } catch (err) { data = null; }
+        if (data && data.url && data.fields) break;
+        await new Promise(function (r) { setTimeout(r, 900); });
+      }
+      if (!data || !data.url || !data.fields) { resetPayBtn(); showToast('error', 'Payment error', 'Could not start payment — try again'); return; }
+      var _wm = document.getElementById('bzConnPayWaitMsg');
+      if (_wm) _wm.textContent = 'PayFast is opening — this can take a few seconds.';
       var form = document.createElement('form');
       form.method = 'POST'; form.action = data.url;
       Object.entries(data.fields).forEach(function (kv) {
@@ -15778,6 +15842,7 @@ setTimeout(() => {
       document.body.appendChild(form);
       form.submit();
     } catch (e) {
+      resetPayBtn();
       showToast('error', 'Payment failed', e.message || 'Check your connection');
     }
   };
@@ -15810,37 +15875,86 @@ setTimeout(() => {
   })();
 
 
-  window.bzConnSignOut = async function () {
-    localStorage.removeItem('sxchatUser');
-    try { if (typeof auth !== 'undefined' && auth) await auth.signOut(); } catch (e) {}
-    location.reload();
+  window.bzConnSignOut = function () {
+    var btn = document.getElementById('bzConnSignOutBtn');
+    if (btn && btn.dataset.busy === '1') return;
+
+    /* 1. Spinner INSIDE the button — a plain DIV, so lucide can never wipe it */
+    if (btn) {
+      btn.dataset.busy = '1';
+      btn.disabled = true;
+      btn.style.cursor = 'wait';
+      btn.style.opacity = '0.9';
+      btn.innerHTML =
+        '<span style="display:inline-flex;align-items:center;justify-content:center;gap:8px;">' +
+          '<span style="width:14px;height:14px;border:2px solid rgba(63,81,181,0.25);border-top-color:' + BLUE + ';border-radius:50%;display:inline-block;animation:spin 0.7s linear infinite;"></span>' +
+          '<span>Signing out…</span>' +
+        '</span>';
+    }
+
+    /* 2. Stop the lock watcher from rebuilding the popup mid-logout */
+    window._bzSigningOut = true;
+    try { if (window._bzConnUnsub) { window._bzConnUnsub(); window._bzConnUnsub = null; } } catch (e) {}
+    try { if (window._bzLockTimer) { clearTimeout(window._bzLockTimer); window._bzLockTimer = null; } } catch (e) {}
+    try { localStorage.removeItem('sxchatUser'); } catch (e) {}
+
+    /* 3. Leave once — whichever comes first: Firebase answers, or 4s safety */
+    var left = false;
+    function leave() {
+      if (left) return;
+      left = true;
+      location.reload();
+    }
+
+    try {
+      if (typeof auth !== 'undefined' && auth && auth.signOut) {
+        auth.signOut().then(leave).catch(leave);
+      } else {
+        leave();
+      }
+    } catch (e) { leave(); }
+
+    setTimeout(leave, 4000);
   };
 
-  /* ---- 3. LOCK SIGNAL: reacts the moment admin locks the account ---- */
+    /* ---- 3. LOCK SIGNAL: reacts the moment admin locks the account ---- */
+  function bzDropHold() {
+    var h = document.getElementById('bzLockHold');
+    if (h) h.style.display = 'none';
+    window._bzHoldOn = false;
+  }
+  window.bzDropLockHold = bzDropHold;
+
   window.bzStartConnWatch = function () {
     try {
       if (!db) return;
 
       function watch(uid) {
-        if (!uid || window._bzConnWatchUid === uid) return;
+        if (window._bzSigningOut || !uid || window._bzConnWatchUid === uid) return;
         window._bzConnWatchUid = uid;
         if (window._bzConnUnsub) window._bzConnUnsub();
         window._bzConnUnsub = db.collection('users').doc(uid).onSnapshot(function (s) {
-          if (!s.exists) return;
+          if (!s.exists) { bzDropHold(); return; }
           var v = s.data() || {};
           if (window._bzLockTimer) { clearTimeout(window._bzLockTimer); window._bzLockTimer = null; }
           if (v.connectionLocked === true) {
             var due = v.lockAfter || 0;
             var wait = due - Date.now();
             if (wait <= 0) {
-              window.bzShowPayNotice(true);            // stays until admin unlocks / payment lands
+              window.bzShowPayNotice(true);            // signal goes up FIRST...
+              bzDropHold();                            // ...cover comes down only after it is on screen
             } else {
+              // grace window still running (a brand new signup) — the app stays usable
+              bzDropHold();
               window._bzLockTimer = setTimeout(function () { window.bzShowPayNotice(true); }, wait);
             }
           } else if (window._bzPayLocked) {
             var ov = document.getElementById('bzConnPay'); if (ov) ov.remove();
             lockScroll(false);
             window._bzPayLocked = false;
+            bzDropHold();
+          } else {
+            bzDropHold();
           }
         });
       }
@@ -15852,6 +15966,9 @@ setTimeout(() => {
         } catch (e) { return null; }
       }
 
+      // 0. INSTANT: a remembered email / phone session is checked right now, not 3s later
+      watch(savedUid());
+
       // 1. Google / Firebase logins
       if (typeof auth !== 'undefined' && auth) {
         auth.onAuthStateChanged(function (u) {
@@ -15860,15 +15977,17 @@ setTimeout(() => {
         });
       }
       // 2. Email / phone / remembered logins (these never hit Firebase auth)
-      setInterval(function () { watch(savedUid()); }, 3000);
+      setInterval(function () { watch(savedUid()); }, 1000);
       // 3. Permanent: if the account is still locked and the popup got closed, put it back
       setInterval(function () {
         if (window._bzPayLocked && !document.getElementById('bzConnPay')) window.bzShowPayNotice(true);
-      }, 2000);
+      }, 600);
     } catch (e) { console.log('Connection watch skipped:', e.message); }
   };
 
-  window.addEventListener('load', function () { setTimeout(window.bzStartConnWatch, 1200); });
+  window.bzStartConnWatch();
+  window.addEventListener('load', window.bzStartConnWatch);
+
 
   /* ---- 4. ADMIN DASHBOARD ---- */
   window.loadConnAccounts = async function () {
@@ -16126,8 +16245,26 @@ window.bzToggleRichFromProfile = async function () {
 window._connMode = 'all';
   window._connSearch = '';
   window.filterConnAccounts = function (t) {
-    window._connSearch = (t || '').toLowerCase();
-    window.renderConnAccounts(window._connAccRows || []);
+    window._connSearch = (t || '').toLowerCase().trim();
+    var list = document.getElementById('connAccList');
+    if (!list) return;
+    var term = window._connSearch;
+    var rows = list.querySelectorAll('.bzConnRow');
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var hit = !term || (rows[i].getAttribute('data-s') || '').indexOf(term) !== -1;
+      rows[i].style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    }
+    var none = document.getElementById('connAccNone');
+    if (!none) {
+      none = document.createElement('div');
+      none.id = 'connAccNone';
+      none.style.cssText = 'text-align:center;padding:30px;color:#64748b;font-size:13px;';
+      none.textContent = 'No account matches that name.';
+      list.appendChild(none);
+    }
+    none.style.display = shown ? 'none' : '';
   };
   window.setConnMode = function (m) {
     window._connMode = m;
@@ -16161,6 +16298,8 @@ if (!rows || !rows.length) {
           '<i data-lucide="' + (paid ? 'check' : 'x') + '" style="width:13px;height:13px;color:' + (paid ? GREEN : RED) + ';stroke-width:1;"></i></button>';
       }).join('');
       var div = document.createElement('div');
+      div.className = 'bzConnRow';
+      div.setAttribute('data-s', ((u.name || '') + ' ' + (u.identifier || '') + ' ' + (u.phone || '')).toLowerCase());
       div.style.cssText = 'background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;';
       div.innerHTML =
         '<div style="display:flex;align-items:center;gap:10px;">' +
@@ -16212,12 +16351,15 @@ if (!rows || !rows.length) {
 
   window.toggleConnLock = async function (uid, locked) {
     try {
-      await db.collection('users').doc(uid).update({ connectionLocked: !locked });
+      var nowLocked = !locked;
+      await db.collection('users').doc(uid).update(nowLocked
+        ? { connectionLocked: true, lockAfter: Date.now() - 1000 }   /* lock takes effect immediately */
+        : { connectionLocked: false });
       var row = (window._connAccRows || []).filter(function (r) { return r.id === uid; })[0];
       if (row) row.connectionLocked = !locked;
       window.renderConnAccounts(window._connAccRows || []);
       if (locked) showToast('success', 'Unlocked', 'The Pay R1,000 popup is gone for this account');
-      else showToast('info', 'Lock signal sent', 'They now see the Pay R175 popup');
+            else showToast('info', 'Lock signal sent', 'They now see the Pay R1,000 popup');
     } catch (e) { showToast('error', 'Error', e.message || 'Could not update'); }
   };
 })();
