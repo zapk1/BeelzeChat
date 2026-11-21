@@ -8,7 +8,8 @@
     <link rel="icon" href="https://i.postimg.cc/mD0dbHM0/1000287857.png" type="image/png">
     <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="https://unpkg.com/lucide@latest"></script>
-<script src="https://www.google.com/recaptcha/api.js?render=explicit&onload=bzRecaptchaOnload" async defer></script>
+<!-- Google reCAPTCHA removed — BeelzeChat uses its own human check -->
+
 <script>
 /* reCAPTCHA protects ACCOUNT CREATION ONLY. The signup renderer below
    replaces this stub. Nothing renders on the sign-in form. */
@@ -674,10 +675,7 @@ function coverBroken(img) {
     z-index: 999999;
 }
 
-.g-recaptcha > div {
-    border-radius: 14px !important;
-    overflow: hidden;
-}
+
 
 .loading-screen.hide {
     opacity: 0;
@@ -1672,14 +1670,8 @@ label[for="postImagesInput"].upload-btn {
             transform: scale(1.01); 
         }
         
-        .post-stats { 
-            padding: 12px 16px; 
-            display: flex; 
-            align-items: center; 
-            gap: 16px; 
-            border-top: 1px solid #f1f5f9; 
-            font-size: 14px; 
-            color: #64748b; 
+                .post-stats { 
+            display: none; 
         }
         
         .post-stat { 
@@ -1697,46 +1689,48 @@ label[for="postImagesInput"].upload-btn {
         }
         
                 .post-actions {
-            padding: 10px 16px;
+            padding: 0 16px 10px;
             display: flex;
-            gap: 6px;
-            justify-content: center;
-            background: #f8fafc;
-            border-top: 1px solid #f1f5f9;
-            border-radius: 999px;
-            margin: 8px 12px 12px;
-            box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+            gap: 16px;
+            justify-content: flex-start;
+            align-items: center;
+            background: transparent;
+            border-top: none;
+            border-radius: 0;
+            margin: 0;
+            box-shadow: none;
         }
         
 .post-action-btn {
             flex: unset;
-            padding: 10px 18px;
+            padding: 2px 0;
             border: none;
             background: transparent;
-            border-radius: 999px;
+            border-radius: 0;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #475569;
-            transition: all 0.2s;
+            gap: 5px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #0f172a;
+            transition: none;
         }
         
         .post-action-btn:hover { 
-            background: #e2e8f0; 
+            background: transparent; 
         }
         
         .post-action-btn.liked { 
-            color: #ef4444 !important; 
-            background: #fee2e2 !important; 
+            color: #0f172a !important; 
+            background: transparent !important; 
         }
         
         .post-action-btn i, .post-action-btn svg { 
-            width: 18px !important; 
-            height: 18px !important; 
+            width: 16px !important; 
+            height: 16px !important; 
+            color: #0f172a; 
             flex-shrink: 0; 
             display: inline-block; 
             vertical-align: middle; 
@@ -4107,7 +4101,7 @@ form input[type="text"] {
     if (!h) return;
     h.style.display = 'flex';
     window._bzHoldOn = true;
-    if (u.connectionLocked === true) document.getElementById('bzLockHoldText').textContent = 'This account is locked — opening your payment screen…';
+    if (u.connectionLocked === true && Number(u.lockAfter || 0) && Date.now() >= Number(u.lockAfter)) document.getElementById('bzLockHoldText').textContent = 'This account is locked — opening your payment screen…';
     /* safety: if the check can never answer, do not trap the app behind the cover */
     setTimeout(function () {
       if (window._bzHoldOn && !document.getElementById('bzConnPay')) {
@@ -4271,7 +4265,7 @@ form input[type="text"] {
         <form id="signupForm" class="hidden">
       <div style="text-align:center;margin-bottom:10px;">
         <div id="bzSignupSub" style="font-size:11.5px;color:#0f172a;font-weight:700;justify-content:center;text-align:center;line-height:1.4;">
-          <span id="bzSignupSubText">Connection Account — R1,000 per month</span>
+                    <span id="bzSignupSubText">Connection Account — R1,000 per month</span>
         </div>
       </div>
       <!-- Sliding pictures — same pictures as the Rich screen -->
@@ -4291,23 +4285,43 @@ form input[type="text"] {
           <i data-lucide="eye" id="signupEye" style="width:19px;height:19px;color:#9ca3af;"></i>
         </button>
       </div>
-      <div class="bzField has-eye" style="margin-bottom:14px;">
+            <div class="bzField has-eye" style="margin-bottom:14px;">
         <i data-lucide="shield-check" class="bzFieldIcon"></i>
         <input type="password" class="form-input" id="signupConfirmPassword" placeholder="Confirm password" required>
         <button type="button" onclick="togglePw('signupConfirmPassword','confirmEye')" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;padding:4px;">
           <i data-lucide="eye" id="confirmEye" style="width:19px;height:19px;color:#9ca3af;"></i>
         </button>
       </div>
+
+      <!-- BILLING CHOICE — monthly or 12 months -->
+            <div id="bzBillingBox" style="margin:2px 0 14px;">
+        <div style="font-size:10.5px;font-weight:800;letter-spacing:.5px;color:#64748b;text-transform:uppercase;margin-bottom:6px;">Choose your billing</div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="bzBillMonth" onclick="bzPickBilling('month')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border-radius:14px;border:1px solid #0f172a;background:#0f172a;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer;line-height:1.3;">
+            <i data-lucide="credit-card" style="width:14px;height:14px;stroke-width:1;"></i> Pay monthly
+          </button>
+          <button type="button" id="bzBillYear" onclick="bzPickBilling('year')" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border-radius:14px;border:1px solid #0f172a;background:#fff;color:#0f172a;font-weight:800;font-size:12.5px;cursor:pointer;line-height:1.3;">
+            <i data-lucide="calendar" style="width:14px;height:14px;stroke-width:1;"></i> Pay 12 months
+          </button>
+        </div>
+        <div id="bzBillingNote" style="margin-top:8px;font-size:11.5px;font-weight:700;color:#64748b;text-align:center;line-height:1.45;">This account will charge you R1,000 every month.</div>
+        <!-- OUR OWN HUMAN CHECK — sits right under the pick buttons -->
+        <label style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #0f172a;border-radius:14px;padding:12px 14px;margin:10px 0 0;cursor:pointer;">
+          <input type="checkbox" id="bzHumanCheck" style="width:18px;height:18px;cursor:pointer;accent-color:#0f172a;">
+          <span style="font-size:13px;font-weight:700;color:#0f172a;">I am a real person, not a robot</span>
+        </label>
+      </div>
             
 
-      <button type="submit" class="btn btn-primary" id="signupSubmitBtn" style="background:#ffffff;color:#dc2626;border:1px solid #dc2626;border-radius:14px;padding:14px;font-size:15px;font-weight:800;box-shadow:none;width:100%;">
-        <span style="position:relative;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;"><i data-lucide="message-circle" style="position:absolute;inset:0;width:18px;height:18px;color:#dc2626;stroke-width:1;"></i><i data-lucide="crown" style="position:relative;width:9px;height:9px;color:#dc2626;fill:#dc2626;stroke-width:1;z-index:2;"></i></span>
+      <button type="submit" class="btn btn-primary" id="signupSubmitBtn" style="background:#ec4899;color:#ffffff;border:1px solid #ec4899;border-radius:14px;padding:14px;font-size:15px;font-weight:800;box-shadow:none;width:100%;">
         <span id="bzSignupBtnText">Create account</span>
       </button>
 
-      <!-- reCAPTCHA (sign up only) -->
-      <div id="bzSignupCaptcha" style="display:flex;justify-content:center;margin:4px 0 12px;"></div>
+            <!-- human check moved under the billing pickers -->
+
+      <input type="text" id="bzHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
       <div id="bzSignupCaptchaError" class="error-message"></div>
+
 
       <div id="signupError" class="error-message"></div>
       <div id="signupSuccess" class="success-message"></div>
@@ -4333,8 +4347,7 @@ form input[type="text"] {
           </button>
         </div>
       </div>
-      <!-- reCAPTCHA — create account only -->
-      <div id="signupRecaptcha" class="g-recaptcha" style="display:flex;justify-content:center;margin:0 0 12px;"></div>
+
       <button type="submit" class="btn btn-primary" id="signupSubmitBtn" style="background:#3F51B5;color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;box-shadow:0 4px 12px rgba(63,81,181,0.3);width:100%;">
         <i data-lucide="check-circle" style="width:20px;height:20px;"></i>
         Reset password
@@ -4521,19 +4534,7 @@ form input[type="text"] {
             <!-- Old feed/grid toggle removed — the small icon toggle at the top of Posts is the only one now -->
 
 
-<!-- ⚠️ EXPIRY WARNING BANNER (Posts) -->
-<div style="margin:8px 20px 12px;background:linear-gradient(135deg,#dc2626,#ef4444);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(220,38,38,0.25);">
-    <i data-lucide="alert-triangle" style="width:24px;height:24px;color:white;flex-shrink:0;"></i>
-    <div style="flex:1;min-width:0;">
-        <div style="font-weight:800;font-size:13px;color:white;display:flex;align-items:center;gap:5px;white-space:nowrap;">
-            <i data-lucide="clock" style="width:13px;height:13px;"></i> Posts expire in 3 months
-        </div>
-<div style="font-size:11px;color:rgba(255,255,255,0.9);margin-top:2px;">Subscribe for R100/month to keep them forever.</div>
-    </div>
-    <button onclick="openSubscribeModal('posts')" style="background:white;color:#dc2626;border:none;border-radius:10px;padding:9px 14px;font-weight:800;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
-        <i data-lucide="crown" style="width:14px;height:14px;"></i> Subscribe
-    </button>
-</div>
+<!-- Storage / subscribe banner removed — every account is paid, the feed stays clean -->
             
      
 
@@ -5725,9 +5726,9 @@ form input[type="text"] {
 
 
 <!-- ===== BEELZE POST MANAGEMENT ===== -->
-<div id="postMgmtOverlay" style="display:none;position:fixed;inset:0;z-index:999999;background:white;flex-direction:column;overflow-y:auto;">
+<div id="postMgmtOverlay" style="display:none;position:fixed;inset:0;z-index:999999;background:#eef2f7;flex-direction:column;overflow-y:auto;">
   <!-- Header -->
-    <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #e2e8f0;background:white;position:sticky;top:0;z-index:10;">
+        <div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border:1px solid #e2e8f0;border-radius:18px;background:white;position:sticky;top:10px;margin:10px 10px 0;z-index:10;box-shadow:0 8px 24px rgba(15,23,42,0.10);">
     <div style="width:36px;height:36px;position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
       <i data-lucide="message-circle" style="position:absolute;width:36px;height:36px;color:#0f172a;stroke-width:1.5;"></i>
       <i data-lucide="crown" style="position:relative;width:18px;height:18px;color:#0f172a;stroke-width:1.5;z-index:2;"></i>
@@ -5783,6 +5784,20 @@ form input[type="text"] {
       <input id="autoDeleteDaysInput" type="number" min="1" max="3650" style="width:70px;padding:7px 10px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:14px;font-weight:800;text-align:center;outline:none;" oninput="updateAutoDeleteDays()">
       <span style="font-size:13px;font-weight:700;color:#334155;">days</span>
       <span id="autoDeleteSavedTag" style="margin-left:auto;font-size:11px;color:#22c55e;font-weight:700;display:none;"><i data-lucide="check" style="width:13px;height:13px;"></i> Saved</span>
+    </div>
+
+    <!-- Protect every NEW post + marketplace listing -->
+    <div style="display:flex;align-items:center;gap:10px;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:10px 12px;">
+      <i data-lucide="shield-check" style="width:18px;height:18px;color:#15803d;flex-shrink:0;"></i>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:800;color:#0f172a;">Protect every new post &amp; listing</div>
+        <div style="font-size:11px;color:#64748b;line-height:1.4;">Anything posted from now on is never auto-deleted, until you switch this off.</div>
+      </div>
+      <label style="position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0;cursor:pointer;">
+        <input type="checkbox" id="protectNewToggle" onchange="bzSetProtectNew(this.checked)" style="opacity:0;width:0;height:0;position:absolute;">
+        <span id="protectNewSlider" style="position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:background .2s;"></span>
+        <span id="protectNewKnob" style="position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s;"></span>
+      </label>
     </div>
 
     <!-- Deletion Log -->
@@ -5988,7 +6003,7 @@ form input[type="text"] {
     </div>
     <div>
       <div style="font-weight:900;font-size:18px;color:#0f172a;">Connection Accounts</div>
-      <div style="font-size:12px;color:#1e3a8a;font-weight:700;">R1,000 / month</div>
+      <div style="font-size:12px;color:#1e3a8a;font-weight:700;">R1,000 / month · R9,500 / 12 months</div>
     </div>
     <button onclick="document.getElementById('connAccOverlay').style.display='none';document.getElementById('postMgmtOverlay').style.display='flex';" style="margin-left:auto;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i data-lucide="x" style="width:18px;height:18px;color:#0f172a;stroke-width:1;"></i></button>
   </div>
@@ -6011,7 +6026,7 @@ form input[type="text"] {
     </div>
     <div>
       <div style="font-weight:900;font-size:18px;color:#0f172a;">Rich Investment Accounts</div>
-      <div style="font-size:12px;color:#dc2626;font-weight:700;">Credit or reduce earnings</div>
+      <div style="font-size:12px;color:#dc2626;font-weight:700;">Lock accounts · credit or reduce earnings</div>
     </div>
     <button onclick="document.getElementById('richInvOverlay').style.display='none';" style="margin-left:auto;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i data-lucide="x" style="width:18px;height:18px;"></i></button>
   </div>
@@ -6098,7 +6113,7 @@ form input[type="text"] {
     </button>
     <div>
       <div style="font-weight:900;font-size:18px;color:#0f172a;">Paid Signups</div>
-      <div style="font-size:12px;color:#64748b;">People who paid R95,000 for a Rich Investment Account</div>
+            <div style="font-size:12px;color:#64748b;">People who paid R95,000/month or R790,000/12 months</div>
     </div>
     <button onclick="document.getElementById('paidSignupsOverlay').style.display='none';" style="margin-left:auto;background:#f1f5f9;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;">
       <i data-lucide="x" style="width:18px;height:18px;"></i>
@@ -7717,7 +7732,9 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
 
 
 // ===== RICH ACCOUNT SIGNUP — pay R3,000 first, then create the account =====
-const RICH_SUBSCRIPTION_AMOUNT = '95000.00';
+const RICH_SUBSCRIPTION_AMOUNT = '95000.00';   /* one month */
+const RICH_YEAR_AMOUNT = '790000.00';          /* 12 months — paid by EFT after emailing us */
+
 
 document.getElementById('signupForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -7730,16 +7747,11 @@ document.getElementById('signupForm').addEventListener('submit', async e => {
     if (password.length < 6) { showToast('error', 'Error', 'Password 6+ chars'); return; }
         if (password !== confirmPassword) { showToast('error', 'Passwords do not match!', 'Try again'); return; }
 
-    // PAID (Rich) — pass through the PayFast URL first; the return handler creates the account after payment
-        if (window._bzAccountType === 'paid') {
-        // Paid (Rich) — remember the details, then show the Rich Investment Account screen
-        // (sliding pictures + full benefits + red Pay button); PayFast comes from ITS button
-        localStorage.setItem('bz_pendingRichSignup', JSON.stringify({ name, identifier, password }));
-        document.getElementById('authScreen').style.display = 'none';
-        const _ls0 = document.getElementById('loadingScreen');
-        if (_ls0) _ls0.style.display = 'none';
-        showRichAccountPayScreen(name, identifier);
-        return;
+            // RICH — the account is created FIRST, the lock-up asks for the money afterwards
+    const isPaidSignup = window._bzAccountType === 'paid' || localStorage.getItem('bz_signupType') === 'paid';
+    const richTier = localStorage.getItem('bz_billingChoice') === 'year' ? 'year' : 'month';
+    if (isPaidSignup) {
+        localStorage.setItem('bz_pendingRichSignup', JSON.stringify({ name, identifier, password, tier: richTier }));
     }
 
     // FREE — Show the loader NOW — stays until the account is fully created
@@ -7768,15 +7780,18 @@ document.getElementById('signupForm').addEventListener('submit', async e => {
                 blockedUsers: [], profilePic: null, bio: '',
                 userAgent: navigator.userAgent,
                 richVerified: false,
-                accountType: 'connection', connectionAccount: true, connectionLocked: true,
-                lockAfter: Date.now() + 39000,   /* 39s grace — change 39000 to 20000 for 20 seconds */
+                richPending: isPaidSignup === true,
+                richTier: isPaidSignup ? richTier : null,
+                accountType: isPaidSignup ? 'rich' : 'connection', connectionAccount: true, connectionLocked: true,
+                richTier: isPaidSignup ? richTier : null,
+                lockAfter: Date.now() + 30000,   /* 30s grace — starts when the account is on screen */
                 connectionFee: 175, connectionPayments: {}, connectionSince: Date.now()
             });
         } else {
             await db.collection('users').doc(userId).update({ name, online: false });
         }
 
-        currentUser = { id: userId, name, identifier, profilePic: null, bio: '', blockedUsers: [], resetCode: rc, beelzeId, richVerified: false, accountType: 'connection' };
+                currentUser = { id: userId, name, identifier, profilePic: null, bio: '', blockedUsers: [], resetCode: rc, beelzeId, richVerified: false, richPending: isPaidSignup === true, richTier: isPaidSignup ? richTier : null, accountType: isPaidSignup ? 'rich' : 'connection' };
         currentUser.userAgent = navigator.userAgent;
         allUsers[currentUser.id] = { ...(allUsers[currentUser.id] || {}), ...currentUser };
         localStorage.setItem('sxchatUser', JSON.stringify(currentUser));
@@ -7799,9 +7814,15 @@ document.getElementById('signupForm').addEventListener('submit', async e => {
         loadNotifications();
         window.finishLoading();
         window._bzSignupPending = false;
-        document.getElementById('signupForm').reset();
+        document.getElementById('signupForm').reset()
         showToast('success', 'Account Created!', 'Welcome to BeelzeChat 🤝');
-        setTimeout(function () { if (window._bzAccountType === 'paid' && window.bzShowPayNotice) window.bzShowPayNotice(false); }, 900);
+        try { localStorage.removeItem('bz_signupType'); } catch (e) {}
+        // 30 seconds counted from the moment the account is actually on screen
+        try { await db.collection('users').doc(userId).update({ lockAfter: Date.now() + 30000 }); } catch (e) {}
+        setTimeout(function () {
+            if (isPaidSignup) window.bzShowRichLock(richTier);
+            else if (window.bzShowPayNotice) window.bzShowPayNotice(true);
+        }, 30000);
     } catch (err) {
         console.error('Signup error:', err);
         window._bzSignupPending = false;
@@ -7903,10 +7924,10 @@ function showRichAccountPayScreen(name, email) {
                 <i data-lucide="crown" style="width:18px;height:18px;"></i> Pay Rich Investment Account
             </button>
 
-            <!-- Price + monthly note -->
+   <!-- Price + billing note -->
             <div style="text-align:center;margin-top:10px;">
-                <div style="font-size:20px;font-weight:900;color:#dc2626;">R95,000</div>
-                <div style="font-size:11px;color:#64748b;font-weight:600;margin-top:4px;line-height:1.4;">R95,000 for 12 months — your shares, your share of the app's income, and full access for the whole 12 months.
+                <div style="font-size:20px;font-weight:900;color:#dc2626;">R95,000 <span style="font-size:12px;font-weight:800;color:#64748b;">/ month</span></div>
+                <div style="font-size:11px;color:#64748b;font-weight:600;margin-top:4px;line-height:1.4;">Or R790,000 for 12 months — your shares, your share of the app's income, and full access for the whole 12 months.
             </div>
         </div>
     </div>`;
@@ -7928,11 +7949,40 @@ function showRichAccountPayScreen(name, email) {
         // Pictures now slide continuously in a belt — no crossfade needed
 }
 
-// ===== Send the R3,000 payment to PayFast, then the return handler finishes creating the account =====
+// ===== Rich Investment Account — 12 months (R790,000) is paid by EFT after talking to us =====
+window.bzShowRichYearContact = function () {
+    var old = document.getElementById('bzRichYearContact'); if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'bzRichYearContact';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999998;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;';
+    ov.innerHTML =
+      '<div style="background:#fff;border-radius:22px;width:100%;max-width:360px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);border:1px solid #dc2626;">' +
+        '<div style="position:relative;width:56px;height:56px;margin:0 auto;display:flex;align-items:center;justify-content:center;">' +
+          '<i data-lucide="message-circle" style="position:absolute;width:56px;height:56px;color:#0f172a;stroke-width:1.5;"></i>' +
+          '<i data-lucide="crown" style="position:relative;width:26px;height:26px;color:#dc2626;stroke-width:1.5;z-index:2;"></i>' +
+        '</div>' +
+        '<div style="font-weight:900;font-size:18px;color:#0f172a;margin-top:10px;">Rich Investment Account</div>' +
+        '<div style="font-weight:900;font-size:26px;color:#dc2626;margin:8px 0 2px;">R790,000<span style="font-size:13px;font-weight:700;color:#64748b;"> / 12 months</span></div>' +
+        '<div style="font-size:12.5px;color:#64748b;line-height:1.55;margin-top:8px;">This is a big investment, so it is not paid on the app. Email us and we send you the bank details and the agreement for the full 12 months.</div>' +
+        '<a href="mailto:support@beelzechat.co.za?subject=Rich%20Investment%20Account%20-%20R790,000%20for%2012%20months" style="width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;border-radius:12px;padding:14px;font-weight:800;font-size:14px;text-decoration:none;box-sizing:border-box;"><i data-lucide="mail" style="width:16px;height:16px;color:#fff;stroke-width:1.5;"></i> Email support@beelzechat.co.za</a>' +
+        '<div style="font-size:11px;color:#94a3b8;margin-top:10px;">Your signup details stay saved — we finish your account once the payment is confirmed.</div>' +
+        '<button onclick="document.getElementById(\'bzRichYearContact\').remove();" style="width:100%;margin-top:10px;background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">Close</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    if (window.lucide) lucide.createIcons();
+};
+
+// ===== Send the R95,000 monthly payment to PayFast, then the return handler finishes creating the account =====
 async function startRichPayment() {
     const btn = document.getElementById('richPayBtn');
     const pending = JSON.parse(localStorage.getItem('bz_pendingRichSignup') || '{}');
     if (!pending.identifier) { showToast('error', 'Error', 'Signup details missing — go back and fill the form'); return; }
+
+    // 12 months = R790,000 — never PayFast, always email
+    if (localStorage.getItem('bz_billingChoice') === 'year') {
+        bzShowRichYearContact();
+        return;
+    }
 
     btn.disabled = true;
        btn.innerHTML = '<i data-lucide="loader-circle" style="width:20px;height:20px;animation:spin 0.8s linear infinite;"></i> Loading Payment Method...';
@@ -7948,7 +7998,7 @@ async function startRichPayment() {
             body: JSON.stringify({
                 amount: RICH_SUBSCRIPTION_AMOUNT,
                 itemName: 'BeelzeChat Rich Account Subscription',
-                itemDesc: 'R95,000 for 12 months — Rich Investment Account access',
+                itemDesc: 'R95,000 for one month — Rich Investment Account access',
                 nameFirst: (pending.name || '').split(' ')[0],
                 email: pending.identifier,
                 orderRef: orderRef
@@ -7980,12 +8030,53 @@ function resetRichPayBtn(btn) {
     lucide.createIcons();
 }
 
+// ===== Rich lock-up: Pay R95,000 (account already exists — this only unlocks it) =====
+window.bzRichPay = async function () {
+    var me = null; try { me = JSON.parse(localStorage.getItem('sxchatUser') || 'null'); } catch (e) {}
+    if (!me || !me.id) { showToast('error', 'Not signed in', 'Sign in again to pay'); return; }
+    var btn = document.getElementById('richPayBtn');
+    var btnHtml = btn ? btn.innerHTML : '';
+    var spin = '<div style="width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px;"></div>';
+    if (btn) { btn.disabled = true; btn.innerHTML = spin + ' Loading Payment Method...'; }
+    try {
+        var orderRef = 'BZRICH-' + me.id.replace(/[^a-zA-Z0-9]/g, '') + '-' + Date.now();
+        var pend = {}; try { pend = JSON.parse(localStorage.getItem('bz_pendingRichSignup') || '{}'); } catch (e) {}
+        localStorage.setItem('bz_pendingRichSignup', JSON.stringify({ name: me.name, identifier: me.identifier, orderRef: orderRef, tier: 'month', prev: pend }));
+        var res = await fetch(PAYFAST_WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                amount: RICH_SUBSCRIPTION_AMOUNT,
+                itemName: 'BeelzeChat Rich Account Subscription',
+                itemDesc: 'R95,000 for one month — Rich Investment Account access',
+                nameFirst: (me.name || '').split(' ')[0],
+                email: me.identifier || '',
+                orderRef: orderRef
+            })
+        });
+        var data = await res.json();
+        if (!data.url || !data.fields) { if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; } showToast('error', 'Payment error', 'Could not start payment'); return; }
+        var form = document.createElement('form');
+        form.method = 'POST'; form.action = data.url;
+        Object.entries(data.fields).forEach(function (kv) {
+            var i = document.createElement('input'); i.type = 'hidden'; i.name = kv[0]; i.value = kv[1]; form.appendChild(i);
+        });
+        document.body.appendChild(form);
+        form.submit();
+    } catch (e) {
+        if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
+        showToast('error', 'Payment failed', e.message || 'Check your connection');
+    }
+};
+
 // ===== PayFast return — finish creating the Rich Account after payment =====
 (async function handleRichSignupReturn() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('pf') !== 'return') return;
-    const pending = JSON.parse(localStorage.getItem('bz_pendingRichSignup') || 'null');
+        const pending = JSON.parse(localStorage.getItem('bz_pendingRichSignup') || 'null');
     if (!pending || !pending.identifier) return;
+    if (!pending.orderRef) return;   /* never went to PayFast for the Rich account */
+
 
     // Clean the URL
     history.replaceState({}, document.title, window.location.pathname);
@@ -8028,27 +8119,33 @@ function resetRichPayBtn(btn) {
                     richSubscribedAt: Date.now(),
                     richSubscriptionAmount: 95000,
                     accountType: 'rich', connectionAccount: true, connectionLocked: true,
-                    richUntil: Date.now() + (365 * 24 * 60 * 60 * 1000),   /* Rich = 12 months of access */
-                    connectionPaidUntil: Date.now() + (365 * 24 * 60 * 60 * 1000),
-                    lockAfter: Date.now() + (365 * 24 * 60 * 60 * 1000),   /* account only locks after the 12 months */
+                    richUntil: Date.now() + (30 * 24 * 60 * 60 * 1000),   /* Rich = one month of access */
+                    connectionPaidUntil: Date.now() + (30 * 24 * 60 * 60 * 1000),
+                    lockAfter: Date.now() + (30 * 24 * 60 * 60 * 1000),   /* account locks after the month */
                     connectionFee: 1000, connectionPayments: {}, connectionSince: Date.now()
                 });
                 // Record the payment in a subscriptions collection for the admin panel
                 await db.collection('richSubscriptions').add({
                     userId, userName: name, userEmail: identifier,
-                    amount: 95000, months: 12, orderRef: pending.orderRef || '',
+                                        amount: 95000, months: 1, orderRef: pending.orderRef || '',
                     paidAt: Date.now(), status: 'paid'
                 });
             } else {
-                // Existing user who just paid — upgrade them to Rich
+                // Existing user who just paid — unlock and upgrade them to Rich
                 await db.collection('users').doc(userId).update({
                     richVerified: true,
+                    richPending: false,
                     richSubscribedAt: Date.now(),
                     richSubscriptionAmount: 95000,
-                    richUntil: Date.now() + (365 * 24 * 60 * 60 * 1000),
-                    connectionPaidUntil: Date.now() + (365 * 24 * 60 * 60 * 1000),
-                    connectionLocked: true,
-                    lockAfter: Date.now() + (365 * 24 * 60 * 60 * 1000)
+                    richUntil: Date.now() + (30 * 24 * 60 * 60 * 1000),
+                    connectionPaidUntil: Date.now() + (30 * 24 * 60 * 60 * 1000),
+                    connectionLocked: false,
+                    lockAfter: Date.now() + (30 * 24 * 60 * 60 * 1000)
+                });
+                await db.collection('richSubscriptions').add({
+                    userId, userName: name, userEmail: identifier,
+                    amount: 95000, months: 1, orderRef: pending.orderRef || '',
+                    paidAt: Date.now(), status: 'paid'
                 });
             }
 
@@ -8066,8 +8163,10 @@ function resetRichPayBtn(btn) {
             window._justLoggedIn = true;
 
             // 4. Remove the red screen + load the app
-            const rps = document.getElementById('richPayScreen');
+      const rps = document.getElementById('richPayScreen');
             if (rps) rps.remove();
+            const rlk = document.getElementById('bzRichLock');
+            if (rlk) rlk.remove();
             document.getElementById('authScreen').style.display = 'none';
             await initializeApp();
             await Promise.all([loadAllUsers(), loadAllPosts(), loadChats(), loadGroups()]);
@@ -8192,6 +8291,7 @@ window.handleGlobalSearch = function(term) {
 window._bzAccountType = 'free';
 function bzChooseAccount(type) {
     window._bzAccountType = type;
+    try { localStorage.setItem('bz_signupType', type); } catch (e) {}
     document.getElementById('bzChoiceScreen')?.remove();
     const a = document.getElementById('authScreen');
     if (a) a.style.display = 'flex';
@@ -8209,6 +8309,34 @@ function showLogin() {
     document.getElementById('forgotForm').classList.add('hidden');
     if (window.lucide) lucide.createIcons();
 }
+// ===== BILLING CHOICE — monthly or 12 months =====
+window._bzBilling = localStorage.getItem('bz_billingChoice') || 'month';
+window.bzPickBilling = function (mode) {
+    window._bzBilling = mode;
+    localStorage.setItem('bz_billingChoice', mode);
+    const paid = window._bzAccountType === 'paid';
+    const m = document.getElementById('bzBillMonth'), y = document.getElementById('bzBillYear');
+    if (m) { m.style.background = mode === 'month' ? '#0f172a' : '#fff'; m.style.color = mode === 'month' ? '#fff' : '#0f172a'; }
+    if (y) { y.style.background = mode === 'year' ? '#0f172a' : '#fff'; y.style.color = mode === 'year' ? '#fff' : '#0f172a'; }
+    const note = document.getElementById('bzBillingNote');
+    if (note) {
+        if (paid) {
+            note.textContent = mode === 'year'
+                ? 'This account costs R790,000 for 12 months — we email you the bank details to pay it.'
+                : 'This account will charge you R95,000 every month.';
+        } else {
+            note.textContent = mode === 'year'
+                ? 'This account will charge you R9,500 for the whole 12 months.'
+                : 'This account will charge you R1,000 every month.';
+        }
+    }
+    const st = document.getElementById('bzSignupSubText');
+    if (st) st.textContent = paid
+        ? (mode === 'year' ? 'Rich Investment Account — R790,000 for 12 months' : 'Rich Investment Account — R95,000 per month')
+        : (mode === 'year' ? 'Connection Account — R9,500 for 12 months' : 'Connection Account — R1,000 per month');
+    const btn = document.getElementById('signupSubmitBtn');
+        if (btn && paid) btn.innerHTML = '<span id="bzSignupBtnText">Create account</span>';
+};
 function showSignup() {
     const paid = window._bzAccountType === 'paid';
     const red = '#dc2626', black = '#0f172a';
@@ -8216,8 +8344,11 @@ function showSignup() {
     const t = document.getElementById('bzSignupTitle');
     if (t) t.textContent = paid ? 'Create Rich Investment Account' : 'Create Connection Account';
     // Subtitle text + small logo icon before it (black for free, red crown for paid)
+    window._bzBilling = 'month';
+    localStorage.setItem('bz_billingChoice', 'month');
+    if (typeof bzPickBilling === 'function') bzPickBilling('month');
     const st = document.getElementById('bzSignupSubText');
-    if (st) st.textContent = paid ? "Rich Investment Account — R95,000 for 12 months" : 'Connection Account — R1,000 per month';
+    if (st) st.textContent = paid ? 'Rich Investment Account — R95,000 per month' : 'Connection Account — R1,000 per month';
     // Header line — says what THIS account is actually for
     const hs = document.getElementById('bzAuthSubtitle');
     if (hs) hs.textContent = paid
@@ -8234,14 +8365,13 @@ function showSignup() {
         const el = document.getElementById(id); if (el) el.style.borderColor = '#0f172a';
     });
     // Submit button — red with full logo icon for paid, blue with user-check for free
-    const btn = document.getElementById('signupSubmitBtn');
+        const btn = document.getElementById('signupSubmitBtn');
     if (btn) {
-                btn.style.background = '#ffffff';
-        btn.style.color = red;
-        btn.style.border = '1px solid ' + red;
+        btn.style.background = paid ? '#1e3a8a' : '#ec4899';
+        btn.style.color = '#ffffff';
+        btn.style.border = '1px solid ' + (paid ? '#1e3a8a' : '#ec4899');
         btn.style.boxShadow = 'none';
-        btn.innerHTML = bzMiniLogo(18) + '<span id="bzSignupBtnText">' +
-            (paid ? 'Continue to payfast.com' : 'Create account') + '</span>';
+        btn.innerHTML = '<span id="bzSignupBtnText">Create account</span>';
     }
     document.getElementById('loginForm').classList.add('hidden');
     document.getElementById('signupForm').classList.remove('hidden');
@@ -8266,7 +8396,7 @@ async function startPaidPayFastRedirect(name, email, password) {
             body: JSON.stringify({
                 amount: RICH_SUBSCRIPTION_AMOUNT,
                 itemName: 'BeelzeChat Rich Account Subscription',
-                itemDesc: 'R95,000 once off — Rich Investment Account access',
+                itemDesc: 'R95,000 for one month — Rich Investment Account access',
                 nameFirst: (name || '').split(' ')[0],
                 email: email,
                 orderRef: orderRef
@@ -9623,6 +9753,26 @@ function renderCommentHTML(c, postId, allUsersMap) {
 
 
 // createPostElement — now async, fetches author if missing
+// Comments-off notice — matches the app's own popups
+function bzShowCommentsOff() {
+    var old = document.getElementById('bzCommentsOff'); if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'bzCommentsOff';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999998;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:22px;';
+    ov.innerHTML =
+      '<div style="background:#fff;border-radius:22px;width:100%;max-width:340px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.35);">' +
+        '<div style="position:relative;width:56px;height:56px;margin:0 auto;display:flex;align-items:center;justify-content:center;">' +
+          '<i data-lucide="message-circle" style="position:absolute;width:56px;height:56px;color:#0f172a;stroke-width:1.5;"></i>' +
+          '<i data-lucide="minus" style="position:relative;width:24px;height:24px;color:#dc2626;stroke-width:2.5;z-index:2;"></i>' +
+        '</div>' +
+        '<div style="font-weight:900;font-size:17px;color:#0f172a;margin-top:10px;">Comments are disabled</div>' +
+        '<div style="font-size:13px;color:#64748b;line-height:1.5;margin-top:8px;">The person who posted this turned comments off for this post.</div>' +
+        '<button onclick="document.getElementById(\'bzCommentsOff\').remove();" style="width:100%;margin-top:18px;background:#0f172a;color:#fff;border:none;border-radius:14px;padding:13px;font-weight:800;font-size:14px;cursor:pointer;">Okay</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    if (window.lucide) lucide.createIcons();
+}
+
 async function createPostElement(post) {
     // Fetch author if not in allUsers
     let author = allUsers[post.userId];
@@ -9699,7 +9849,7 @@ if (post.commentsEnabled !== false) {
             
         </div>`;
 } else {
-    cmts = '<div class="comments-disabled">Comments disabled</div>';
+    cmts = '';
 }
 
 
@@ -9753,18 +9903,16 @@ if (post.commentsEnabled !== false) {
 
             ${imgs}
         </div>
-        <div class="post-stats" style="justify-content:flex-start;">
-            <div class="post-stat" style="color:#3b82f6;font-weight:700;"><i data-lucide="eye" style="color:#3b82f6;"></i>${formatCount(tv)} Views</div>
-        </div>
         <div class="post-actions" style="justify-content:flex-start;">
+            <div class="post-stat" style="color:#0f172a;font-weight:700;font-size:12.5px;"><i data-lucide="eye" style="color:#0f172a;"></i>${formatCount(tv)}</div>
     ${post.likesEnabled === false ? '' : `
-    <button class="post-action-btn${liked ? ' liked' : ''}" data-postid="${post.id}" data-action="like" style="flex:unset;display:flex;align-items:center;gap:6px;padding:10px 16px;">
-        <i data-lucide="heart" style="color:${liked ? '#ef4444' : '#94a3b8'};"></i>
-                <span data-likes="${tl}" style="color:#3b82f6;font-size:13px;font-weight:700;">${formatCount(tl)}</span>
+    <button class="post-action-btn${liked ? ' liked' : ''}" data-postid="${post.id}" data-action="like">
+        <i data-lucide="heart" style="color:#0f172a;"></i>
+        <span data-likes="${tl}">${formatCount(tl)}</span>
     </button>`}
-    <button class="post-action-btn" data-postid="${post.id}" data-action="comment" style="flex:unset;display:flex;align-items:center;gap:6px;padding:10px 16px;">
-        <i data-lucide="message-circle" style="color:#3b82f6;"></i>
-        <span style="color:#3b82f6;font-size:13px;font-weight:700;">${formatCount((post.comments||[]).length)}</span>
+    <button class="post-action-btn" data-postid="${post.id}" data-action="comment" ${post.commentsEnabled === false ? 'data-comments-off="1"' : ''}>
+        <i data-lucide="${post.commentsEnabled === false ? 'minus' : 'message-circle'}" style="color:#0f172a;"></i>
+        <span>${post.commentsEnabled === false ? '' : formatCount((post.comments||[]).length)}</span>
     </button>
 </div>
         ${cmts}
@@ -9809,6 +9957,8 @@ div.querySelector('.post-author-avatar')?.addEventListener('click', e => {
     });
     div.querySelector('[data-action="comment"]')?.addEventListener('click', e => {
     e.stopPropagation();
+    const btn = e.target.closest('button');
+    if (btn && btn.dataset.commentsOff === '1') { bzShowCommentsOff(); return; }
     const sec = div.querySelector(`#comments-section-${post.id}`);
     if (sec) {
         sec.style.display = sec.style.display === 'none' ? 'block' : 'none';
@@ -10246,8 +10396,10 @@ document.getElementById('createPostForm').addEventListener('submit', async e => 
         realViews: 0, realLikes: 0, likedBy: [], viewedBy: [],
         comments: [], commentsEnabled: allowComments,
         likesEnabled: allowLikes,
-        expiresAt: Date.now() + (30  * 24 * 60 * 60 * 1000)
+        expiresAt: Date.now() + (30  * 24 * 60 * 60 * 1000),
+        protectedFromAutoDelete: bzProtectNewOn()
     };
+    
     try {
         const docRef = await db.collection('posts').add(newPostData);
         showToast('success', 'Posted!', 'Live now');
@@ -11639,7 +11791,6 @@ document.addEventListener('click', function(e) {
 })();
 
 window.bzShowGuestDock = function() {
-    if (window.bzShowConnectionGate) return window.bzShowConnectionGate();
     const d = document.getElementById('bzGuestDock'); if (!d) return;
     d.classList.remove('show'); void d.offsetWidth;   // restart the slide-in animation
     d.classList.add('show');
@@ -11662,6 +11813,8 @@ window.bzDismissGuestDock = function() {
 };
 window.bzHideGuestDock = function() {
     const d = document.getElementById('bzGuestDock'); if (d) d.classList.remove('show');
+    const fab = document.getElementById('bzGateFab'); if (fab) fab.style.display = 'none';
+    const gw = document.getElementById('bzGuestWelcome'); if (gw) gw.remove();
 };
 
 // Sign in button → opens the sign-in form only when pressed
@@ -11704,7 +11857,15 @@ window.bzEnterVisitorMode = async function() {
     // Guest look of the profile button: a plain person icon instead of a skeleton
     const pb = document.getElementById('profileBtn');
     if (pb) { pb.style.animation = 'none'; pb.style.background = '#f1f5f9'; pb.style.color = '#0f172a'; pb.innerHTML = '<i data-lucide="user" style="width:18px;height:18px;stroke-width:1.5;"></i>'; }
-    bzShowGuestDock();
+    // Land on the feed first — nothing blocks it. After 5 seconds the create-account card appears.
+    if (window._bzInviteTimer) clearTimeout(window._bzInviteTimer);
+    window._bzInviteTimer = setTimeout(function () {
+        if (localStorage.getItem('sxchatUser')) return;
+        if (window._bzVisitor !== true) return;
+        if (document.getElementById('bzConnGate') || document.getElementById('bzGuestWelcome')) return;
+        if (typeof bzShowGuestWelcome === 'function') bzShowGuestWelcome();
+        bzShowGuestDock();
+    }, 5000);
     await bzEnsureGuestSession();
     await bzLoadGuestUsers();
     try { await loadAllPosts(); } catch (e) { console.error(e); }
@@ -11745,19 +11906,20 @@ window.showAccountChoice = function() {
             <div style="margin-top:12px;">${bzMiniBelt(46)}</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px;">
-            <div style="background:#fff;border:none;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(15,23,42,0.10);">
+            <div style="background:#fff;border:2px solid #bfdbfe;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(15,23,42,0.10);">
+            
                 <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-                    <div style="width:38px;height:38px;border-radius:10px;background:#eff6ff;display:flex;align-items:center;justify-content:center;"><i data-lucide="crown" style="width:19px;height:19px;color:#1d4ed8;stroke-width:1.5;"></i></div>
+                    <div style="width:38px;height:38px;border-radius:10px;background:#eff6ff;display:flex;align-items:center;justify-content:center;"><i data-lucide="crown" style="width:17px;height:17px;color:#dc2626;stroke-width:1;"></i></div>
                     <div>
                         <div style="font-weight:900;font-size:16px;color:#0f172a;">Create Connection Account</div>
-                        <div style="font-size:11.5px;color:#1d4ed8;font-weight:800;margin-top:2px;">R1,000 per month — connect, buy and sell</div>
+                                                <div style="font-size:11.5px;color:#1d4ed8;font-weight:800;margin-top:2px;">R1,000 per month — or R9,500 for 12 months</div>
                     </div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334155;">
                     ${bzTick('Access People, chat, posts and Marketplace')}
                     ${bzTick('Sell and buy')}
                     ${bzTick('No reach limit')}
-                    <div style="display:flex;align-items:flex-start;gap:7px;"><i data-lucide="phone" style="width:15px;height:15px;color:#22c55e;stroke-width:2;flex-shrink:0;margin-top:2px;"></i><span>Sign up with your email + phone number</span></div>
+                    <div style="display:flex;align-items:flex-start;gap:7px;"><i data-lucide="phone" style="width:14px;height:14px;color:#22c55e;stroke-width:1;flex-shrink:0;margin-top:2px;"></i><span>Sign up with your email + phone number</span></div>
                 </div>
                 <a onclick="document.getElementById('bzFreePointsFull').style.display='flex';this.style.display='none';" style="display:block;margin-top:8px;font-size:12px;font-weight:800;color:#1d4ed8;cursor:pointer;text-decoration:underline;">Read more…</a>
                 <div id="bzFreePointsFull" style="display:none;flex-direction:column;gap:6px;font-size:13px;color:#334155;margin-top:6px;">
@@ -11766,14 +11928,14 @@ window.showAccountChoice = function() {
                     ${bzTick('Unlimited promotion for your business')}
                     ${bzTick('Pay for storage any time')}
                                </div>
-                <button onclick="bzChooseAccount('free');" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffffff;color:#dc2626;border:1px solid #dc2626;border-radius:14px;padding:13px;font-weight:800;font-size:14px;cursor:pointer;">${bzMiniLogo(18)}<span>Create Connection Account</span></button>
+                <button onclick="bzChooseAccount('free');" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:#ec4899;color:#ffffff;border:1px solid #ec4899;border-radius:14px;padding:13px;font-weight:800;font-size:14px;cursor:pointer;">Create account</button>
             </div>
-                        <div style="background:#fff;border:none;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(220,38,38,0.14);">
+                        <div style="background:#fff;border:2px solid #bfdbfe;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(15,23,42,0.10);">
                 <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-                    <div style="width:38px;height:38px;border-radius:10px;background:#fef2f2;display:flex;align-items:center;justify-content:center;"><i data-lucide="crown" style="width:19px;height:19px;color:#dc2626;stroke-width:1.5;"></i></div>
+                    <div style="width:38px;height:38px;border-radius:10px;background:#fef2f2;display:flex;align-items:center;justify-content:center;"><i data-lucide="crown" style="width:17px;height:17px;color:#1d4ed8;stroke-width:1;"></i></div>                    
                     <div>
                         <div style="font-weight:900;font-size:16px;color:#0f172a;">Create Rich Investment Account</div>
-                        <div style="font-size:11.5px;color:#dc2626;font-weight:800;margin-top:2px;">R95,000 for 12 months — invest and sell advertising</div>
+                        <div style="font-size:11.5px;color:#dc2626;font-weight:800;margin-top:2px;">R95,000 per month — or R790,000 for 12 months</div>
                     </div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334155;">
@@ -11795,7 +11957,7 @@ ${bzTick('Everything in Free')}
                     ${bzTick('Rich verified badge on your profile')}
                     ${bzTick('Full marketing and uniting platform access')}
                 </div>
-                <button onclick="bzChooseAccount('paid');" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffffff;color:#dc2626;border:1px solid #dc2626;border-radius:14px;padding:13px;font-weight:800;font-size:14px;cursor:pointer;">${bzMiniLogo(18)}<span>Create Paid Account</span></button>
+                <button onclick="bzChooseAccount('paid');" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:#1e3a8a;color:#ffffff;border:1px solid #1e3a8a;border-radius:14px;padding:13px;font-weight:800;font-size:14px;cursor:pointer;">Create account</button>
             </div>
         </div>
         <button onclick="document.getElementById('bzChoiceScreen').remove();document.getElementById('authScreen').style.display='flex';" style="width:100%;margin-top:14px;padding:12px;border:none;background:none;color:#64748b;font-weight:800;cursor:pointer;">Close</button>
@@ -11815,7 +11977,8 @@ window.bzShowFreeSignup = function() {
         <div style="text-align:center;padding:10px 0 16px;">
             ${bzBrandLogo(52)}
             <div style="font-weight:900;font-size:19px;color:#0f172a;margin-top:8px;">Create Connection Account</div>
-                        <div style="font-size:13px;color:#64748b;">Create it now — R1,000 / month keeps it open</div>
+                        <div style="font-size:13px;color:#64748b;">Create it now — R1,000 / month, or R9,500 for 12 months</div>
+
         </div>
         <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;">
             <input type="text" id="bzFreeName" placeholder="Full name" style="width:100%;padding:13px 14px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:15px;outline:none;box-sizing:border-box;">
@@ -11870,7 +12033,7 @@ window.bzCreateFreeAccount = async function() {
             createdAt: Date.now(), online: true, blockedUsers: [], profilePic: null, bio: '',
             userAgent: navigator.userAgent, googleAuth: false, richVerified: false,
             accountType: 'connection', connectionAccount: true, connectionLocked: true,
-            lockAfter: Date.now() + 39000,   /* 39s grace — change 39000 to 20000 for 20 seconds */
+            lockAfter: Date.now() + 30000,   /* 30s grace */
             connectionFee: 1000, connectionPayments: {}, connectionSince: Date.now()
         });
         document.getElementById('bzFreeSignup')?.remove();
@@ -13566,6 +13729,7 @@ document.getElementById('sellForm').addEventListener('submit', async e => {
         images: [...sellImages],
         sellerId: currentUser.id, sellerName: currentUser.name,
         createdAt: Date.now(),
+        protectedFromAutoDelete: bzProtectNewOn(),
         baseViews: bv, baseLikes: Math.floor(bv*0.18),
         realViews: 0, realLikes: 0, likedBy: []
     });
@@ -13615,6 +13779,25 @@ function getAutoDeleteDays() {
     return (isNaN(v) || v < 1) ? 90 : v;
 }
 function getAutoDeleteMs() { return getAutoDeleteDays() * 24 * 60 * 60 * 1000; }
+
+// ===== Protect-new toggle (posts + marketplace) =====
+function bzProtectNewOn() { return localStorage.getItem('bz_protectNew') === '1'; }
+function bzSyncProtectNew() {
+    const cb = document.getElementById('protectNewToggle');
+    const bar = document.getElementById('protectNewSlider');
+    const knob = document.getElementById('protectNewKnob');
+    const on = bzProtectNewOn();
+    if (cb) cb.checked = on;
+    if (bar) bar.style.background = on ? '#15803d' : '#cbd5e1';
+    if (knob) knob.style.left = on ? '23px' : '3px';
+}
+function bzSetProtectNew(on) {
+    localStorage.setItem('bz_protectNew', on ? '1' : '0');
+    bzSyncProtectNew();
+    showToast(on ? 'success' : 'info', on ? 'Protection ON' : 'Protection OFF',
+        on ? 'Every new post and listing is now protected' : 'New posts and listings follow the delete rule again');
+}
+bzSyncProtectNew();
 
 // ===== Deletion Log (persistent in localStorage) =====
 function getAutoDeleteLog() {
@@ -13964,32 +14147,16 @@ setInterval(() => purgeOldData(false), 6 * 60 * 60 * 1000);
 
 
 (function () {
-          var SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
-          var rendered = false;
-          var widgetId = null;
-          function render() {
-            if (rendered || !window.grecaptcha || !grecaptcha.render) return;
-            var box = document.getElementById('bzSignupCaptcha');
-            if (!box) return;
-            widgetId = grecaptcha.render(box, { sitekey: SITE_KEY, theme: 'light' });
-            rendered = true;
-          }
-          window.bzRecaptchaOnload = render;
-          var tries = 0;
-          var timer = setInterval(function () {
-            render();
-            if (rendered || ++tries > 40) clearInterval(timer);
-          }, 250);
           document.getElementById('signupForm').addEventListener('submit', function (e) {
-            // Read the create-account widget by ITS id — never "the first widget on the page".
-            var token = (widgetId !== null && window.grecaptcha && grecaptcha.getResponse)
-              ? grecaptcha.getResponse(widgetId) : '';
-            if (token) return;
+            var box = document.getElementById('bzHumanCheck');
+            var honey = document.getElementById('bzHoney');
+            var err = document.getElementById('bzSignupCaptchaError');
+            if (honey && honey.value) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+            if (box && box.checked) return;
             e.preventDefault();
             e.stopImmediatePropagation();
-            var err = document.getElementById('bzSignupCaptchaError');
             if (err) {
-              err.textContent = 'Please tick the reCAPTCHA box before creating your account.';
+              err.textContent = 'Please tick "I am a real person" before creating your account.';
               err.classList.add('show');
             }
           }, true);
@@ -14088,7 +14255,7 @@ function renderPaidSignups(rows) {
   const list = document.getElementById('paidSignupsList');
   list.innerHTML = '';
   if (!rows.length) {
-    list.innerHTML = '<div style="text-align:center;padding:40px;color:#94a3b8;">No paid signups yet — people who pay R95,000 will appear here.</div>';
+        list.innerHTML = '<div style="text-align:center;padding:40px;color:#94a3b8;">No paid signups yet — people who pay R95,000 or R790,000 will appear here.</div>';
     return;
   }
   rows.forEach(r => {
@@ -15698,7 +15865,7 @@ setTimeout(() => {
     if (document.getElementById('bzConnGate')) return;
     var ov = document.createElement('div');
     ov.id = 'bzConnGate';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:9999998;background:rgba(15,23,42,0.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999998;background:transparent;display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:none;';
     ov.innerHTML =
       '<div style="background:#fff;border-radius:22px;width:100%;max-width:340px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.35);border:1px solid ' + NAVY + ';position:relative;">' +
                 '<svg width="0" height="0" style="position:absolute;width:0;height:0;" aria-hidden="true"><defs><linearGradient id="bzKingGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#dc2626" class="bzKgA"></stop><stop offset="50%" stop-color="#3b82f6" class="bzKgB"></stop><stop offset="100%" stop-color="#22c55e" class="bzKgC"></stop></linearGradient></defs></svg>' +
@@ -15708,8 +15875,8 @@ setTimeout(() => {
         '</div>' +
         '<div style="font-weight:900;font-size:19px;color:' + NAVY + ';margin-top:10px;">Create Account</div>' +
         '<div style="font-size:13px;color:#334155;line-height:1.55;margin:12px 0 16px;text-align:center;">' +
-          '<div style="font-size:12.5px;color:#334155;line-height:1.45;text-align:left;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;"><b>Connection Account</b> — R1,000 per month. Full app use, unlimited ads, and connect with jobs, services and hiring.</div>' +
-          '<div style="font-size:12.5px;color:#334155;line-height:1.45;text-align:left;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;"><b>Rich Investment Account</b> — R95,000 for 12 months. Shares in BeelzeChat, a share of app income, the right to sell ads, and your own Rich Earnings box.</div>' +
+                    '<div style="font-size:12.5px;color:#334155;line-height:1.45;text-align:left;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;"><b>Connection Account</b> — R1,000 per month, or R9,500 for 12 months. Full app use, unlimited ads, and connect with jobs, services and hiring.</div>' +
+            '<div style="font-size:12.5px;color:#334155;line-height:1.45;text-align:left;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;"><b>Rich Investment Account</b> — R95,000 per month, or R790,000 for 12 months. Shares in BeelzeChat, a share of app income, the right to sell ads, and your own Rich Earnings box.</div>' +
         '</div>' +
         bzGateBelt() +
         '<button onclick="document.getElementById(\'bzConnGate\').remove();document.body.style.overflow=\'\';showAccountChoice();" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:' + NAVY + ';color:#fff;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:14px;cursor:pointer;"><i data-lucide="crown" style="width:16px;height:16px;color:#fff;stroke-width:1;"></i> Create account</button>' +
@@ -15717,7 +15884,8 @@ setTimeout(() => {
         '<button onclick="document.getElementById(\'bzConnGate\').remove();document.body.style.overflow=\'\';bzViewAsGuest();" style="width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;background:#f8fafc;color:#475569;border:1px solid #cbd5e1;border-radius:12px;padding:13px;font-weight:800;font-size:14px;cursor:pointer;"><i data-lucide="eye" style="width:16px;height:16px;color:#475569;stroke-width:1;"></i> View as guest</button>' +
       '</div>';
         document.body.appendChild(ov);
-    lockScroll(true);
+    if (ov.firstElementChild) ov.firstElementChild.style.pointerEvents = 'auto';
+    lockScroll(false);
     if (window.lucide) lucide.createIcons();
   };
 
@@ -15751,10 +15919,18 @@ setTimeout(() => {
 
   /* ---- 2. PAY NOTICE: shown after signup, and when admin locks the account ---- */
 window.bzShowPayNotice = function (locked) {
+    /* A Rich account never sees the R1,000 / R9,500 connection popup —
+       it gets the Rich lock-up instead, whoever called this. */
+    var _ru = null; try { _ru = JSON.parse(localStorage.getItem('sxchatUser') || 'null'); } catch (e) {}
+    if (_ru && (_ru.accountType === 'rich' || _ru.richPending === true)) {
+        if (locked === true) window.bzShowRichLock(_ru.richTier);
+        return;
+    }
     /* Already on screen in the same state? Leave it alone. Rebuilding it wipes the
        button's own loading spinner and can swallow a tap that is in progress. */
     if (document.getElementById('bzConnPay') && window._bzPayLocked === (locked === true)) return;
     var old = document.getElementById('bzConnPay'); if (old) old.remove();
+    var _billYear = localStorage.getItem('bz_billingChoice') === 'year';
     window._bzPayLocked = locked === true;
     var ov = document.createElement('div');
     ov.id = 'bzConnPay';
@@ -15769,9 +15945,9 @@ window.bzShowPayNotice = function (locked) {
           '<div>• It connects you to the people, services and jobs .</div>' +
           '<div>• It takes a team to run and maintain it — that team gets paid.</div>' +
         '</div>' +
-        '<div style="font-weight:900;font-size:26px;color:' + NAVY + ';margin:10px 0 2px;">R1,000<span style="font-size:13px;font-weight:700;color:#64748b;"> / month</span></div>' +
-        '<div style="font-size:12px;color:#64748b;margin-bottom:16px;">Pay R1,000 for one month — your account unlocks as soon as payment is confirmed.</div>' +
-        '<button onclick="bzConnPay()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:' + NAVY + ';color:#fff;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:14px;cursor:pointer;"><i data-lucide="credit-card" style="width:16px;height:16px;color:#fff;stroke-width:1;"></i> Pay R1,000</button>' +
+             '<div style="font-weight:900;font-size:26px;color:' + NAVY + ';margin:10px 0 2px;">' + (_billYear ? 'R9,500' : 'R1,000') + '<span style="font-size:13px;font-weight:700;color:#64748b;"> ' + (_billYear ? '/ 12 months' : '/ month') + '</span></div>' +
+        '<div style="font-size:12px;color:#64748b;margin-bottom:16px;">' + (_billYear ? 'Pay R9,500 for the whole 12 months — your account unlocks as soon as payment is confirmed.' : 'Pay R1,000 for one month — your account unlocks as soon as payment is confirmed.') + '</div>' +
+        '<button onclick="bzConnPay()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:' + NAVY + ';color:#fff;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:14px;cursor:pointer;"><i data-lucide="credit-card" style="width:16px;height:16px;color:#fff;stroke-width:1;"></i> ' + (_billYear ? 'Pay R9,500' : 'Pay R1,000') + '</button>' +
         (locked
                     ? '<button id="bzConnSignOutBtn" onclick="bzConnSignOut()" style="width:100%;margin-top:8px;background:#fff;color:' + BLUE + ';border:1px solid ' + BLUE + ';border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">Sign out</button>'
           : '<button onclick="document.getElementById(\'bzConnPay\').remove();document.body.style.overflow=\'\';" style="width:100%;margin-top:8px;background:#fff;color:' + NAVY + ';border:1px solid #cbd5e1;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;">Continue for now</button>') +
@@ -15781,7 +15957,43 @@ window.bzShowPayNotice = function (locked) {
     if (window.lucide) lucide.createIcons();
   };
 
-    /* ---- 2b. REAL R175 PAYMENT — straight to PayFast ---- */
+      /* ---- 2a-2. RICH LOCK-UP — same shell as the connection lock, rich content only ---- */
+window.bzShowRichLock = function (tier) {
+    var old = document.getElementById('bzRichLock'); if (old) old.remove();
+    var conn = document.getElementById('bzConnPay'); if (conn) conn.remove();   /* never stack the R9,500 popup */
+    window._bzPayLocked = false;
+    var me = null; try { me = JSON.parse(localStorage.getItem('sxchatUser') || 'null'); } catch (e) {}
+    if (tier !== 'year' && tier !== 'month') tier = (me && me.richTier) || (localStorage.getItem('bz_billingChoice') === 'year' ? 'year' : 'month');
+    var _year = tier === 'year';
+    var ov = document.createElement('div');
+    ov.id = 'bzRichLock';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999997;background:#e8eaf6;display:flex;align-items:center;justify-content:center;padding:20px;';
+    ov.innerHTML =
+      '<div style="background:#fff;border-radius:22px;width:100%;max-width:360px;padding:24px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);border:1px solid #dc2626;">' +
+        logo(60) +
+        '<div style="font-weight:900;font-size:19px;color:#0f172a;margin-top:10px;">Pay your Rich Investment Account</div>' +
+        '<div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#334155;margin:14px 0 6px;text-align:left;line-height:1.5;">' +
+          '<div>• Your account is created — it unlocks the moment payment is confirmed.</div>' +
+          '<div>• Your shares in the app and your share of its income.</div>' +
+          '<div>• Full access for the whole period you pay for.</div>' +
+          '<div>• Access to market products and wealthy partners.</div>' +
+        '</div>' +
+        '<div style="font-weight:900;font-size:26px;color:#dc2626;margin:10px 0 2px;">' + (_year ? 'R790,000' : 'R95,000') + '<span style="font-size:13px;font-weight:700;color:#64748b;"> ' + (_year ? '/ 12 months' : '/ month') + '</span></div>' +
+        '<div style="font-size:12px;color:#64748b;margin-bottom:16px;">' + (_year ? 'This one is paid by EFT — email us and we send the bank details and the agreement.' : 'Pay R95,000 for one month — your account unlocks as soon as payment is confirmed.') + '</div>' +
+        (_year
+          ? '<a href="mailto:support@beelzechat.co.za?subject=Rich%20Investment%20Account%20-%20R790,000%20for%2012%20months" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#dc2626;color:#fff;border-radius:12px;padding:14px;font-weight:800;font-size:14px;text-decoration:none;box-sizing:border-box;"><i data-lucide="mail" style="width:16px;height:16px;color:#fff;stroke-width:1;"></i> Email us</a>'
+          : '<button id="richPayBtn" onclick="bzRichPay()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:#dc2626;color:#fff;border:none;border-radius:12px;padding:14px;font-weight:800;font-size:14px;cursor:pointer;"><i data-lucide="credit-card" style="width:16px;height:16px;color:#fff;stroke-width:1;"></i> Pay R95,000</button>') +
+        '<button onclick="bzRichSignOut()" style="width:100%;margin-top:10px;background:#fff;color:#94a3b8;border:none;padding:8px;font-weight:700;font-size:11.5px;cursor:pointer;">Sign out</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    lockScroll(true);
+    if (window.lucide) lucide.createIcons();
+};
+window.bzRichSignOut = function () {
+    try { localStorage.removeItem('sxchatUser'); } catch (e) {}
+    if (typeof bzConnSignOut === 'function') { bzConnSignOut(); return; }
+    location.reload();
+};
   window.bzConnPay = async function () {
     var me = null;
     try { me = JSON.parse(localStorage.getItem('sxchatUser') || 'null'); } catch (e) {}
@@ -15817,9 +16029,9 @@ window.bzShowPayNotice = function (locked) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            amount: '1000.00',
+            amount: (localStorage.getItem('bz_billingChoice') === 'year' ? '9500.00' : '1000.00'),
             itemName: 'BeelzeChat Connection Account',
-            itemDesc: 'R1,000 / month — connection account',
+            itemDesc: (localStorage.getItem('bz_billingChoice') === 'year' ? 'R9,500 for 12 months — connection account' : 'R1,000 / month — connection account'),
             nameFirst: (me.name || '').split(' ')[0],
             email: me.identifier || '',
             orderRef: orderRef
@@ -15940,13 +16152,18 @@ window.bzShowPayNotice = function (locked) {
           if (v.connectionLocked === true) {
             var due = v.lockAfter || 0;
             var wait = due - Date.now();
+            /* WHICH lock screen — read from the account's own type, never guessed */
+            var showLock = function () {
+              if (v.accountType === 'rich') window.bzShowRichLock(v.richTier);
+              else window.bzShowPayNotice(true);
+            };
             if (wait <= 0) {
-              window.bzShowPayNotice(true);            // signal goes up FIRST...
+              showLock();                              // signal goes up FIRST...
               bzDropHold();                            // ...cover comes down only after it is on screen
             } else {
               // grace window still running (a brand new signup) — the app stays usable
               bzDropHold();
-              window._bzLockTimer = setTimeout(function () { window.bzShowPayNotice(true); }, wait);
+              window._bzLockTimer = setTimeout(showLock, wait);
             }
           } else if (window._bzPayLocked) {
             var ov = document.getElementById('bzConnPay'); if (ov) ov.remove();
@@ -15980,6 +16197,12 @@ window.bzShowPayNotice = function (locked) {
       setInterval(function () { watch(savedUid()); }, 1000);
       // 3. Permanent: if the account is still locked and the popup got closed, put it back
       setInterval(function () {
+        var su = null; try { su = JSON.parse(localStorage.getItem('sxchatUser') || 'null'); } catch (e) {}
+        if (su && su.accountType === 'rich') {
+          /* Rich: only the 30-second signup timer or an admin lock may open this screen.
+             This repeater used to fire 600ms after signup — before the account was ever seen. */
+          return;
+        }
         if (window._bzPayLocked && !document.getElementById('bzConnPay')) window.bzShowPayNotice(true);
       }, 600);
     } catch (e) { console.log('Connection watch skipped:', e.message); }
@@ -16145,7 +16368,8 @@ window.bzRenderRichInv = function () {
   });
 
   var countEl = document.getElementById('bzRichCount');
-  if (countEl) countEl.textContent = all.filter(window.bzIsRich).length + ' rich / ' + all.length;
+    if (countEl) countEl.textContent = all.filter(window.bzIsRich).length + ' rich · ' + all.filter(function (u) { return u.connectionLocked === true; }).length + ' locked · ' + all.length + ' total';
+
 
   if (!rows.length) {
     list.innerHTML = '<div style="text-align:center;padding:40px;color:#94a3b8;">No accounts found.</div>';
@@ -16159,12 +16383,18 @@ window.bzRenderRichInv = function () {
     var avatar = pic
       ? '<img src="' + pic + '" style="width:100%;height:100%;object-fit:cover;">'
       : (u.name || 'U').charAt(0).toUpperCase();
-    return '<div data-uid="' + u.id + '" class="bzRichRow" style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid ' + (isRich ? '#fecaca' : '#e2e8f0') + ';border-radius:14px;padding:12px;cursor:pointer;">' +
+    var locked = u.connectionLocked === true;
+    return '<div data-uid="' + u.id + '" class="bzRichRow" style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid ' + (locked ? '#fecaca' : (isRich ? '#fecaca' : '#e2e8f0')) + ';border-radius:14px;padding:12px;cursor:pointer;">' +
       '<div style="width:40px;height:40px;border-radius:50%;background:' + (isRich ? '#fef2f2' : '#f1f5f9') + ';color:' + (isRich ? '#dc2626' : '#64748b') + ';display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;flex-shrink:0;">' + avatar + '</div>' +
       '<div style="flex:1;min-width:0;">' +
         '<div style="font-weight:800;font-size:14px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (u.name || 'Unnamed') + '</div>' +
         '<div style="font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (u.identifier || u.email || 'no contact') + ' &middot; R' + amt.toFixed(2) + '</div>' +
+        '<div style="display:flex;align-items:center;gap:5px;margin-top:5px;flex-wrap:wrap;">' +
+          '<span style="font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:' + (isRich ? '#fef2f2' : '#eff6ff') + ';color:' + (isRich ? '#b91c1c' : '#1d4ed8') + ';border:1px solid ' + (isRich ? '#fecaca' : '#bfdbfe') + ';">' + (isRich ? 'RICH INVESTMENT' : 'CONNECTION') + '</span>' +
+          '<span style="font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:' + (locked ? '#fef2f2' : '#f0fdf4') + ';color:' + (locked ? '#b91c1c' : '#15803d') + ';border:1px solid ' + (locked ? '#fecaca' : '#bbf7d0') + ';">' + (locked ? 'LOCKED' : 'ACTIVE') + '</span>' +
+        '</div>' +
       '</div>' +
+      '<button data-uid="' + u.id + '" data-locked="' + (locked ? '1' : '0') + '" class="bzRichLockBtn" title="' + (locked ? 'Unlock this account' : 'Lock this account') + '" style="background:' + (locked ? NAVY : '#fff') + ';color:' + (locked ? '#fff' : NAVY) + ';border:1px solid ' + NAVY + ';border-radius:10px;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0;display:flex;align-items:center;gap:4px;"><i data-lucide="' + (locked ? 'unlock' : 'lock') + '" style="width:13px;height:13px;color:' + (locked ? '#fff' : NAVY) + ';stroke-width:1;"></i>' + (locked ? 'Unlock' : 'Lock') + '</button>' +
       '<div data-uid="' + u.id + '" data-on="' + (isRich ? '1' : '0') + '" class="bzRichSwitch" style="width:44px;height:24px;border-radius:999px;background:' + (isRich ? '#16a34a' : '#cbd5e1') + ';position:relative;flex-shrink:0;cursor:pointer;">' +
         '<div style="position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.3);transition:transform 0.15s;transform:translateX(' + (isRich ? '20px' : '0') + ');"></div>' +
       '</div>' +
@@ -16177,10 +16407,37 @@ window.bzRenderRichInv = function () {
       window.bzSetRich(sw.getAttribute('data-uid'), sw.getAttribute('data-on') !== '1');
     };
   });
+  Array.prototype.forEach.call(list.querySelectorAll('.bzRichLockBtn'), function (b) {
+    b.onclick = function (ev) {
+      ev.stopPropagation();
+      window.bzRichLock(b.getAttribute('data-uid'), b.getAttribute('data-locked') === '1');
+    };
+  });
   Array.prototype.forEach.call(list.querySelectorAll('.bzRichRow'), function (row) {
     row.onclick = function () { window.bzShowUserProfile(row.getAttribute('data-uid')); };
   });
   if (window.lucide) lucide.createIcons();
+};
+
+window.bzRichLock = async function (uid, locked) {
+  var u = (window._bzRichRows || []).filter(function (r) { return r.id === uid; })[0];
+  if (!u) return;
+  var nowLocked = !locked;
+  try {
+    await db.collection('users').doc(uid).update(nowLocked
+      ? { connectionLocked: true, lockAfter: Date.now() - 1000 }   /* lock takes effect immediately */
+      : { connectionLocked: false });
+    u.connectionLocked = nowLocked;
+    if (currentUser && currentUser.id === uid) {
+      currentUser.connectionLocked = nowLocked;
+      localStorage.setItem('sxchatUser', JSON.stringify(currentUser));
+    }
+    window.bzRenderRichInv();
+    showToast(nowLocked ? 'info' : 'success', nowLocked ? 'Rich account locked' : 'Rich account unlocked',
+      (u.name || 'Account') + (nowLocked ? ' sees the lock screen for their account type until you unlock.' : ' can use the app again.'));
+  } catch (e) {
+    showToast('error', 'Could not save', e.message || 'Try again');
+  }
 };
 
 window.bzSetRich = async function (uid, on) {
@@ -16307,6 +16564,7 @@ if (!rows || !rows.length) {
           '<div style="flex:1;min-width:0;">' +
             '<div style="font-weight:800;font-size:14px;color:' + NAVY + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (u.name || 'Unnamed') + '</div>' +
             '<div style="font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (u.identifier || '') + (u.phone ? ' · ' + u.phone : '') + '</div>' +
+            '<div style="font-size:9.5px;font-weight:800;margin-top:4px;display:inline-block;padding:2px 7px;border-radius:999px;background:' + (u.accountType === 'rich' ? '#fef2f2' : '#eff6ff') + ';color:' + (u.accountType === 'rich' ? '#b91c1c' : '#1d4ed8') + ';border:1px solid ' + (u.accountType === 'rich' ? '#fecaca' : '#bfdbfe') + ';">' + (u.accountType === 'rich' ? 'RICH INVESTMENT' : 'CONNECTION') + '</div>' +
             '<div style="font-size:11px;color:' + BLUE + ';font-weight:700;">Joined ' + (u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '—') + '</div>' +
           '</div>' +
           '<span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:' + (locked ? '#fef2f2' : '#f0fdf4') + ';color:' + (locked ? '#b91c1c' : '#15803d') + ';border:1px solid ' + (locked ? '#fecaca' : '#bbf7d0') + ';">' + (locked ? 'LOCKED' : 'ACTIVE') + '</span>' +
@@ -16316,13 +16574,13 @@ if (!rows || !rows.length) {
           '<div><b>Name:</b> ' + (u.name || '—') + '</div>' +
           '<div><b>Email:</b> ' + (u.identifier || '—') + '</div>' +
           '<div><b>Phone:</b> ' + (u.phone || '—') + '</div>' +
-          '<div><b>Type:</b> ' + (u.richVerified === true ? 'Rich Investment (R95,000 paid)' : (u.accountType || 'connection')) + '</div>' +
+          '<div><b>Type:</b> ' + (u.richVerified === true ? 'Rich Investment (R95,000/month or R790,000/12 months)' : (u.accountType || 'connection')) + '</div>' +
           '<div><b>Joined:</b> ' + (u.createdAt ? new Date(u.createdAt).toLocaleString() : '—') + '</div>' +
         '</div>' : '') +
         '<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;">' + cells + '</div>' +
-        '<div style="display:flex;align-items:center;gap:8px;">' +
+      '<div style="display:flex;align-items:center;gap:8px;">' +
           '<i data-lucide="' + (locked ? 'lock' : 'unlock') + '" style="width:15px;height:15px;color:' + NAVY + ';stroke-width:1;"></i>' +
-          '<span style="flex:1;font-size:12px;font-weight:700;color:' + BLUE + ';">Pay R1,000 signal</span>' +
+          '<span style="flex:1;font-size:12px;font-weight:700;color:' + BLUE + ';">' + (u.accountType === 'rich' ? 'Rich Investment lock screen' : 'Pay R1,000 / month signal') + '</span>' +
           '<button onclick="toggleConnLock(\'' + u.id + '\',' + (locked ? 'true' : 'false') + ')" style="background:' + (locked ? NAVY : '#fff') + ';color:' + (locked ? '#fff' : NAVY) + ';border:1px solid ' + NAVY + ';border-radius:10px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;">' + (locked ? 'Unlock' : 'Lock') + '</button>' +
         '</div>';
       list.appendChild(div);
@@ -16358,8 +16616,9 @@ if (!rows || !rows.length) {
       var row = (window._connAccRows || []).filter(function (r) { return r.id === uid; })[0];
       if (row) row.connectionLocked = !locked;
       window.renderConnAccounts(window._connAccRows || []);
-      if (locked) showToast('success', 'Unlocked', 'The Pay R1,000 popup is gone for this account');
-            else showToast('info', 'Lock signal sent', 'They now see the Pay R1,000 popup');
+var isRichRow = row && row.accountType === 'rich';
+      if (locked) showToast('success', 'Unlocked', isRichRow ? 'The Rich Investment lock screen is gone for this account' : 'The Pay R1,000 popup is gone for this account');
+      else showToast('info', 'Lock signal sent', isRichRow ? 'They now see the Rich Investment lock screen' : 'They now see the Pay R1,000 popup');
     } catch (e) { showToast('error', 'Error', e.message || 'Could not update'); }
   };
 })();
