@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content, viewport-fit=cover" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>BeelzeChat — Freedom of Informal, Open to All Rich and Business people</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="https://i.postimg.cc/mD0dbHM0/1000287857.png" type="image/png">
@@ -1887,11 +1887,7 @@ label[for="postImagesInput"].upload-btn {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 900;
-    /* When the keyboard opens, shrink to visible viewport so the input stays on-screen */
-}
-.chat-view.active {
-    height: var(--bz-chat-height, 100dvh);
+        z-index: 900;
 }
         
         .chat-view.active { 
@@ -1899,33 +1895,58 @@ label[for="postImagesInput"].upload-btn {
         }
         
         .chat-header { 
-            margin: 4px 4px 4px;
-            padding: 16px 20px; 
+            margin: 0;
+            padding: 9px 12px;
             background: white; 
-            border-radius: 16px;
+            border-radius: 0;
+            border-bottom: 1px solid #e2e8f0;
             display: flex; 
             align-items: center; 
-            gap: 14px; 
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08); 
+            gap: 10px; 
+            flex-shrink: 0;
+            position: relative;
+            z-index: 60;
+            box-shadow: 0 2px 10px rgba(15,23,42,0.10); 
+        }
+        .chat-header .avatar-wrapper { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
+        .chat-header .avatar { width: 34px; height: 34px; font-size: 13px; }
+        .chat-header .online-indicator { width: 10px; height: 10px; border-width: 2px; }
+        .chat-header .avatar-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            padding: 2px;
+            background: conic-gradient(from 0deg, #2563eb 0deg, #7c3aed 72deg, #dc2626 144deg, #f59e0b 216deg, #059669 288deg, #2563eb 360deg);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            animation: bzRingSpin 45s linear infinite, bzRingHue 180s linear infinite;
+            pointer-events: none;
+            z-index: 3;
         }
         
-        .back-btn { 
-            width: 40px; 
-            height: 40px; 
-            border-radius: 50%; 
+                .back-btn { 
+            width: 32px; 
+            height: 32px; 
+            border-radius: 0; 
             border: none; 
-            background: #f1f5f9; 
+            background: transparent; 
             cursor: pointer; 
             display: flex; 
             align-items: center; 
             justify-content: center; 
             flex-shrink: 0; 
+            padding: 0;
         }
         
-        .back-btn i { 
-            width: 20px; 
-            height: 20px; 
-            color: #0f172a; 
+        .back-btn i,
+        .back-btn svg { 
+            width: 26px; 
+            height: 26px; 
+            color: #ef4444; 
+            stroke-width: 2px;
         }
         
         .chat-user-info { 
@@ -1935,26 +1956,59 @@ label[for="postImagesInput"].upload-btn {
         }
         
         .chat-user-name { 
-            font-weight: 700; 
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 800; 
             color: #0f172a; 
-            font-size: 17px; 
+            font-size: 15px; 
+            min-width: 0;
+        }
+        .chat-user-name #chatUserName { 
             overflow: hidden; 
             text-overflow: ellipsis; 
             white-space: nowrap; 
         }
+        .bz-chat-brand {
+            position: relative;
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            transform: translateY(-2px);
+        }
+        .chat-user-bio {
+            font-size: 11px;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 1px;
+        }
         
         .chat-user-status { 
-            font-size: 13px; 
+            font-size: 11px; 
+            font-weight: 700;
             color: #10b981; 
             display: flex; 
             align-items: center; 
             gap: 4px; 
-            margin-top: 2px; 
+            margin-top: 1px; 
         }
+        .chat-user-status svg,
+        .chat-user-status i {
+            width: 13px;
+            height: 13px;
+            stroke-width: 2.5px;
+        }
+        .bz-tick-online { color: #2563eb; }
+        .bz-tick-offline { color: #0f172a; }
+        .chat-user-status.online { color: #10b981; }
+        .chat-user-status.offline { color: #64748b; }
+
         
         .status-dot { 
-            width: 8px; 
-            height: 8px; 
+            width: 6px; 
+            height: 6px; 
             background: #10b981; 
             border-radius: 50%; 
             flex-shrink: 0; 
@@ -2394,25 +2448,35 @@ label[for="postImagesInput"].upload-btn {
             justify-content: center; 
         } 
          
-        .attachment-btn i { 
-            width: 22px; 
-            height: 22px; 
-            color: #2563eb; 
+        .attachment-btn i,
+        .attachment-btn svg {
+            width: 22px;
+            height: 22px;
+            color: #2563eb;
+            stroke: url(#bzBlueGrad) #2563eb;
+            stroke-width: 1.5px;
+            animation: bzAttachHue 7s linear infinite;
+        }
+        @keyframes bzAttachHue {
+            0%   { filter: hue-rotate(0deg); }
+            50%  { filter: hue-rotate(75deg); }
+            100% { filter: hue-rotate(0deg); }
         }
         
         .attachment-options { 
             position: fixed; 
-            bottom: 100px; 
-            left: 16px; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
             background: white; 
-            border-radius: 14px; 
-            box-shadow: 0 8px 32px rgba(0,0,0,0.15); 
-            padding: 8px; 
+            border-radius: 22px; 
+            box-shadow: 0 24px 70px rgba(15,23,42,0.30); 
+            padding: 14px; 
             display: none; 
             flex-direction: column; 
-            gap: 4px; 
+            gap: 8px; 
             z-index: 99999; 
-            min-width: 160px; 
+            min-width: 230px; 
         }
         
         .attachment-options.active { 
@@ -2420,28 +2484,42 @@ label[for="postImagesInput"].upload-btn {
         }
         
         .attachment-option { 
-            padding: 12px 16px; 
-            border-radius: 8px; 
+            padding: 12px 14px; 
+            border-radius: 14px; 
+            border: 1px solid #e2e8f0; 
+            background: #ffffff; 
             cursor: pointer; 
             display: flex; 
             align-items: center; 
             gap: 12px; 
             font-size: 14px; 
+            font-weight: 700; 
+            color: #0f172a; 
             transition: all 0.2s; 
         }
         
         .attachment-option:hover { 
             background: #f8fafc; 
+            border-color: #cbd5e1; 
         }
         
-        .attachment-option i { 
-            width: 20px; 
-            height: 20px; 
-            color: #000; 
+        .attachment-option i,
+        .attachment-option svg { 
+            width: 22px; 
+            height: 22px; 
+            stroke-width: 1px; 
         }
+        .attachment-option[data-type="photo"] i,
+        .attachment-option[data-type="photo"] svg { color: #2563eb; }
+        .attachment-option[data-type="video"] i,
+        .attachment-option[data-type="video"] svg { color: #7c3aed; }
+        .attachment-option[data-type="document"] i,
+        .attachment-option[data-type="document"] svg { color: #059669; }
+
         
-                .message-input { 
-            flex: 1; 
+         .message-input { 
+            flex: 1 1 auto; 
+            min-width: 0; 
             padding: 13px 20px; 
             border: 1px solid #1e3a5f; 
             border-radius: 18px; 
@@ -2475,10 +2553,12 @@ label[for="postImagesInput"].upload-btn {
             flex-shrink: 0; 
         } 
          
-        .send-btn i { 
-            width: 22px; 
-            height: 22px; 
-            color: #2563eb; 
+        .send-btn i,
+        .send-btn svg {
+            width: 22px;
+            height: 22px;
+            color: #2563eb;
+            stroke-width: 1px;
         }
         
         .voice-record-btn { 
@@ -2494,17 +2574,20 @@ label[for="postImagesInput"].upload-btn {
             flex-shrink: 0; 
         } 
          
-        .voice-record-btn i { 
-            width: 22px; 
-            height: 22px; 
-            color: #2563eb; 
-        } 
+  .voice-record-btn i,
+        .voice-record-btn svg {
+            width: 22px;
+            height: 22px;
+            color: #ef4444;
+            stroke-width: 2px;
+        }
          
         .voice-record-btn.recording { 
             background: #ef4444; 
         } 
          
-        .voice-record-btn.recording i { 
+        .voice-record-btn.recording i,
+        .voice-record-btn.recording svg { 
             color: #ffffff; 
         }
         
@@ -4373,6 +4456,16 @@ form input[type="text"] {
 
 <!-- WHERE THE APP BEGINS -->
 
+<svg width="0" height="0" style="position:absolute;left:-9999px;" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="bzBlueGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+</svg>
+
 <div id="app" class="app-container">
     <div class="app-header">
         <!-- LOGO + APP NAME ON THE LEFT -->
@@ -4748,19 +4841,26 @@ form input[type="text"] {
 </div>
 
 <div id="chatView" class="chat-view">
-    <div class="chat-header">
-        <button class="back-btn" id="closeChatBtn">
-            <i data-lucide="arrow-left"></i>
+        <div class="chat-header">
+        <button class="back-btn" id="closeChatBtn" aria-label="Exit chat">
+            <i data-lucide="chevron-left"></i>
         </button>
         <div class="avatar-wrapper">
             <div class="avatar" id="chatAvatar">U</div>
-            <div class="online-indicator"></div>
         </div>
         <div class="chat-user-info" id="chatUserInfo">
-            <div class="chat-user-name" id="chatUserName">User</div>
+            <div class="chat-user-name">
+                <span id="chatUserName">User</span>
+                <span class="bz-chat-brand">
+                    <i data-lucide="message-circle" style="position:absolute;inset:0;width:15px;height:15px;color:#0f172a;stroke-width:1.5;"></i>
+                    <i data-lucide="crown" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;color:#0f172a;stroke-width:1.5;"></i>
+                </span>
+            </div>
+            <div class="chat-user-bio" id="chatUserBio" style="display:none;"></div>
             <div class="chat-user-status">
-                <div class="status-dot"></div>
-                Online
+                <span class="status-dot"></span>
+                <span id="chatUserStatusText">Online</span>
+                <i data-lucide="check-check" id="chatUserTicks" class="bz-tick-online"></i>
             </div>
         </div>
         <div class="chat-actions">
@@ -4818,19 +4918,16 @@ form input[type="text"] {
         </div>
         
                 <div class="input-row">
-            <button class="attachment-btn" id="kbLiftBtn" type="button" title="Lift keyboard / jump to latest" style="background:transparent;">
-                <i data-lucide="keyboard"></i>
-            </button>
             <div class="attachment-menu">
-                <button class="attachment-btn" id="attachmentBtn">
-                    <i data-lucide="paperclip"></i>
+                <button class="attachment-btn" id="attachmentBtn" title="Attach a picture">
+                    <i data-lucide="camera"></i>
                 </button>
                 <div class="attachment-options" id="attachmentOptions">
                     <input type="file" id="fileInputPhoto" class="file-input" accept="image/*" multiple>
                     <input type="file" id="fileInputVideo" class="file-input" accept="video/*">
                     <input type="file" id="fileInputDocument" class="file-input" accept=".pdf,.doc,.docx,.txt,.apk">
                     <div class="attachment-option" data-type="photo">
-                        <i data-lucide="image"></i>
+                        <i data-lucide="camera"></i>
                         <span>Photo</span>
                     </div>
                     <div class="attachment-option" data-type="video">
@@ -10472,10 +10569,25 @@ function openChat(chatId, user, userId) {
     currentChatUser = { ...user, id: userId };
     bzShowScreen('chat');
     showMessengerLoader();
-    document.getElementById('chatUserName').textContent = user.name;
+        document.getElementById('chatUserName').textContent = user.name;
     document.getElementById('chatAvatar').innerHTML = user.profilePic ?
         `<img src="${user.profilePic}" style="width:100%;height:100%;object-fit:cover;">` :
         `<img src="https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=000&color=fff&size=128" style="width:100%;height:100%;object-fit:cover;">`;
+    const bioEl = document.getElementById('chatUserBio');
+    if (bioEl) {
+        bioEl.textContent = (user.bio || '').trim();
+        bioEl.style.display = bioEl.textContent ? 'block' : 'none';
+    }
+    const isOn = !!user.online;
+    const stRow = document.querySelector('#chatView .chat-user-status');
+    if (stRow) stRow.className = 'chat-user-status ' + (isOn ? 'online' : 'offline');
+    const stText = document.getElementById('chatUserStatusText');
+    if (stText) stText.textContent = isOn ? 'Online' : 'Offline';
+    const ticks = document.getElementById('chatUserTicks');
+    if (ticks) {
+        ticks.style.display = '';
+        ticks.setAttribute('class', isOn ? 'bz-tick-online' : 'bz-tick-offline');
+    }
     sc('unread_' + chatId, 0);
     sc('lastSeen_' + chatId, Date.now());
     document.querySelectorAll('.chat-item.unread').forEach(el => el.classList.remove('unread'));
@@ -10491,6 +10603,12 @@ function openGroupChat(chatId, group) {
     document.getElementById('chatUserName').textContent = group.name + ' (Group)';
     const gpic = group.groupPic || `https://ui-avatars.com/api/?name=${encodeURIComponent(group.name)}&background=8b5cf6&color=fff&size=128`;
     document.getElementById('chatAvatar').innerHTML = `<img src="${gpic}" style="width:100%;height:100%;object-fit:cover;">`;
+    const gBio = document.getElementById('chatUserBio');
+    if (gBio) { gBio.textContent = ''; gBio.style.display = 'none'; }
+    const gSt = document.getElementById('chatUserStatusText');
+    if (gSt) gSt.textContent = 'Group chat';
+    const gTicks = document.getElementById('chatUserTicks');
+    if (gTicks) gTicks.style.display = 'none';
     sc('unread_' + chatId, 0);
     loadMessages();
     lucide.createIcons();
@@ -15080,8 +15198,8 @@ window.addEventListener('popstate', (e) => {
 history.pushState(null, '', window.location.href);
 
 
-// ===== Keyboard lift — works inside wrapped webviews (AppMint) too =====
-(function(){
+// ===== Keyboard lift — DISABLED: the WebView resizes the keyboard natively =====
+(function(){ return;
   function vv(){ return window.visualViewport || null; }
   function visH(){ var v = vv(); return v ? v.height : window.innerHeight; }
   function offTop(){ var v = vv(); return v ? v.offsetTop : 0; }
