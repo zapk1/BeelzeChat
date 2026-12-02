@@ -18,13 +18,11 @@ window.bzRecaptchaOnload = window.bzRecaptchaOnload || function () {};
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-00EPZJGG4T"></script>
 <script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);} gtag('js', new Date());gtag('config', 'G-00EPZJGG4T');</script>
 
-<script>
-window.addEventListener('error', function (e) {
-  var d = document.getElementById('__e') || document.body.appendChild(Object.assign(document.createElement('div'), {id:'__e'}));
-  d.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#000;color:#0f0;font:12px monospace;padding:8px;z-index:999999;white-space:pre-wrap;max-height:40%;overflow:auto';
-  d.textContent += e.message + ' | line ' + e.lineno + ':' + e.colno + '\n';
-});
-</script>
+
+
+<!-- System to REPORT ERRORS -->
+
+
 
 
 
@@ -1290,6 +1288,24 @@ label[for="postImagesInput"].upload-btn {
             object-fit: cover; 
         }
         
+        /* 2px rainbow ring around every inbox avatar (same as the chat header) */
+/* 1px rainbow ring around every inbox avatar */
+        .chat-item .avatar-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 50%;
+            padding: 1px;
+            background: conic-gradient(from 0deg, #2563eb 0deg, #7c3aed 72deg, #dc2626 144deg, #f59e0b 216deg, #059669 288deg, #2563eb 360deg);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            animation: bzRingSpin 45s linear infinite, bzRingHue 180s linear infinite;
+            pointer-events: none;
+            z-index: 3;
+        }
+        
         .online-indicator { 
             position: absolute; 
             bottom: 2px; 
@@ -1300,6 +1316,86 @@ label[for="postImagesInput"].upload-btn {
             border: 3px solid white; 
             border-radius: 50%; 
         }
+        
+        /* green dot tucked INSIDE the ring */
+        .chat-item .online-indicator {
+            bottom: 1px;
+            right: 1px;
+            width: 11px;
+            height: 11px;
+            border-width: 2px;
+            z-index: 4;
+        }
+        
+        /* ===== 1px gradient / coloured icons ===== */
+        .bz-grad-icon, svg.bz-grad-icon { stroke: url(#bzBrainGrad) !important; stroke-width: 1 !important; }
+        .bz-i-blue, svg.bz-i-blue { color: #2563eb; stroke-width: 1 !important; }
+        .bz-i-purple, svg.bz-i-purple { color: #7c3aed; stroke-width: 1 !important; }
+        .bz-i-red, svg.bz-i-red { color: #dc2626; stroke-width: 1 !important; }
+        .bz-i-green, svg.bz-i-green { color: #059669; stroke-width: 1 !important; }
+        .bz-i-amber, svg.bz-i-amber { color: #f59e0b; stroke-width: 1 !important; }
+        .bz-i-black, svg.bz-i-black { color: #0f172a; stroke-width: 1 !important; }
+        
+        /* ===== Create-post sheet ===== */
+        .bz-cat {
+            display: flex; align-items: center; gap: 6px; flex: 0 0 auto;
+            padding: 7px 11px; border: 1px solid #0f172a; border-radius: 10px;
+            background: #fff; color: var(--c, #0f172a); font-weight: 700; font-size: 12px;
+            cursor: pointer; white-space: nowrap;
+        }
+        .bz-cat i, .bz-cat svg { width: 13px; height: 13px; stroke-width: 1 !important; color: var(--c, #0f172a); }
+        .bz-cat.active { background: var(--c, #0f172a); color: #fff; }
+        .bz-cat.active i, .bz-cat.active svg { color: #fff; }
+        .bz-toolbtn {
+            display: flex; align-items: center; gap: 7px; padding: 9px 13px;
+            border: 1px solid #0f172a; border-radius: 12px; background: #fff;
+            font-weight: 700; font-size: 13px; color: #0f172a; cursor: pointer;
+        }
+        .bz-toolbtn i, .bz-toolbtn svg { width: 16px; height: 16px; stroke-width: 1 !important; color: #2563eb; }
+        .bz-mini {
+            width: 38px; height: 38px; border-radius: 12px; border: 1px solid #0f172a;
+            background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .bz-mini i, .bz-mini svg { width: 17px; height: 17px; stroke-width: 1 !important; color: #94a3b8; }
+        .bz-mini.active { background: #0f172a; }
+        .bz-mini.active i, .bz-mini.active svg { color: #fff; }
+        /* ===== Allow pills: icon + a word that says on/off ===== */
+        #commentsToggle, #likesToggle, #allowAllBtn {
+            width: auto !important; height: 38px !important; padding: 0 12px !important;
+            gap: 6px; font-size: 11px !important; font-weight: 800 !important;
+            letter-spacing: .2px; white-space: nowrap; color: #0f172a;
+        }
+        #commentsToggle.active, #likesToggle.active, #allowAllBtn.active { color: #ffffff; }
+        #commentsToggle::after { content: 'Comments on'; }
+        #commentsToggle:not(.active)::after { content: 'Comments off'; }
+        #likesToggle::after { content: 'Likes on'; }
+        #likesToggle:not(.active)::after { content: 'Likes off'; }
+        #allowAllBtn::after { content: 'Allow all'; }
+        .bz-post-btn {
+            flex: 1; padding: 13px; border: none; border-radius: 14px; background: #0f172a;
+            color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center;
+            justify-content: center; gap: 8px; cursor: pointer;
+        }
+        .bz-post-btn i, .bz-post-btn svg { width: 17px; height: 17px; stroke-width: 1 !important; }
+        .bz-sched-btn {
+            width: 46px; height: 46px; border-radius: 14px; border: 1px solid #0f172a;
+            background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .bz-sched-btn i, .bz-sched-btn svg { width: 18px; height: 18px; stroke-width: 1 !important; color: #0f172a; }
+        .bz-sched-chip {
+            display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+            border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 12px; font-weight: 700; color: #0f172a;
+        }
+        .bz-sched-chip i, .bz-sched-chip svg { width: 14px; height: 14px; stroke-width: 1 !important; }
+        
+        /* ===== Message action popup (centred) ===== */
+        .bz-mab {
+            display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+            border: 1px solid #e2e8f0; border-radius: 12px; background: #fff;
+            font-weight: 700; font-size: 13px; color: #0f172a; cursor: pointer; text-align: left;
+        }
+        .bz-mab i, .bz-mab svg { width: 18px; height: 18px; }
+
         
         .chat-info { 
             flex: 1; 
@@ -1408,14 +1504,20 @@ label[for="postImagesInput"].upload-btn {
             border: 1px solid #e5e7eb !important;
         }
                         /* ===== BOTTOM NAV: different colored 3D lucide icons per tab ===== */
-        .nav-item i { stroke-width: 2 !important; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.35)) drop-shadow(0 0 1px rgba(0,0,0,0.15)) !important; }
-        .nav-item[data-tab="messages"] i { color: #2563eb !important; }   /* Chats — blue */
-        .nav-item[data-tab="users"] i { color: #16a34a !important; }       /* People — green */
-        .nav-item[data-tab="groups"] i { color: #a855f7 !important; }      /* Groups — purple */
-        .nav-item[data-tab="stories"] i { color: #ea580c !important; }    /* Posts — orange */
-        #createPostNavBtn i { color: #facc15 !important; }                 /* Create — yellow */
-        #marketplaceNavBtn i { color: #dc2626 !important; }               /* Market — red */
-                .nav-item.active i { filter: drop-shadow(0 2px 0 rgba(0,0,0,0.4)) !important; }
+        /* ===== BOTTOM NAV: 2px black icons, purple gradient when active ===== */
+        .nav-item i, .nav-item svg:not([width="0"]) {
+            width: 20px !important; height: 20px !important;
+            stroke-width: 2 !important; filter: none !important;
+        }
+        .nav-item i:not(.bz-grad-icon),
+        .nav-item svg:not([width="0"]):not(.bz-grad-icon) { stroke: #000000 !important; color: #000000 !important; }
+        .nav-item.active i:not(.bz-grad-icon),
+        .nav-item.active svg:not([width="0"]):not(.bz-grad-icon) { stroke: url(#bzNavGrad) !important; color: #7c3aed !important; }
+        /* labels share one box so every word sits on the same line */
+        .nav-item span:not(#msgNavBadge) {
+            font-size: 9px !important; font-weight: 800 !important;
+            line-height: 11px !important; height: 11px !important; display: block !important;
+        }
 
 
 
@@ -2139,7 +2241,7 @@ label[for="postImagesInput"].upload-btn {
             color: #94a3b8;
             font-size: 15px;
         }
-        .message-input { line-height: 44px; }
+        .message-input { line-height: 18px; }
         .message-text { 
             font-size: 15px; 
             line-height: 1.5; 
@@ -2520,7 +2622,7 @@ label[for="postImagesInput"].upload-btn {
          .message-input { 
             flex: 1 1 auto; 
             min-width: 0; 
-            padding: 13px 20px; 
+            padding: 12px 20px; 
             border: 1px solid #1e3a5f; 
             border-radius: 18px; 
             font-size: 16px; 
@@ -2529,7 +2631,7 @@ label[for="postImagesInput"].upload-btn {
             max-height: 120px; 
             overflow-y: auto; 
             font-family: inherit; 
-            line-height: 1.5; 
+            line-height: 18px; 
             color: #1e293b; 
             box-shadow: 0 1px 3px rgba(15,23,42,0.06);
         }
@@ -2654,12 +2756,8 @@ label[for="postImagesInput"].upload-btn {
             box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
             border-radius: 12px;
         }
-        .nav-item.active[data-tab="messages"] i { color: #2563eb; stroke-width: 2; filter: drop-shadow(0 1px 1px rgba(37,99,235,0.3)); }
-        .nav-item.active[data-tab="users"] i { color: #059669; stroke-width: 2; filter: drop-shadow(0 1px 1px rgba(5,150,105,0.3)); }
-        .nav-item.active[data-tab="groups"] i { color: #7c3aed; stroke-width: 2; filter: drop-shadow(0 1px 1px rgba(124,58,237,0.3)); }
-        .nav-item.active[data-tab="stories"] i { color: #ea580c; stroke-width: 2; filter: drop-shadow(0 1px 1px rgba(234,88,12,0.3)); }
-        .nav-item.active#createPostNavBtn i { color: #dc2626; stroke-width: 2; filter: drop-shadow(0 1px 1px rgba(220,38,38,0.3)); }
-        .nav-item.active#marketplaceNavBtn i { color: #0891b2; stroke-width: 2; filter: drop-shadow(0 1px 1px rgba(8,145,178,0.3)); }
+                /* active icon colour = purple gradient, handled above */
+
         
         nav-item i { 
             width: 18px; 
@@ -4830,8 +4928,21 @@ form input[type="text"] {
             <span>Posts</span>
         </button>
         <button class="nav-item" id="createPostNavBtn">
-            <i data-lucide="plus-circle"></i>
-            <span>Create</span>
+            <svg width="0" height="0" style="position:absolute;width:0;height:0;">
+                <defs>
+                    <linearGradient id="bzBrainGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#2563eb"/>
+                        <stop offset="100%" stop-color="#7c3aed"/>
+                    </linearGradient>
+                    <linearGradient id="bzNavGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#c084fc"/>
+                        <stop offset="55%" stop-color="#a855f7"/>
+                        <stop offset="100%" stop-color="#6d28d9"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <i data-lucide="brain" class="bz-grad-icon" style="width:22px;height:22px;"></i>
+            <span style="font-size:9px;font-weight:800;">Create Post</span>
         </button>
         <button class="nav-item" id="marketplaceNavBtn">
             <i data-lucide="store"></i>
@@ -4937,6 +5048,10 @@ form input[type="text"] {
                     <div class="attachment-option" data-type="document">
                         <i data-lucide="file-text"></i>
                         <span>Document</span>
+                    </div>
+                    <div class="attachment-option" data-type="gif">
+                        <i data-lucide="sticker"></i>
+                        <span>GIF</span>
                     </div>
                 </div>
             </div>
@@ -5278,46 +5393,60 @@ form input[type="text"] {
 
 <!-- SYSTEM TO CREATE POSTS -->
 
-<div id="createPostModal" class="modal-overlay">
+<div id="createPostModal" class="modal-overlay" style="backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(255,255,255,0.35);">
     <div class="modal-content" style="max-width:480px;">
         <!-- Header -->
-        <div style="position:relative;padding:24px 20px 6px;text-align:center;background:linear-gradient(135deg,#f8fafc,#eef2ff);border-radius:20px 20px 0 0;">
-            <button class="close-btn" id="closeCreatePostBtn" style="position:absolute;top:14px;right:14px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,0.08);">
-                <i data-lucide="x" style="color:#64748b;"></i>
+           <div style="position:relative;padding:16px 18px 8px;background:#fff;border-radius:22px 22px 0 0;display:flex;align-items:center;gap:9px;">
+            <i data-lucide="brain" class="bz-grad-icon" style="width:22px;height:22px;"></i>
+            <div style="font-size:17px;font-weight:800;color:#0f172a;">Create Post</div>
+            <button id="closeCreatePostBtn" style="margin-left:auto;width:32px;height:32px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                <i data-lucide="x" class="bz-i-red" style="width:17px;height:17px;"></i>
             </button>
-            <div style="width:52px;height:52px;margin:0 auto 10px;background:linear-gradient(135deg,#fff,#e2e8f0);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(15,23,42,0.10);">
-                <i data-lucide="feather" style="width:26px;height:26px;color:#4338ca;"></i>
-            </div>
-            <div class="fs-heading" style="font-size:20px;">Create Post</div>
-            <div class="fs-sub">Share something with the community</div>
         </div>
 
         <form class="create-post-form" id="createPostForm" style="padding:16px 20px 24px;display:flex;flex-direction:column;gap:14px;">
 
             <!-- BIG typing area -->
-            <textarea id="postText" class="post-textarea" placeholder="What's on your mind?" rows="6" style="width:100%;min-height:170px;background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:18px;padding:16px;outline:none;resize:vertical;font-size:16px;line-height:1.6;font-family:inherit;color:#0f172a;box-sizing:border-box;"></textarea>
+            <textarea id="postText" class="post-textarea" placeholder="What's on your mind?" rows="4" style="width:100%;min-height:120px;background:#ffffff;border:2px solid #0f172a;border-radius:16px;padding:14px;outline:none;resize:none;overflow:auto;font-size:16px;line-height:1.55;font-family:inherit;color:#0f172a;box-sizing:border-box;box-shadow:0 6px 18px rgba(15,23,42,0.08);"></textarea>
+
 
 
             <!-- Category -->
-            <div class="form-group" style="margin:0;">
-                <label class="form-label" style="display:flex;align-items:center;gap:6px;font-size:13px;color:#64748b;font-weight:700;">
-                    <i data-lucide="tag" style="width:14px;height:14px;color:#94a3b8;"></i> Category
-                </label>
-                <select class="form-input" id="postCategory" style="margin-top:6px;">
-                    <option value="entertainment">Entertainment</option>
-                    <option value="music">Music</option>
-                    <option value="fun">Fun</option>
-                    <option value="breaking_news">Breaking News</option>
-                    <option value="business">Business / Companies</option>
-                    <option value="lifestyle">Lifestyle</option>
-                    <option value="sports">Sports</option>
-                    <option value="beautiful_women">Beautiful Women</option>
-                    <option value="beautiful_men">Beautiful Men</option>
-                    <option value="small_business">Small Business</option>
-                    <option value="flexxing">Flexxing</option>
-                    <option value="celebration">Celebration</option>
-                    <option value="other">Other</option>
-                </select>
+            <select id="postCategory" style="display:none;">
+                <option value="lifestyle">Lifestyle</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="music">Music</option>
+                <option value="fun">Fun</option>
+                <option value="breaking_news">Breaking News</option>
+                <option value="news">News</option>
+                <option value="business">Business / Companies</option>
+                <option value="organisations">Organisations</option>
+                <option value="motivation">Motivation</option>
+                <option value="sports">Sports</option>
+                <option value="beautiful_women">Beautiful Women</option>
+                <option value="beautiful_men">Beautiful Men</option>
+                <option value="small_business">Small Business</option>
+                <option value="flexxing">Flexxing</option>
+                <option value="celebration">Celebration</option>
+                <option value="other">Other</option>
+            </select>
+            <div id="bzCatRow" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;">
+                <button type="button" class="bz-cat active" data-cat="lifestyle" style="--c:#0f172a;"><i data-lucide="coffee"></i>Lifestyle</button>
+                <button type="button" class="bz-cat" data-cat="entertainment" style="--c:#7c3aed;"><i data-lucide="clapperboard"></i>Entertainment</button>
+                <button type="button" class="bz-cat" data-cat="music" style="--c:#db2777;"><i data-lucide="music"></i>Music</button>
+                <button type="button" class="bz-cat" data-cat="fun" style="--c:#f59e0b;"><i data-lucide="smile"></i>Fun</button>
+                <button type="button" class="bz-cat" data-cat="breaking_news" style="--c:#dc2626;"><i data-lucide="zap"></i>Breaking</button>
+                <button type="button" class="bz-cat" data-cat="news" style="--c:#0891b2;"><i data-lucide="newspaper"></i>News</button>
+                <button type="button" class="bz-cat" data-cat="business" style="--c:#2563eb;"><i data-lucide="briefcase"></i>Business</button>
+                <button type="button" class="bz-cat" data-cat="organisations" style="--c:#059669;"><i data-lucide="building-2"></i>Organisations</button>
+                <button type="button" class="bz-cat" data-cat="motivation" style="--c:#ea580c;"><i data-lucide="flame"></i>Motivation</button>
+                <button type="button" class="bz-cat" data-cat="sports" style="--c:#16a34a;"><i data-lucide="trophy"></i>Sports</button>
+                <button type="button" class="bz-cat" data-cat="beautiful_women" style="--c:#db2777;"><i data-lucide="heart"></i>Beautiful Women</button>
+                <button type="button" class="bz-cat" data-cat="beautiful_men" style="--c:#0284c7;"><i data-lucide="heart"></i>Beautiful Men</button>
+                <button type="button" class="bz-cat" data-cat="small_business" style="--c:#0d9488;"><i data-lucide="store"></i>Small Business</button>
+                <button type="button" class="bz-cat" data-cat="flexxing" style="--c:#9333ea;"><i data-lucide="gem"></i>Flexxing</button>
+                <button type="button" class="bz-cat" data-cat="celebration" style="--c:#e11d48;"><i data-lucide="party-popper"></i>Celebration</button>
+                <button type="button" class="bz-cat" data-cat="other" style="--c:#64748b;"><i data-lucide="tag"></i>Other</button>
             </div>
 
             <!-- Image preview -->
@@ -5325,64 +5454,26 @@ form input[type="text"] {
             <input type="file" id="postImagesInput" class="file-input" accept="image/*" multiple style="display:none;">
 
             <!-- Media buttons row -->
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <label for="postImagesInput" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;background:linear-gradient(135deg,#fff,#f1f5f9);border:1.5px solid #e2e8f0;border-radius:14px;cursor:pointer;font-weight:700;font-size:14px;color:#475569;">
-                    <i data-lucide="image" style="width:18px;height:18px;color:#3b82f6;"></i> Photos
+      <!-- Media + toggles, one horizontal line -->
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <label for="postImagesInput" class="bz-toolbtn">
+                    <i data-lucide="camera"></i> Add Photos
                 </label>
-                <button type="button" id="addVideoBtn" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;background:linear-gradient(135deg,#fff,#f1f5f9);border:1.5px solid #e2e8f0;border-radius:14px;cursor:pointer;font-weight:700;font-size:14px;color:#475569;">
-                    <i data-lucide="video" style="width:18px;height:18px;color:#8b5cf6;"></i> Video
-                </button>
-            </div>
-
-            <!-- Video upload options -->
-            <div id="videoUploadOptions" style="display:none;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px;">
-                <button type="button" id="videoByUrlBtn" style="display:flex;align-items:center;gap:8px;width:100%;padding:11px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;color:#475569;">
-                    <i data-lucide="link" style="width:16px;height:16px;color:#3b82f6;"></i> Paste Video URL
-                </button>
-                <div id="videoUrlInputArea" style="display:none;margin-top:10px;">
-                    <input type="text" id="videoUrlInput" class="form-input" placeholder="https://res.cloudinary.com/..." style="margin:0;">
-                    <button type="button" id="confirmVideoUrl" class="btn btn-primary" style="margin-top:8px;width:100%;"><i data-lucide="check"></i> Add Video</button>
-                </div>
-                <button id="videoFileUploadBtn" type="button" style="width:100%;padding:13px;background:#fff;border:1.5px solid #4338ca;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:14px;color:#4338ca;margin-top:10px;">
-                    <i data-lucide="upload-cloud" style="width:20px;height:20px;"></i> Upload Video File
-                </button>
-                <input type="file" id="postVideoFileInput" accept="video/*" style="display:none;">
-                <div style="font-size:11px;color:#94a3b8;margin-top:10px;text-align:center;">Powered by BeelzeChat Cloud</div>
-            </div>
-
-            <!-- Toggles: Comments + Likes (new pill design) -->
-            <div style="display:flex;flex-direction:column;gap:10px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;">
-                    <div style="display:flex;align-items:center;gap:10px;">
-                        <div style="width:36px;height:36px;border-radius:10px;background:#eff6ff;display:flex;align-items:center;justify-content:center;">
-                            <i data-lucide="message-circle" style="width:18px;height:18px;color:#3b82f6;"></i>
-                        </div>
-                        <div>
-                            <div style="font-size:14px;font-weight:700;color:#0f172a;">Allow Comments</div>
-                            <div style="font-size:11px;color:#94a3b8;">People can reply</div>
-                        </div>
-                    </div>
-                    <div class="toggle-switch active" id="commentsToggle"></div>
-                </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;">
-                    <div style="display:flex;align-items:center;gap:10px;">
-                        <div style="width:36px;height:36px;border-radius:10px;background:#fef2f2;display:flex;align-items:center;justify-content:center;">
-                            <i data-lucide="heart" style="width:18px;height:18px;color:#ef4444;"></i>
-                        </div>
-                        <div>
-                            <div style="font-size:14px;font-weight:700;color:#0f172a;">Allow Likes</div>
-                            <div style="font-size:11px;color:#94a3b8;">People can like</div>
-                        </div>
-                    </div>
-                    <div class="toggle-switch active" id="likesToggle"></div>
-                </div>
+                <button type="button" id="commentsToggle" class="bz-mini active" title="Allow comments"><i data-lucide="message-circle"></i></button>
+                <button type="button" id="likesToggle" class="bz-mini active" title="Allow likes"><i data-lucide="heart"></i></button>
+                <button type="button" id="allowAllBtn" class="bz-mini active" title="Allow all"><i data-lucide="check-check"></i></button>
             </div>
 
             <!-- Submit -->
-            <button type="submit" style="width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#4338ca,#3b82f6);color:white;font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;box-shadow:0 8px 20px rgba(67,56,202,0.25);">
-                <i data-lucide="send" style="width:18px;height:18px;"></i>
-                Post
-            </button>
+            <!-- Submit + Schedule -->
+            <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+                <button type="submit" class="bz-post-btn">
+                    <i data-lucide="send"></i>
+                    Post
+                </button>
+                <button type="button" id="bzScheduleBtn" class="bz-sched-btn" title="Schedule"><i data-lucide="clock"></i></button>
+            </div>
+            <div id="bzScheduledList" style="display:flex;flex-direction:column;gap:6px;"></div>
         </form>
     </div>
 </div>
@@ -5549,18 +5640,34 @@ form input[type="text"] {
 </div>
 
 <div id="imageViewer" class="image-viewer">
-    <div style="position:fixed;top:4px;left:4px;right:4px;background:#ffffff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:200001;box-shadow:0 2px 10px rgba(0,0,0,0.08);border-radius:16px;">
-        <button id="closeViewerBtn" style="background:#f1f5f9;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <i data-lucide="x" style="width:26px;height:26px;color:#0f172a;stroke-width:2.5;"></i>
+    <div style="position:fixed;top:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:200001;">
+        <button id="closeViewerBtn" style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.94);border:1px solid rgba(15,23,42,0.10);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+            <i data-lucide="x" class="bz-i-red" style="width:18px;height:18px;"></i>
         </button>
-        <span style="font-size:15px;font-weight:700;color:#0f172a;">Photo</span>
-        <button id="downloadImageBtn" style="background:#f1f5f9;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <i data-lucide="download" style="width:24px;height:24px;color:#0f172a;stroke-width:2.5;"></i>
+        <div style="display:flex;align-items:center;gap:6px;padding:7px 12px;background:rgba(255,255,255,0.94);border:1px solid rgba(15,23,42,0.10);border-radius:10px;">
+            <i data-lucide="image" class="bz-i-black" style="width:13px;height:13px;"></i>
+            <span style="font-size:12px;font-weight:800;color:#0f172a;">Photo</span>
+        </div>
+        <button id="viewerDotsBtn" style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.94);border:1px solid rgba(15,23,42,0.10);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+            <i data-lucide="more-vertical" class="bz-i-black" style="width:18px;height:18px;"></i>
         </button>
     </div>
-    <div id="viewerCarousel" style="position:absolute;top:68px;left:0;right:0;bottom:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;"></div>
+    <div id="viewerCarousel" style="position:absolute;top:58px;left:0;right:0;bottom:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;"></div>
     <div id="viewerDots" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:200001;"></div>
     <img id="viewerImage" src="" style="display:none;">
+    <button id="downloadImageBtn" style="display:none;"></button>
+</div>
+
+<div id="bzViewerMenu" style="display:none;position:fixed;inset:0;z-index:200002;background:rgba(15,23,42,0.55);align-items:center;justify-content:center;padding:24px;">
+    <div style="background:#fff;border-radius:20px;width:100%;max-width:300px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 60px rgba(15,23,42,0.30);">
+        <div style="display:flex;align-items:center;gap:8px;padding:2px 2px 6px;">
+            <i data-lucide="image" class="bz-i-black" style="width:16px;height:16px;"></i>
+            <div style="font-weight:800;font-size:14px;color:#0f172a;">Photo options</div>
+        </div>
+        <button id="bzViewSave" class="bz-mab"><i data-lucide="download" class="bz-i-blue"></i>Save photo</button>
+        <button id="bzViewFull" class="bz-mab"><i data-lucide="maximize" class="bz-i-purple"></i>View full size</button>
+        <button id="bzViewClose" class="bz-mab"><i data-lucide="x" class="bz-i-red"></i>Close</button>
+    </div>
 </div>
 
 
@@ -5673,12 +5780,14 @@ form input[type="text"] {
 </div>
 
 
-<div id="msgActionBar" style="display:none;position:fixed;z-index:99999;background:white;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.25);padding:8px;gap:4px;">
-    <button id="mabCopy" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 12px;border:none;background:#f1f5f9;border-radius:10px;cursor:pointer;font-size:11px;font-weight:700;"><i data-lucide="copy" style="width:18px;height:18px;"></i>Copy</button>
-    <button id="mabReact" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 12px;border:none;background:#f1f5f9;border-radius:10px;cursor:pointer;font-size:11px;font-weight:700;"><i data-lucide="smile" style="width:18px;height:18px;"></i>React</button>
-    <button id="mabReply" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 12px;border:none;background:#f1f5f9;border-radius:10px;cursor:pointer;font-size:11px;font-weight:700;"><i data-lucide="corner-down-right" style="width:18px;height:18px;"></i>Reply</button>
-    <button id="mabDelete" style="display:none;flex-direction:column;align-items:center;gap:3px;padding:10px 12px;border:none;background:#fee2e2;border-radius:10px;cursor:pointer;font-size:11px;font-weight:700;color:#ef4444;"><i data-lucide="trash-2" style="width:18px;height:18px;color:#ef4444;"></i>Delete</button>
-    <button id="mabDeleteConvo" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 12px;border:none;background:#fef2f2;border-radius:10px;cursor:pointer;font-size:11px;font-weight:700;color:#dc2626;"><i data-lucide="trash" style="width:18px;height:18px;color:#dc2626;"></i>Delete Chat</button>
+<div id="msgActionBar" style="display:none;position:fixed;z-index:99999;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(15,23,42,0.30);padding:10px;flex-direction:column;gap:6px;width:232px;">
+    <div style="font-size:10px;font-weight:800;color:#94a3b8;padding:2px 4px 4px;letter-spacing:0.08em;text-transform:uppercase;">Message</div>
+    <button id="mabCopy" class="bz-mab"><i data-lucide="copy" class="bz-i-blue"></i>Copy</button>
+    <button id="mabForward" class="bz-mab"><i data-lucide="forward" class="bz-i-green"></i>Forward</button>
+    <button id="mabReply" class="bz-mab"><i data-lucide="corner-down-right" class="bz-i-purple"></i>Reply</button>
+    <button id="mabReact" class="bz-mab"><i data-lucide="smile" class="bz-i-amber"></i>React</button>
+    <button id="mabDelete" class="bz-mab" style="display:none;"><i data-lucide="trash-2" class="bz-i-red"></i>Delete</button>
+    <button id="mabDeleteConvo" class="bz-mab"><i data-lucide="trash" class="bz-i-red"></i>Delete chat</button>
 </div>
 
 
@@ -7261,10 +7370,9 @@ function showMsgActionBar(msg, e, bubbleEl) {
     bar.style.display = 'flex';
     const del = document.getElementById('mabDelete');
     del.style.display = msg.senderId === currentUser.id ? 'flex' : 'none';
-    const x = Math.max(8, Math.min((e.clientX||20), window.innerWidth - 250));
-    const y = Math.max(8, (e.clientY || 200) - 90);
-    bar.style.left = x + 'px';
-    bar.style.top = y + 'px';
+    bar.style.left = '50%';
+    bar.style.top = '50%';
+    bar.style.transform = 'translate(-50%, -50%)';
     lucide.createIcons();
     document.getElementById('mabCopy').onclick = () => { 
     const textToCopy = _actMsg.text || '📎 Media';
@@ -7278,7 +7386,8 @@ function showMsgActionBar(msg, e, bubbleEl) {
     bar.style.display='none'; 
 };
     document.getElementById('mabReact').onclick = () => { bar.style.display='none'; showEmoji(_actMsg.id, e); };
-    document.getElementById('mabReply').onclick = () => { bar.style.display='none'; triggerReply(_actMsg); };
+        document.getElementById('mabReply').onclick = () => { bar.style.display='none'; triggerReply(_actMsg); };
+    document.getElementById('mabForward').onclick = () => { bar.style.display='none'; bzOpenForward(_actMsg); };
     document.getElementById('mabDelete').onclick = () => { bar.style.display='none'; showDeleteDialog(_actMsg.id); };
     document.getElementById('mabDeleteConvo').onclick = async () => {
         bar.style.display='none';
@@ -7297,14 +7406,10 @@ function showMsgActionBar(msg, e, bubbleEl) {
         lucide.createIcons();
         conf.querySelector('#cancelDelConvo').onclick = () => conf.remove();
         conf.querySelector('#confirmDelConvo').onclick = async () => {
-            showToast('info', 'Deleting...', 'Removing all messages');
-            const msgs = await db.collection('chats').doc(currentChatId).collection('messages').get();
-            msgs.docs.forEach(d => d.ref.delete());
-            await db.collection('chats').doc(currentChatId).update({ lastMessage: '', lastMessageTime: Date.now() });
-            localStorage.removeItem(CP + 'm_' + currentChatId);
             conf.remove();
-            showToast('success', 'Deleted', 'Conversation cleared');
+            const _cid = currentChatId;
             document.getElementById('closeChatBtn').click();
+            await bzDeleteConversation(_cid);
         };
     };
         // Outside tap closes the bar — but never the lift-of-finger tap that just opened it
@@ -7319,6 +7424,73 @@ function showMsgActionBar(msg, e, bubbleEl) {
 }
 
 
+
+async function bzOpenForward(msg) {
+    const ov = document.createElement('div');
+    ov.id = 'bzForward';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:20px;';
+    ov.innerHTML = `<div style="background:#fff;border-radius:22px;width:100%;max-width:340px;max-height:82vh;display:flex;flex-direction:column;padding:14px;">
+        <div style="display:flex;align-items:center;gap:8px;padding:2px 2px 10px;">
+            <i data-lucide="forward" class="bz-i-green" style="width:18px;height:18px;"></i>
+            <div style="font-weight:800;font-size:15px;color:#0f172a;">Forward to</div>
+            <button id="bzFwdX" style="margin-left:auto;width:30px;height:30px;border-radius:9px;border:1px solid #e2e8f0;background:#fff;"><i data-lucide="x" class="bz-i-red" style="width:15px;height:15px;"></i></button>
+        </div>
+        <div id="bzFwdList" style="overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:6px;">
+            <div style="text-align:center;padding:18px;color:#94a3b8;font-size:13px;">Loading…</div>
+        </div>
+        <button id="bzFwdSend" style="margin-top:10px;width:100%;padding:13px;background:#fff;border:1px solid #0f172a;border-radius:14px;font-weight:800;font-size:14px;color:#0f172a;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
+            <i data-lucide="send" class="bz-i-black" style="width:16px;height:16px;"></i>Send
+        </button>
+    </div>`;
+    document.body.appendChild(ov);
+    lucide.createIcons();
+    ov.querySelector('#bzFwdX').onclick = function () { ov.remove(); };
+    const picked = new Set();
+    const list = ov.querySelector('#bzFwdList');
+    try {
+        const snap = await db.collection('chats').where('participants', 'array-contains', currentUser.id).get();
+        if (snap.empty) { list.innerHTML = '<div style="text-align:center;padding:18px;color:#94a3b8;font-size:13px;">No chats yet</div>'; return; }
+        list.innerHTML = '';
+        snap.docs.forEach(function (d) {
+            const c = d.data();
+            const oid = (c.participants || []).find(function (p) { return p !== currentUser.id; });
+            const other = allUsers[oid] || {};
+            const name = c.isGroup ? (c.name || 'Group') : (other.name || 'Chat');
+            const pic = c.isGroup ? (c.groupPic || '') : (other.profilePic || '');
+            const av = pic ? `<img src="${pic}" style="width:100%;height:100%;object-fit:cover;">` : `<img src="https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=000&color=fff&size=64" style="width:100%;height:100%;object-fit:cover;">`;
+            const row = document.createElement('button');
+            row.className = 'bz-mab';
+            row.style.cssText = 'justify-content:flex-start;';
+            row.innerHTML = `<div class="avatar-wrapper" style="width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;"><div class="avatar" style="width:34px;height:34px;">${av}</div></div><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${name}</span><i data-lucide="circle" class="bz-i-black" style="width:18px;height:18px;"></i>`;
+            row.addEventListener('click', function () {
+                const tick = row.querySelector('svg');
+                if (picked.has(d.id)) { picked.delete(d.id); tick.style.color = '#94a3b8'; tick.style.fill = 'none'; }
+                else { picked.add(d.id); tick.style.color = '#0f172a'; tick.style.fill = '#0f172a'; }
+            });
+            list.appendChild(row);
+        });
+        lucide.createIcons();
+    } catch (e) { list.innerHTML = '<div style="text-align:center;padding:18px;color:#dc2626;font-size:13px;">Could not load chats</div>'; }
+
+    ov.querySelector('#bzFwdSend').onclick = async function () {
+        if (!picked.size) { showToast('error', 'Pick someone', 'Tick at least one chat'); return; }
+        const payload = { senderId: currentUser.id, senderName: currentUser.name, senderAvatar: currentUser.profilePic, timestamp: Date.now(), forwarded: true };
+        if (msg.text) payload.text = msg.text;
+        if (msg.images && msg.images.length) payload.images = msg.images;
+        if (msg.files && msg.files.length) payload.files = msg.files;
+        if (msg.video) payload.video = msg.video;
+        if (msg.voice) payload.voice = msg.voice;
+        for (const cid of picked) {
+            try {
+                await db.collection('chats').doc(cid).collection('messages').add(payload);
+                await db.collection('chats').doc(cid).update({ lastMessage: '↪ Forwarded message', lastMessageTime: Date.now(), lastSenderId: currentUser.id });
+            } catch (e) { console.log('forward failed', e); }
+        }
+        ov.remove();
+        bzSound('forward');
+        showToast('success', 'Forwarded', 'Sent to ' + picked.size + ' chat' + (picked.size > 1 ? 's' : ''));
+    };
+}
 
 function showEmoji(msgId, e) {
     closeEmoji();
@@ -8809,6 +8981,166 @@ function calcPostLikes(post) {
 // ============================================================
 
 
+/* ===== REAL ONLINE / OFFLINE — 25s heartbeat + lastActive ===== */
+var BZ_ONLINE_WINDOW = 70 * 1000;
+function bzIsOnline(u) {
+    if (!u) return false;
+    return u.online === true && (Date.now() - (u.lastActive || 0) < BZ_ONLINE_WINDOW);
+}
+var _bzHeartbeat = null;
+window.bzStartPresence = function () {
+    if (!currentUser || !currentUser.id) return;
+    var uid = currentUser.id;
+    var beat = function () {
+        if (document.hidden) return;
+        db.collection('users').doc(uid).update({ online: true, lastActive: Date.now() }).catch(function () {});
+    };
+    var away = function () {
+        db.collection('users').doc(uid).update({ online: false, lastActive: Date.now() }).catch(function () {});
+    };
+    clearInterval(_bzHeartbeat);
+    beat();
+    _bzHeartbeat = setInterval(beat, 25000);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) away(); else beat(); });
+    window.addEventListener('pagehide', away);
+    window.addEventListener('beforeunload', away);
+    window.addEventListener('online', beat);
+};
+
+/* ===== INBOX LONG-PRESS → DELETE CONVERSATION PERMANENTLY ===== */
+var _bzLPTimer = null;
+window._bzLPSuppress = false;
+
+/* ===== BZ SOUND ENGINE — no audio files, all generated ===== */
+var _bzAC = null;
+function bzCtx() {
+    try {
+        if (!_bzAC) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; _bzAC = new AC(); }
+        if (_bzAC.state === 'suspended') _bzAC.resume();
+        return _bzAC;
+    } catch (e) { return null; }
+}
+function bzTone(freq, start, dur, vol) {
+    var ctx = bzCtx(); if (!ctx) return;
+    var t = ctx.currentTime + start;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + dur + 0.03);
+}
+var BZ_SOUNDS = {
+    send:    [[880, 0, 0.09], [1180, 0.07, 0.10]],
+    receive: [[660, 0, 0.10], [990, 0.10, 0.12]],
+    attach:  [[520, 0, 0.07], [780, 0.06, 0.09]],
+    comment: [[740, 0, 0.08], [980, 0.07, 0.10]],
+    like:    [[980, 0, 0.07], [1320, 0.06, 0.09]],
+    post:    [[700, 0, 0.09], [900, 0.09, 0.09], [1200, 0.18, 0.14]],
+    forward: [[600, 0, 0.08], [820, 0.08, 0.10], [1080, 0.16, 0.12]],
+    delete:  [[740, 0, 0.10], [480, 0.11, 0.14]]
+};
+function bzSound(name) {
+    var seq = BZ_SOUNDS[name] || BZ_SOUNDS.send;
+    seq.forEach(function (n) { bzTone(n[0], n[1], n[2]); });
+}
+function bzPlayDeleteSound() { bzSound('delete'); }
+
+function bzPlayDeleteSoundOld() {
+    try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ctx = new AC();
+        var t0 = ctx.currentTime;
+        [740, 480].forEach(function (f, i) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.value = f;
+            var t = t0 + i * 0.11;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(t); o.stop(t + 0.18);
+        });
+        setTimeout(function () { try { ctx.close(); } catch (e) {} }, 600);
+    } catch (e) {}
+}
+
+function bzAttachInboxLongPress(el, chat) {
+    var sx = 0, sy = 0, moved = false;
+    el.addEventListener('pointerdown', function (e) {
+        if (e.button && e.button !== 0) return;
+        sx = e.clientX; sy = e.clientY; moved = false;
+        clearTimeout(_bzLPTimer);
+        _bzLPTimer = setTimeout(function () {
+            if (moved) return;
+            window._bzLPSuppress = true;
+            setTimeout(function () { window._bzLPSuppress = false; }, 900);
+            try { if (navigator.vibrate) navigator.vibrate([40, 45, 40]); } catch (err) {}
+            bzOpenInboxActions(chat);
+        }, 550);
+    });
+    el.addEventListener('pointermove', function (e) {
+        if (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8) { moved = true; clearTimeout(_bzLPTimer); }
+    });
+    el.addEventListener('pointerup', function () { clearTimeout(_bzLPTimer); });
+    el.addEventListener('pointercancel', function () { clearTimeout(_bzLPTimer); });
+}
+
+function bzChatTitle(chat) {
+    if (chat.isGroup) return chat.name || 'Group';
+    var oid = (chat.participants || []).find(function (p) { return p !== currentUser.id; });
+    return (oid && allUsers[oid] && allUsers[oid].name) || 'Chat';
+}
+
+function bzOpenInboxActions(chat) {
+    var old = document.getElementById('bzInboxActions');
+    if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'bzInboxActions';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:24px;';
+    ov.innerHTML = `
+        <div style="background:#fff;border-radius:24px;width:100%;max-width:320px;padding:16px;box-shadow:0 24px 70px rgba(15,23,42,0.35);">
+            <div style="display:flex;align-items:center;gap:10px;padding:4px 6px 14px;">
+                <i data-lucide="${chat.isGroup ? 'users' : 'message-circle'}" style="width:20px;height:20px;stroke-width:1px;color:#64748b;"></i>
+                <div style="font-weight:800;font-size:15px;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${bzChatTitle(chat)}</div>
+            </div>
+            <button id="bzInboxDelete" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;font-weight:700;font-size:14px;color:#0f172a;cursor:pointer;">
+                <i data-lucide="trash-2" style="width:22px;height:22px;stroke-width:1px;color:#dc2626;"></i>
+                Delete conversation
+            </button>
+            <button id="bzInboxCancel" style="width:100%;margin-top:8px;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #e2e8f0;border-radius:16px;background:#fff;font-weight:700;font-size:14px;color:#0f172a;cursor:pointer;">
+                <i data-lucide="x" style="width:22px;height:22px;stroke-width:1px;color:#64748b;"></i>
+                Cancel
+            </button>
+        </div>`;
+    document.body.appendChild(ov);
+    lucide.createIcons();
+    ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
+    ov.querySelector('#bzInboxCancel').onclick = function () { ov.remove(); };
+    ov.querySelector('#bzInboxDelete').onclick = function () { ov.remove(); bzDeleteConversation(chat.id); };
+}
+
+async function bzDeleteConversation(chatId) {
+    if (!chatId) return;
+    showToast('info', 'Deleting...', 'Removing this conversation');
+    try {
+        var msgs = await db.collection('chats').doc(chatId).collection('messages').get();
+        await Promise.all(msgs.docs.map(function (d) { return d.ref.delete(); }));
+        await db.collection('chats').doc(chatId).delete();   // the chat doc itself — this is what kept it in the inbox
+    } catch (e) {
+        showToast('error', 'Failed', e.message || 'Could not delete');
+        return;
+    }
+    try { localStorage.removeItem(CP + 'm_' + chatId); } catch (e) {}
+    var item = document.querySelector('.chat-item[data-chatid="' + chatId + '"]');
+    if (item) item.remove();
+    bzPlayDeleteSound();
+    showToast('success', 'Deleted', 'Conversation deleted permanently');
+}
+
 function renderChatsList(docs) {
     const cl = document.getElementById('chatsList');
     cl.innerHTML = '';
@@ -8839,7 +9171,7 @@ const unread = (chat.lastMessageTime > lastSeen && lastSenderId !== currentUser.
                 </div>
                 ${unread > 0 ? `<div style="display:flex;flex-direction:column;align-items:center;gap:1px;"><div class="unread-badge" style="background:#ef4444;">${unread > 99 ? '99+' : unread}</div><div style="font-size:8px;font-weight:900;color:#ef4444;">NEW</div></div>` : ''}
             `;
-            div.onclick = () => openGroupChat(chat.id, chat);
+            div.onclick = () => { if (window._bzLPSuppress) return; openGroupChat(chat.id, chat); };
         } else {
             const oid = chat.participants?.find(p => p !== currentUser.id);
             const other = allUsers[oid] || { name: 'Unknown', online: false };
@@ -8849,7 +9181,7 @@ const unread = (chat.lastMessageTime > lastSeen && lastSenderId !== currentUser.
             div.innerHTML = `
                 <div class="avatar-wrapper">
                     <div class="avatar">${av}</div>
-                    ${other.online ? '<div class="online-indicator"></div>' : ''}
+               ${bzIsOnline(other) ? '<div class="online-indicator"></div>' : ''}
                 </div>
                 <div class="chat-info">
                     <div class="chat-header-row"><div class="chat-name">${other.name || 'Unknown'}</div><div class="chat-time">${timeStr}</div></div>
@@ -8864,6 +9196,7 @@ const unread = (chat.lastMessageTime > lastSeen && lastSenderId !== currentUser.
                 });
             }
         }
+                bzAttachInboxLongPress(div, chat);
                 cl.appendChild(div);
     });
     if (userChats.length === 0) {
@@ -9223,7 +9556,7 @@ function bzMakeUserEl(uid, user, grid) {
         div.className = 'bz-user-card';
         div.innerHTML = `
             <i data-lucide="crown" class="bz-king"></i>
-            <div class="avatar-wrapper bz-card-avatar"><div class="avatar">${av}</div>${user.online ? '<div class="online-indicator"></div>' : ''}</div>
+            <div class="avatar-wrapper bz-card-avatar"><div class="avatar">${av}</div>${bzIsOnline(user) ? '<div class="online-indicator"></div>' : ''}</div>
             <div class="bz-card-name">${user.name || 'User'}</div>
             <div class="bz-card-bio"><i data-lucide="info" style="width:12px;height:12px;flex-shrink:0;stroke-width:1.5;"></i><span>${bio || '—'}</span></div>
             <div class="bz-card-loc"><i data-lucide="map-pin" style="width:11px;height:11px;stroke-width:1.5;"></i><span>${loc || '—'}</span></div>
@@ -9234,10 +9567,10 @@ function bzMakeUserEl(uid, user, grid) {
     } else {
         div.className = 'user-item';
         div.innerHTML = `
-            <div class="avatar-wrapper"><div class="avatar">${av}</div>${user.online ? '<div class="online-indicator"></div>' : ''}</div>
+            <div class="avatar-wrapper"><div class="avatar">${av}</div>${bzIsOnline(user) ? '<div class="online-indicator"></div>' : ''}</div>
             <div class="user-info">
                 <div class="user-name">${user.name || 'User'}</div>
-                <div class="user-bio" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw;">${bio || (user.online ? 'Online' : 'Offline')}</div>
+                <div class="user-bio" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw;">${bio || (bzIsOnline(user) ? 'Online' : 'Offline')}</div>
             </div>
             <button class="message-icon-user" style="background:transparent;color:#000;border:2px solid #e2e8f0;"><i data-lucide="message-circle"></i></button>
         `;
@@ -10263,6 +10596,7 @@ async function togglePostLike(postId) {
         if (span) { const nv = nowLiked ? cur + 1 : Math.max(cur - 1, 0); span.dataset.likes = nv; span.textContent = formatCount(nv); }
     });
     showToast(nowLiked ? 'success' : 'info', nowLiked ? 'Liked!' : 'Unliked', nowLiked ? 'Added' : 'Removed');
+    if (nowLiked) bzSound('like');
 
         (async () => {
         try {
@@ -10351,52 +10685,132 @@ function openEditPost(postId, post) {
 // CREATE POST
 // ============================================================
 document.getElementById('createPostNavBtn').addEventListener('click', () => {
-
-
     document.getElementById('createPostModal').classList.add('active');
     document.getElementById('commentsToggle').classList.add('active');
     allowComments = true;
+    bzRenderScheduled();
     lucide.createIcons();
 });
 
-
-document.getElementById('addVideoBtn').addEventListener('click', () => {
-    const sec = document.getElementById('videoUploadOptions');
-    sec.style.display = sec.style.display === 'none' ? 'block' : 'none';
-    lucide.createIcons();
-});
-document.getElementById('videoByUrlBtn').addEventListener('click', () => {
-    const area = document.getElementById('videoUrlInputArea');
-    area.style.display = area.style.display === 'none' ? 'block' : 'none';
-    lucide.createIcons();
-});
-document.getElementById('confirmVideoUrl').addEventListener('click', () => {
-    const url = document.getElementById('videoUrlInput').value.trim();
-    if (!url) { showToast('error','Error','Paste a video URL first'); return; }
-    selectedPostImages.push(url);
-    renderPostImagesPreview();
-    document.getElementById('videoUploadOptions').style.display = 'none';
-    document.getElementById('videoUrlInput').value = '';
-    showToast('success','Added!','Video URL added');
+/* ===== CATEGORY CHIPS ===== */
+function bzSetCat(cat) {
+    const sel = document.getElementById('postCategory');
+    if (sel) sel.value = cat;
+    document.querySelectorAll('#bzCatRow .bz-cat').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.cat === cat);
+    });
+}
+document.querySelectorAll('#bzCatRow .bz-cat').forEach(function (b) {
+    b.addEventListener('click', function () { bzSetCat(b.dataset.cat); });
 });
 
-// NEW: Auto upload video file to Cloudinary for posts
-document.getElementById('videoFileUploadBtn').addEventListener('click', () => {
-    document.getElementById('postVideoFileInput').click();
+/* ===== ALLOW ALL ===== */
+document.getElementById('allowAllBtn').addEventListener('click', function () {
+    allowComments = true; allowLikes = true;
+    document.getElementById('commentsToggle').classList.add('active');
+    document.getElementById('likesToggle').classList.add('active');
+    this.classList.add('active');
 });
-document.getElementById('postVideoFileInput').addEventListener('change', async e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (file.size > 100 * 1024 * 1024) { showToast('error', 'Too Large', 'Max 100MB'); return; }
-    const idx = selectedPostImages.length;
-    selectedPostImages.push('__loading__');
-    renderPostImagesPreview();
-    document.getElementById('videoUploadOptions').style.display = 'none';
-    const url = await uploadToCloudinary(file);
-    if (url) { selectedPostImages[idx] = url; } else { selectedPostImages.splice(idx, 1); }
-    renderPostImagesPreview();
-    e.target.value = '';
+
+/* ===== SCHEDULED POSTS ===== */
+function bzGetScheduled() {
+    try { return JSON.parse(localStorage.getItem('bz_sched') || '[]'); } catch (e) { return []; }
+}
+function bzSaveScheduled(list) { localStorage.setItem('bz_sched', JSON.stringify(list)); bzRenderScheduled(); }
+
+function bzRenderScheduled() {
+    const box = document.getElementById('bzScheduledList');
+    if (!box) return;
+    const list = bzGetScheduled();
+    box.innerHTML = '';
+    list.forEach(function (s) {
+        const row = document.createElement('div');
+        row.className = 'bz-sched-chip';
+        const when = new Date(s.at).toLocaleString([], { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' });
+        row.innerHTML = `<i data-lucide="clock" class="bz-i-red"></i><span style="flex:1;">${when} — ${(s.text || 'Photo post').substring(0, 26)}</span><button class="bz-mini" style="width:30px;height:30px;border-radius:9px;"><i data-lucide="trash-2" class="bz-i-red"></i></button>`;
+        row.querySelector('button').addEventListener('click', function () {
+            bzSaveScheduled(bzGetScheduled().filter(function (x) { return x.id !== s.id; }));
+            bzSound('delete');
+            showToast('success', 'Removed', 'Schedule deleted');
+        });
+        box.appendChild(row);
+    });
+    lucide.createIcons();
+}
+
+async function bzPublishScheduled(item) {
+    try {
+        await db.collection('posts').add({
+            userId: currentUser.id, text: item.text || '', images: item.images || [], category: item.category || 'lifestyle',
+            timestamp: Date.now(), baseViews: 5000, baseLikes: 1000, realViews: 0, realLikes: 0, likedBy: [], viewedBy: [],
+            comments: [], commentsEnabled: item.commentsEnabled !== false, likesEnabled: item.likesEnabled !== false,
+            expiresAt: Date.now() + (30 * 24 * 60 * 60 * 1000), protectedFromAutoDelete: bzProtectNewOn()
+        });
+        bzSound('post');
+        showToast('success', 'Posted!', 'Your scheduled post is live');
+        if (typeof loadAllPosts === 'function') loadAllPosts();
+    } catch (e) { console.log('scheduled post failed', e); }
+}
+
+function bzRunScheduled() {
+    if (!currentUser) return;
+    const now = Date.now();
+    const list = bzGetScheduled();
+    const due = list.filter(function (s) { return s.at <= now; });
+    if (!due.length) return;
+    bzSaveScheduled(list.filter(function (s) { return s.at > now; }));
+    due.forEach(function (s) { bzPublishScheduled(s); });
+}
+setInterval(bzRunScheduled, 30000);
+setTimeout(bzRunScheduled, 4000);
+
+document.getElementById('bzScheduleBtn').addEventListener('click', function () {
+    const text = document.getElementById('postText').value.trim();
+    if (!text && selectedPostImages.length === 0) { showToast('error', 'Error', 'Add content first'); return; }
+    const ov = document.createElement('div');
+    ov.id = 'bzSchedulePop';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:24px;';
+    ov.innerHTML = `<div style="background:#fff;border-radius:22px;width:100%;max-width:320px;padding:16px;">
+        <div style="display:flex;align-items:center;gap:8px;padding:2px 2px 12px;">
+            <i data-lucide="clock" class="bz-i-red" style="width:18px;height:18px;"></i>
+            <div style="font-weight:800;font-size:15px;color:#0f172a;">Schedule this post</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+            <label class="bz-mab" style="cursor:default;"><i data-lucide="calendar" class="bz-i-red"></i><input type="date" id="bzSchedDate" style="border:none;outline:none;font-family:inherit;font-size:13px;font-weight:700;color:#0f172a;background:transparent;flex:1;"></label>
+            <label class="bz-mab" style="cursor:default;"><i data-lucide="timer" class="bz-i-red"></i><input type="time" id="bzSchedTime" style="border:none;outline:none;font-family:inherit;font-size:13px;font-weight:700;color:#0f172a;background:transparent;flex:1;"></label>
+            <button id="bzSchedConfirm" class="bz-mab" style="justify-content:center;border-color:#0f172a;"><i data-lucide="check" class="bz-i-red"></i>Confirm schedule</button>
+            <button id="bzSchedCancel" class="bz-mab" style="justify-content:center;"><i data-lucide="x" class="bz-i-red"></i>Cancel</button>
+        </div>
+    </div>`;
+    document.body.appendChild(ov);
+    lucide.createIcons();
+    const d = new Date(Date.now() + 60 * 60 * 1000);
+    ov.querySelector('#bzSchedDate').value = d.toISOString().slice(0, 10);
+    ov.querySelector('#bzSchedTime').value = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    ov.querySelector('#bzSchedCancel').onclick = function () { ov.remove(); };
+    ov.querySelector('#bzSchedConfirm').onclick = function () {
+        const dv = ov.querySelector('#bzSchedDate').value, tv = ov.querySelector('#bzSchedTime').value;
+        if (!dv || !tv) { showToast('error', 'Pick a time', 'Date and time needed'); return; }
+        const at = new Date(dv + 'T' + tv).getTime();
+        if (at < Date.now() + 30000) { showToast('error', 'Too soon', 'Pick a later time'); return; }
+        const list = bzGetScheduled();
+        list.push({
+            id: 's' + Date.now(), at: at,
+            text: document.getElementById('postText').value.trim(),
+            images: [...selectedPostImages],
+            category: document.getElementById('postCategory').value,
+            commentsEnabled: allowComments, likesEnabled: allowLikes
+        });
+        bzSaveScheduled(list);
+        ov.remove();
+        document.getElementById('closeCreatePostBtn').click();
+        showToast('success', 'Scheduled', 'It will post at ' + new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    };
 });
+
+
+/* Post video removed — BeelzeChat posts are text + photos only. */
+
 
 
 
@@ -10500,6 +10914,7 @@ document.getElementById('createPostForm').addEventListener('submit', async e => 
     try {
         const docRef = await db.collection('posts').add(newPostData);
         showToast('success', 'Posted!', 'Live now');
+        bzSound('post');
         document.getElementById('createPostModal').classList.remove('active');
         document.getElementById('postText').value = '';
         selectedPostImages = [];
@@ -10578,7 +10993,20 @@ function openChat(chatId, user, userId) {
         bioEl.textContent = (user.bio || '').trim();
         bioEl.style.display = bioEl.textContent ? 'block' : 'none';
     }
-    const isOn = !!user.online;
+    const isOn = bzIsOnline(user);
+    if (window._bzStatusUnsub) { try { window._bzStatusUnsub(); } catch(e){} window._bzStatusUnsub = null; }
+    window._bzStatusUnsub = db.collection('users').doc(userId).onSnapshot(function (s) {
+        if (!s.exists || currentChatId !== chatId) return;
+        const u2 = s.data();
+        allUsers[userId] = Object.assign({}, allUsers[userId] || {}, u2);
+        const on = bzIsOnline(u2);
+        const row = document.querySelector('#chatView .chat-user-status');
+        if (row) row.className = 'chat-user-status ' + (on ? 'online' : 'offline');
+        const tx = document.getElementById('chatUserStatusText');
+        if (tx) tx.textContent = on ? 'Online' : 'Offline';
+        const tk = document.getElementById('chatUserTicks');
+        if (tk) tk.setAttribute('class', on ? 'bz-tick-online' : 'bz-tick-offline');
+    });
     const stRow = document.querySelector('#chatView .chat-user-status');
     if (stRow) stRow.className = 'chat-user-status ' + (isOn ? 'online' : 'offline');
     const stText = document.getElementById('chatUserStatusText');
@@ -11010,6 +11438,127 @@ document.getElementById('fileInputPhoto').addEventListener('change', e => handle
 document.getElementById('fileInputVideo').addEventListener('change', e => handleFile(e, 'video'));
 document.getElementById('fileInputDocument').addEventListener('change', e => handleFile(e, 'document'));
 
+/* ===== IN-APP GIF PICKER ===== */
+document.getElementById('attachmentOptions').addEventListener('click', function (e) {
+    const o = e.target.closest && e.target.closest('.attachment-option[data-type="gif"]');
+    if (!o) return;
+    e.preventDefault(); e.stopPropagation();
+    document.getElementById('attachmentOptions').classList.remove('active');
+    bzOpenGifPicker();
+}, true);
+
+function bzOpenGifPicker() {
+    const old = document.getElementById('bzGifPicker');
+    if (old) old.remove();
+    const ov = document.createElement('div');
+    ov.id = 'bzGifPicker';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.55);display:flex;align-items:center;justify-content:center;padding:18px;';
+    ov.innerHTML = `<div style="background:#fff;border-radius:22px;width:100%;max-width:380px;height:76vh;display:flex;flex-direction:column;padding:14px;">
+        <div style="display:flex;align-items:center;gap:8px;padding-bottom:10px;">
+            <i data-lucide="sticker" class="bz-i-blue" style="width:18px;height:18px;"></i>
+            <div style="font-weight:800;font-size:15px;color:#0f172a;">GIFs</div>
+            <button id="bzGifX" style="margin-left:auto;width:30px;height:30px;border-radius:9px;border:1px solid #e2e8f0;background:#fff;"><i data-lucide="x" class="bz-i-red" style="width:15px;height:15px;"></i></button>
+        </div>
+        <input id="bzGifSearch" type="text" placeholder="Search GIFs" style="width:100%;padding:11px 12px;border:1px solid #0f172a;border-radius:12px;font-size:14px;outline:none;font-family:inherit;">
+        <div id="bzGifGrid" style="margin-top:10px;overflow-y:auto;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;">
+            <div style="grid-column:1/-1;text-align:center;padding:20px;color:#94a3b8;font-size:13px;">Loading…</div>
+        </div>
+    </div>`;
+    document.body.appendChild(ov);
+    lucide.createIcons();
+    const grid = ov.querySelector('#bzGifGrid');
+    const input = ov.querySelector('#bzGifSearch');
+    ov.querySelector('#bzGifX').onclick = function () { ov.remove(); };
+
+    async function loadGifs(q) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#94a3b8;font-size:13px;">Loading…</div>';
+        try {
+            const u = 'https://g.tenor.com/v1/search?q=' + encodeURIComponent(q || 'trending') + '&key=LIVDSRZULELA&limit=24&media_filter=minimal';
+            const r = await fetch(u);
+            const data = await r.json();
+            const gifs = (data.results || []).map(function (x) {
+                const m = x.media && x.media[0] ? x.media[0] : {};
+                return { url: (m.gif && m.gif.url) || (m.tinygif && m.tinygif.url) || '', prev: (m.tinygif && m.tinygif.url) || (m.gif && m.gif.url) || '' };
+            }).filter(function (g) { return g.url; });
+            if (!gifs.length) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#94a3b8;font-size:13px;">No GIFs found</div>'; return; }
+            grid.innerHTML = '';
+            gifs.forEach(function (g) {
+                const b = document.createElement('button');
+                b.style.cssText = 'border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;padding:0;background:#fff;cursor:pointer;height:100px;';
+                b.innerHTML = '<img src="' + g.prev + '" style="width:100%;height:100%;object-fit:cover;">';
+                b.addEventListener('click', function () {
+                    selectedFiles.push({ type: 'photo', name: 'sticker.gif', size: 0, url: g.url, isBase64: false });
+                    renderUploadPreview();
+                    bzSound('attach');
+                    ov.remove();
+                    showToast('success', 'Ready', 'Tap send to post it');
+                });
+                grid.appendChild(b);
+            });
+        } catch (e) {
+            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:#dc2626;font-size:13px;">GIF service unavailable — paste a GIF instead</div>';
+        }
+    }
+    loadGifs('trending');
+    let tmr = null;
+    input.addEventListener('input', function () {
+        clearTimeout(tmr);
+        const v = input.value.trim();
+        tmr = setTimeout(function () { loadGifs(v); }, 400);
+    });
+}
+
+/* ===== GIF / picture paste — works with Gboard, Samsung, SwiftKey, any keyboard ===== */
+let _bzPasteGuard = 0;
+
+async function bzSendPastedImage(file) {
+    if (!file) return;
+    if (!currentChatId) { showToast('error', 'Open a chat first', 'Pick a person, then paste the GIF'); return; }
+    if (file.size > 12 * 1024 * 1024) { showToast('error', 'Too big', 'Picture max 12MB'); return; }
+    if (Date.now() - _bzPasteGuard < 1500) return;
+    _bzPasteGuard = Date.now();
+    const isGif = file.type === 'image/gif' || /\.gif$/i.test(file.name || '');
+    showToast('info', 'Uploading', isGif ? 'Adding your GIF...' : 'Adding your picture...');
+    // GIFs skip compression — compressing flattens the animation into one still frame
+    const url = isGif ? await uploadToR2(file) : await uploadToImgBB(file);
+    if (!url) { showToast('error', 'Failed', 'Could not upload that picture'); return; }
+    selectedFiles.push({ type: 'photo', name: file.name || (isGif ? 'sticker.gif' : 'picture.jpg'), size: file.size, url: url, isBase64: false });
+    renderUploadPreview();
+    showToast('success', 'Ready', 'Tap send to post it');
+}
+
+function bzGrabPastedImage(dt) {
+    if (!dt) return null;
+    if (dt.files && dt.files.length) {
+        const fs = Array.from(dt.files);
+        for (const f of fs) { if (f.type && f.type.indexOf('image/') === 0) return f; }
+    }
+    if (dt.items) {
+        const its = Array.from(dt.items);
+        for (const it of its) { if (it.kind === 'file' && it.type && it.type.indexOf('image/') === 0) return it.getAsFile(); }
+    }
+    return null;
+}
+
+['fileInputPhoto', 'fileInputVideo', 'fileInputDocument'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', function () { if (el.files && el.files.length) bzSound('attach'); });
+});
+
+['paste', 'drop'].forEach(function (evt) {
+    document.getElementById('messageInput').addEventListener(evt, function (e) {
+        const f = bzGrabPastedImage(e.clipboardData || e.dataTransfer);
+        if (!f) return;
+        e.preventDefault();
+        bzSendPastedImage(f);
+    });
+});
+document.getElementById('messageInput').addEventListener('input', function (e) {
+    const f = bzGrabPastedImage(e.dataTransfer);
+    if (f) { e.preventDefault(); bzSendPastedImage(f); }
+});
+
 async function handleFile(event, type) {
     const files = Array.from(event.target.files);
     for (const file of files) {
@@ -11176,6 +11725,7 @@ async function sendMessage() {
         msg.id = _optimisticKey;
     bz.cache('lastMsg_' + currentChatId, text);
     renderMessages([msg], false);
+    bzSound('send');
 
     // Optimistically update the chat-list preview RIGHT NOW (no waiting for Firestore round-trip)
     (function(){
@@ -12310,14 +12860,10 @@ document.getElementById('deleteConvoOption').addEventListener('click', async (e)
     
     conf.querySelector('#cancelDelConvo').onclick = () => conf.remove();
     conf.querySelector('#confirmDelConvo').onclick = async () => {
-        showToast('info', 'Deleting...', 'Removing all messages');
-        const msgs = await db.collection('chats').doc(currentChatId).collection('messages').get();
-        msgs.docs.forEach(d => d.ref.delete());
-        await db.collection('chats').doc(currentChatId).update({ lastMessage: '', lastMessageTime: Date.now() });
-        localStorage.removeItem(CP + 'm_' + currentChatId);
         conf.remove();
-        showToast('success', 'Deleted', 'Conversation cleared');
+        const _cid = currentChatId;
         document.getElementById('closeChatBtn').click();
+        await bzDeleteConversation(_cid);
     };
 });
 
@@ -12630,6 +13176,24 @@ function viewImage(urlOrArr, startIndex) {
     if (window.lucide) lucide.createIcons();
 }
 document.getElementById('closeViewerBtn').addEventListener('click', () => document.getElementById('imageViewer').classList.remove('active'));
+document.getElementById('viewerDotsBtn').addEventListener('click', () => {
+    const m = document.getElementById('bzViewerMenu');
+    m.style.display = 'flex';
+    lucide.createIcons();
+});
+document.getElementById('bzViewSave').addEventListener('click', () => {
+    document.getElementById('bzViewerMenu').style.display = 'none';
+    document.getElementById('downloadImageBtn').click();
+});
+document.getElementById('bzViewFull').addEventListener('click', () => {
+    const src = document.getElementById('viewerImage').src;
+    document.getElementById('bzViewerMenu').style.display = 'none';
+    if (src) window.open(src, '_blank');
+});
+document.getElementById('bzViewClose').addEventListener('click', () => {
+    document.getElementById('bzViewerMenu').style.display = 'none';
+    document.getElementById('imageViewer').classList.remove('active');
+});
 document.getElementById('imageViewer').addEventListener('click', e => {
     if (e.target === document.getElementById('imageViewer')) document.getElementById('imageViewer').classList.remove('active');
 });
@@ -13131,6 +13695,7 @@ async function openCommentsOverlay(postId) {
         if (!txt) return;
         const nc = await postComment(postId, txt);
         inp.value = '';
+        if (nc) bzSound('comment');
         if (nc) {
             list.insertAdjacentHTML('beforeend', renderCommentHTML(nc, postId, allUsers));
             bzWireReplyControls(list);
@@ -13210,7 +13775,8 @@ async function loadNotifications() {
     // Re-bind this account's OneSignal player id (covers login + account switching)
         if (window.saveOneSignalId) { try { window.saveOneSignalId(); } catch(e){} }
     // Re-opt-in push every time an account loads so the device stays subscribed
-    if (window.bzOptInPush) { try { window.bzOptInPush(); } catch(e){} }    
+        if (window.bzOptInPush) { try { window.bzOptInPush(); } catch(e){}    }
+    if (window.bzStartPresence) { try { window.bzStartPresence(); } catch(e){} }
     if (notifUnsub) { notifUnsub(); notifUnsub = null; }
     const fiveDaysAgo = Date.now() - (5 * 24 * 60 * 60 * 1000);
 
@@ -13226,6 +13792,8 @@ async function loadNotifications() {
             });
 
             const unread = notifs.filter(n => !n.read).length;
+            if (window._bzLastUnread !== undefined && unread > window._bzLastUnread) bzSound('receive');
+            window._bzLastUnread = unread;
             const badge = document.getElementById('notifBadge');
             if (unread > 0) {
                 badge.textContent = unread > 99 ? '99+' : unread;
@@ -13543,12 +14111,14 @@ function calcMktLikes(listing) {
 let _mktLastDoc = null;
 let _mktLoading = false;
 let _mktHasMore = true;
+let _mktPlain = false;
 const MKT_PAGE_SIZE = 8;
 
 async function loadMarketplace() {
     _mktLastDoc = null;
     _mktLoading = false;
     _mktHasMore = true;
+    _mktPlain = false;
     if (typeof showMarketSkeleton === 'function') showMarketSkeleton();
     await loadMoreMarketplace();
 }
@@ -13559,11 +14129,23 @@ async function loadMoreMarketplace() {
     const grid = document.getElementById('marketplaceGrid');
 
     try {
-        let query = db.collection('marketplace').orderBy('createdAt', 'desc').limit(MKT_PAGE_SIZE);
-        if (_mktLastDoc) query = query.startAfter(_mktLastDoc);
-
-        const snap = await query.get();
+        // Newest first. Any listing saved WITHOUT a createdAt field is dropped by
+        // orderBy() — so if that read comes back empty, read the collection plainly
+        // instead of showing an empty marketplace.
+        let snap;
+        if (!_mktPlain) {
+            let q = db.collection('marketplace').orderBy('createdAt', 'desc').limit(MKT_PAGE_SIZE);
+            if (_mktLastDoc) q = q.startAfter(_mktLastDoc);
+            snap = await q.get();
+            if (snap.empty && !_mktLastDoc) _mktPlain = true;
+        }
+        if (_mktPlain) {
+            let q = db.collection('marketplace').limit(MKT_PAGE_SIZE);
+            if (_mktLastDoc) q = q.startAfter(_mktLastDoc);
+            snap = await q.get();
+        }
         console.log(`🛒 ${snap.size} marketplace listings loaded from Firestore`);
+
 
         if (_mktLastDoc === null && snap.empty) {
             grid.innerHTML = `<div style="grid-column:span 2;text-align:center;padding:40px;display:flex;flex-direction:column;align-items:center;gap:10px;color:#94a3b8;"><i data-lucide="store" style="width:48px;height:48px;"></i><div style="font-weight:700;font-size:16px;">No listings yet</div><div style="font-size:13px;">Be the first to sell!</div></div>`;
@@ -13581,7 +14163,12 @@ async function loadMoreMarketplace() {
             if (!_mktLastDoc) grid.innerHTML = '';
             _mktLastDoc = snap.docs[snap.docs.length - 1];
             const _bl = (currentUser?.blockedUsers || []);
-            snap.docs.forEach(doc => { const d = doc.data(); if (_bl.includes(d.sellerId)) return; grid.appendChild(renderListingCard({ id: doc.id, ...d })); });
+            snap.docs.forEach(doc => {
+                const d = doc.data();
+                if (_bl.includes(d.sellerId)) return;
+                try { grid.appendChild(renderListingCard({ id: doc.id, ...d })); }
+                catch (err) { console.error('Listing card failed:', doc.id, err); }
+            });
             lucide.createIcons();
             injectMarketplaceBanners();
         }
@@ -13589,7 +14176,7 @@ async function loadMoreMarketplace() {
         console.error('Marketplace load error:', e);
         // Don't leave the grid stuck on "Loading listings..." forever
         const grid = document.getElementById('marketplaceGrid');
-        if (grid && _mktLastDoc === null) {
+        if (grid && !grid.querySelector('.mkt-like-btn')) {
             grid.innerHTML = '<div style="grid-column:span 2;text-align:center;padding:40px;color:#94a3b8;font-size:14px;">Could not load listings. Check your connection and tap Market to retry.</div>';
         }
         _mktHasMore = false;
@@ -14007,7 +14594,8 @@ async function openMktMgmt() {
   const list = document.getElementById('mktMgmtList');
   list.innerHTML = '<div style="text-align:center;padding:40px;color:#94a3b8;">Loading marketplace products...</div>';
   try {
-    const snap = await db.collection('marketplace').orderBy('createdAt','desc').limit(200).get();
+    let snap = await db.collection('marketplace').orderBy('createdAt','desc').limit(200).get();
+    if (snap.empty) snap = await db.collection('marketplace').limit(200).get();
     window._mktMgmtAll = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     renderMktMgmt(window._mktMgmtAll);
   } catch (e) {
