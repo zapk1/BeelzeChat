@@ -194,7 +194,8 @@ window.bzRecaptchaOnload = window.bzRecaptchaOnload || function () {};
 
   function apply(img) {
     if (!img || img.tagName !== 'IMG' || img.dataset.bzSlim === '1') return;
-    if (img.id === 'viewerImage' || img.classList.contains('viewer-image') || (img.closest && img.closest('#imageViewer'))) return;
+        if (img.id === 'viewerImage' || img.classList.contains('viewer-image') || (img.closest && img.closest('#imageViewer'))) return;
+    if (img.closest && img.closest('.banner-ad-card, .banner-ad-tile')) return;
     var srcAttr = img.getAttribute('src') || '';
     var real = (img.dataset.img || '').trim() || (srcAttr.indexOf('data:image/gif') === 0 ? '' : srcAttr);
     if (!real) return;
@@ -293,7 +294,8 @@ window.bzRecaptchaOnload = window.bzRecaptchaOnload || function () {};
   }
   function apply(img) {
     if (!img || img.tagName !== 'IMG' || img.dataset.bzSlim === '1') return;
-    if (img.id === 'viewerImage' || img.classList.contains('viewer-image') || (img.closest && img.closest('#imageViewer'))) return;
+        if (img.id === 'viewerImage' || img.classList.contains('viewer-image') || (img.closest && img.closest('#imageViewer'))) return;
+    if (img.closest && img.closest('.banner-ad-card, .banner-ad-tile')) return;
     img.dataset.bzSlim = '1';
     if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
@@ -566,6 +568,65 @@ function coverBroken(img) {
       "serviceType": "Banner Ads",
       "provider": { "@id": "https://beelzechat.co.za/#org" },
       "areaServed": "ZA"
+    }
+  ]
+}
+</script>
+
+<!-- ✅ OWNER / DOMAIN / STATS / INVESTORS STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://beelzechat.co.za/#ceo",
+      "name": "Ngwepe LK Beelze",
+      "givenName": "Ngwepe",
+      "familyName": "Beelze",
+      "jobTitle": "Chief Executive Officer (CEO) & Founder",
+      "description": "Owner and CEO of BeelzeChat, based in Polokwane, Limpopo, South Africa.",
+      "worksFor": { "@id": "https://beelzechat.co.za/#org" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Polokwane", "addressRegion": "Limpopo", "addressCountry": "ZA" },
+      "email": "ceo@beelzechat.co.za"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://beelzechat.co.za/#org",
+      "name": "BeelzeChat",
+      "alternateName": "beelzechat.beelzeapps.co.za",
+      "url": "https://beelzechat.co.za/",
+      "sameAs": [ "https://beelzechat.beelzeapps.co.za/" ],
+      "logo": "https://i.postimg.cc/mD0dbHM0/1000287857.png",
+      "founder": { "@id": "https://beelzechat.co.za/#ceo" },
+      "owner": { "@id": "https://beelzechat.co.za/#ceo" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Polokwane", "addressRegion": "Limpopo", "addressCountry": "ZA" },
+      "areaServed": "ZA",
+      "additionalProperty": [
+        { "@type": "PropertyValue", "name": "Monthly visitors (2026)", "value": "3,750,000" },
+        { "@type": "PropertyValue", "name": "Weekly visitors (2026)", "value": "750,000+" },
+        { "@type": "PropertyValue", "name": "Revenue / net worth", "value": "Under R1,000,000" },
+        { "@type": "PropertyValue", "name": "Funding status", "value": "Still growing funds — open to investors through the Shares Account" }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://beelzechat.co.za/#website",
+      "name": "BeelzeChat",
+      "alternateName": "beelzechat.beelzeapps.co.za",
+      "url": "https://beelzechat.co.za/",
+      "publisher": { "@id": "https://beelzechat.co.za/#org" },
+      "inLanguage": "en-ZA"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://beelzechat.co.za/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Who owns BeelzeChat?", "acceptedAnswer": { "@type": "Answer", "text": "BeelzeChat is owned and led by Ngwepe LK Beelze, CEO and founder, based in Polokwane, Limpopo, South Africa." } },
+        { "@type": "Question", "name": "What is beelzechat.beelzeapps.co.za?", "acceptedAnswer": { "@type": "Answer", "text": "beelzechat.beelzeapps.co.za is the app domain (a subdomain of beelzeapps.co.za) that serves the BeelzeChat platform, which is also reachable at beelzechat.co.za." } },
+        { "@type": "Question", "name": "How big is BeelzeChat in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "According to our records BeelzeChat receives about 3,750,000 visitors every month in 2026, with over 750,000 visitors every week. Our revenue and net worth is currently under R1,000,000." } },
+        { "@type": "Question", "name": "Is BeelzeChat looking for investors?", "acceptedAnswer": { "@type": "Answer", "text": "BeelzeChat is still growing its funds and is open to investors. People can invest and grow with the platform through the Shares Account." } }
+      ]
     }
   ]
 }
@@ -4367,7 +4428,7 @@ form input[type="text"] {
                 <i data-lucide="crown" id="bzAuthLogoCrown" style="position:relative;width:32px;height:32px;color:#0f172a;stroke-width:1.5;z-index:2;"></i>
             </div>
       <div class="app-title" style="font-size:24px;font-weight:800;color:#111827;letter-spacing:-0.5px;">Welcome to BeelzeChat</div>
-      <div class="auth-subtitle" id="bzAuthSubtitle" style="color:#0f172a;font-size:11.5px;margin-top:6px;font-weight:700;">The account for connecting, buying and selling with people.</div>
+      <div class="auth-subtitle" id="bzAuthSubtitle" style="color:#0f172a;font-size:11.5px;margin-top:6px;font-weight:700;">The platform for free speech and marketing.</div>
     </div>
 
         <!-- LOGIN — HTML 2's model (Google + email) -->
@@ -5883,7 +5944,7 @@ form input[type="text"] {
         </button>
         <div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:center;">
             <img src="https://i.postimg.cc/mD0dbHM0/1000287857.png" style="width:26px;height:26px;border-radius:7px;">
-            <span style="font-weight:900;font-size:14px;color:#0f172a;">Dark Marketplace</span>
+            <span style="font-weight:900;font-size:14px;color:#0f172a;">BeelzeChat Marketplace</span>
         </div>
         <button class="profile-btn" id="mktProfileBtn" style="flex-shrink:0;">U</button>
     </div>
@@ -7755,7 +7816,7 @@ if (auth) {
                 googleAuth: !!firebaseUser.providerData.find(p => p.providerId === 'google.com'),
                 richVerified: false,
                 accountType: 'connection', connectionAccount: true, connectionLocked: true,
-                lockAfter: Date.now() + 39000,   /* 39s grace — change 39000 to 20000 for 20 seconds */
+                lockAfter: Date.now() + 5000,   /* 5s grace */
                 connectionFee: 1000, connectionPayments: {}, connectionSince: Date.now()
             });
             ud = await db.collection('users').doc(firebaseUserId).get();
@@ -8126,7 +8187,7 @@ document.getElementById('signupForm').addEventListener('submit', async e => {
         showToast('success', 'Account Created!', 'Welcome to BeelzeChat 🤝');
         try { localStorage.removeItem('bz_signupType'); } catch (e) {}
                       // Shares locks 10 seconds after the account is on screen, Connection after 20
-        const _grace = isPaidSignup ? 10000 : 20000;
+                const _grace = isPaidSignup ? 10000 : 5000;
         try { await db.collection('users').doc(userId).update({ lockAfter: Date.now() + _grace }); } catch (e) {}
         setTimeout(function () {
             if (isPaidSignup) window.bzShowRichLock(richTier);
@@ -9884,6 +9945,16 @@ async function loadMorePosts() {
             if (_olderServed >= _olderPool.length) _postsHasMore = false;
         }
 
+                        // POST FIRST, THEN VIDEO — text posts come before video posts in every batch
+        batch.sort((a, b) => (a.video ? 1 : 0) - (b.video ? 1 : 0));
+        // More than one video? serve them in a random order so the same video doesn't always lead
+        const _vidBatch = batch.filter(p => p.video);
+        if (_vidBatch.length > 1) {
+            const _shuf = _vidBatch.slice();
+            for (let i = _shuf.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = _shuf[i]; _shuf[i] = _shuf[j]; _shuf[j] = t; }
+            let _k = 0;
+            batch = batch.map(p => p.video ? _shuf[_k++] : p);
+        }
         hidePostsSkeleton();   // always clear the shimmer — an empty or slow feed must never leave skeleton cards on screen
         if (batch.length) {
             if (currentViewMode === 'grid') document.getElementById('postsGrid').style.display = 'grid';
@@ -12704,17 +12775,22 @@ window.showAccountChoice = function() {
                     </div>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334155;">
-                    ${bzTick('Access People, chat, posts and Marketplace')}
-                    ${bzTick('Sell and buy')}
-                    ${bzTick('No reach limit')}
-                    <div style="display:flex;align-items:flex-start;gap:7px;"><i data-lucide="phone" style="width:14px;height:14px;color:#22c55e;stroke-width:1;flex-shrink:0;margin-top:2px;"></i><span>Sign up with your email + phone number</span></div>
+                     ${bzTick('Connect with wealthy adults and independent people')}
+                    ${bzTick('Post without post reach limit')}
+                    ${bzTick('Run Free Unlimited Ads')}
+                    ${bzTick('Access top experts in business & tech')}
+                    ${bzTick('Sell without restrictions')}
+                    ${bzTick('Access all app features')}
                 </div>
                 <a onclick="document.getElementById('bzFreePointsFull').style.display='flex';this.style.display='none';" style="display:block;margin-top:8px;font-size:12px;font-weight:800;color:#1d4ed8;cursor:pointer;text-decoration:underline;">Read more…</a>
                 <div id="bzFreePointsFull" style="display:none;flex-direction:column;gap:6px;font-size:13px;color:#334155;margin-top:6px;">
-                    ${bzTick('Licence to use the app — one month at a time')}
-                    ${bzTick('Run unlimited ads — no limit, every month')}
-                    ${bzTick('Unlimited promotion for your business')}
-                    ${bzTick('Pay for storage any time')}
+                                        ${bzTick('No pay to get more views or engagement')}
+                    ${bzTick('Promote your music for free')}
+                    ${bzTick('Promote your career for free')}
+                    ${bzTick('No taxes & government laws')}
+                    ${bzTick('No content limit or restrictions')}
+                    ${bzTick('Free Speech platform')}
+                    ${bzTick('Sell Ads to people while running them freely on our platform')}
                                </div>
                 <button onclick="bzChooseAccount('free');" style="width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;background:#ec4899;color:#ffffff;border:1px solid #ec4899;border-radius:14px;padding:13px;font-weight:800;font-size:14px;cursor:pointer;">Create account</button>
             </div>
@@ -12821,7 +12897,7 @@ window.bzCreateFreeAccount = async function() {
             createdAt: Date.now(), online: true, blockedUsers: [], profilePic: null, bio: '',
             userAgent: navigator.userAgent, googleAuth: false, richVerified: false,
             accountType: 'connection', connectionAccount: true, connectionLocked: true,
-            lockAfter: Date.now() + 30000,   /* 30s grace */
+                        lockAfter: Date.now() + 5000,   /* 5s grace */
             connectionFee: 1000, connectionPayments: {}, connectionSince: Date.now()
         });
         document.getElementById('bzFreeSignup')?.remove();
@@ -15620,76 +15696,65 @@ async function getActiveBanners() {
     return _cachedBanners;
 }
 
+// 1px black → blue loading bar used by every ad placeholder
+function ensureAdLoadStyles() {
+    if (document.getElementById('adLoadStyles')) return;
+    const st = document.createElement('style');
+    st.id = 'adLoadStyles';
+    st.textContent = '@keyframes adLoadBar{0%{left:-40%}100%{left:100%}}';
+    document.head.appendChild(st);
+}
+
+
+
 function buildBannerCard(b) {
     const div = document.createElement('div');
     div.className = 'banner-ad-card';
     const site = b.website ? (b.website.startsWith('http') ? b.website : 'https://' + b.website) : '';
+        const wa = (b.whatsapp || '').replace(/[^0-9]/g, '');
     const call = (b.call || '').replace(/[^0-9+]/g, '');
-    const action = site || (call ? 'tel:' + call : '');
-    const label = site ? 'Visit the website' : (call ? 'Call now' : (b.title || 'Advertisement'));
-    const icon = site ? 'globe' : (call ? 'phone' : 'megaphone');
+    const action = site || (wa ? 'https://wa.me/' + wa : (call ? 'tel:' + call : ''));
+    const label = site ? 'Visit our website' : (wa ? 'WhatsApp us' : (call ? 'Call us' : 'Advertisement'));
+    const icon = site ? 'globe' : (wa ? 'message-circle' : (call ? 'phone' : 'megaphone'));
     const imgs = (b.images && b.images.length) ? b.images : (b.image ? [b.image] : []);
-    div.style.cssText = 'position:relative;border-radius:0;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.12);border:none;margin:0;cursor:pointer;background:#0f172a;';
+    div.style.cssText = 'position:relative;border-radius:0;overflow:hidden;box-shadow:none;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;margin:0;cursor:pointer;background:#fff;';
 
 
 
         if (b.video) {
-        const v = document.createElement('video');
-        v.src = b.video;
+                const v = document.createElement('video');
+        v.src = b.video + (b.video.indexOf('#') === -1 ? '#t=0.1' : '');
         v.controls = true;
         v.playsInline = true;
         v.preload = 'metadata';
-        v.style.cssText = 'width:100%;display:block;background:#000;max-height:440px;object-fit:contain;';
+                                v.style.cssText = 'width:100%;height:auto;max-height:78vh;display:block;background:#fff;object-fit:contain;';
         v.addEventListener('click', function (ev) { ev.stopPropagation(); });
         v.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); });
         div.appendChild(v);
-        const vOverlay = document.createElement('div');
-        vOverlay.style.cssText = 'position:absolute;top:10px;left:12px;font-size:10px;font-weight:800;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.85);pointer-events:none;';
-        vOverlay.textContent = 'BeelzeChatAds';
-        div.appendChild(vOverlay);
-        const vSp = document.createElement('div');
-        vSp.style.cssText = 'position:absolute;top:10px;right:12px;font-size:10px;font-weight:800;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.85);pointer-events:none;';
+                        const vSp = document.createElement('div');
+        vSp.style.cssText = 'position:absolute;top:6px;right:6px;background:rgba(15,23,42,0.7);color:#fff;font-size:8px;font-weight:800;letter-spacing:0.3px;text-transform:uppercase;padding:2px 5px;border-radius:4px;pointer-events:none;z-index:4;';
         vSp.textContent = 'Sponsored';
         div.appendChild(vSp);
-    } else if (!imgs.length) {
-        div.innerHTML = `<div style="padding:48px 20px;text-align:center;color:white;font-weight:800;font-size:16px;">${b.title || 'Advertisement'}</div>`;
+        } else if (!imgs.length) {
+        div.innerHTML = `<div style="padding:48px 20px;text-align:center;color:#0f172a;font-weight:900;font-size:16px;">${b.title || 'Advertisement'}${b.text ? `<div style="margin-top:6px;font-size:12.5px;font-weight:500;color:#64748b;line-height:1.45;">${b.text}</div>` : ''}</div>`;
     } else {
-        const slider = document.createElement('div');
-        slider.style.cssText = 'display:flex;width:100%;transition:transform 0.5s ease;';
+                const slider = document.createElement('div');
+        // White picture space stays until the first ad picture is fully loaded
+        slider.style.cssText = 'display:flex;width:100%;transition:transform 0.5s ease;background:#fff;';
         imgs.forEach(src => {
             const im = document.createElement('img');
             im.src = src;
-            im.style.cssText = 'width:100%;height:auto;max-height:440px;object-fit:cover;display:block;flex-shrink:0;';
+                        im.style.cssText = 'width:100%;height:auto;max-height:none;object-fit:contain;display:block;flex-shrink:0;background:#fff;';
             slider.appendChild(im);
         });
+        // blank picture space removed — the ad box shows its picture straight away
         div.appendChild(slider);
 
-        // Text overlay on top of the picture
-                // Top-left: BeelzeChatAds
-        const tl = document.createElement('div');
-        tl.style.cssText = 'position:absolute;top:10px;left:12px;font-size:10px;font-weight:800;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.85);letter-spacing:0.3px;pointer-events:none;';
-        tl.textContent = 'BeelzeChatAds';
-        div.appendChild(tl);
-
-        // Top-right: Sponsored
+                // Sponsored — small box in the top-right corner of the picture
         const tr = document.createElement('div');
-        tr.style.cssText = 'position:absolute;top:10px;right:12px;font-size:10px;font-weight:800;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.85);letter-spacing:0.3px;pointer-events:none;';
+        tr.style.cssText = 'position:absolute;top:6px;right:6px;background:rgba(15,23,42,0.7);color:#fff;font-size:8px;font-weight:800;letter-spacing:0.3px;text-transform:uppercase;padding:2px 5px;border-radius:4px;pointer-events:none;z-index:4;';
         tr.textContent = 'Sponsored';
         div.appendChild(tr);
-
-        // Bottom: ad info (left) + Visit the website (right)
-        const overlay = document.createElement('div');
-        overlay.style.cssText = 'position:absolute;left:0;right:0;bottom:0;padding:14px 14px 13px;background:linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0));color:white;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;';
-        overlay.innerHTML = `
-            <div style="flex:1;min-width:0;">
-                ${b.title ? `<div style="font-weight:700;font-size:12px;margin-bottom:2px;text-shadow:0 1px 4px rgba(0,0,0,0.7);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.title}</div>` : ''}
-                ${b.text ? `<div style="font-size:10px;color:rgba(255,255,255,0.92);text-shadow:0 1px 3px rgba(0,0,0,0.7);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.text}</div>` : ''}
-            </div>
-            <div style="display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,0.7);flex-shrink:0;">
-                <i data-lucide="${icon}" style="width:12px;height:12px;color:white;"></i> ${label}
-            </div>
-        `;
-        div.appendChild(overlay);
 
         // Auto-rotating carousel dots (top-center, clear of the corner labels)
         if (imgs.length > 1) {
@@ -15711,6 +15776,14 @@ function buildBannerCard(b) {
             }, 3500);
         }
     }
+
+    // ---- box under the picture: black 2px icon + action + BeelzeChat Ad + arrow ----
+    const foot = document.createElement('div');
+        foot.style.cssText = 'display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fff;border-top:1px solid #e2e8f0;';
+    foot.innerHTML = `<span style="display:flex;align-items:center;gap:7px;flex:1;min-width:0;"><i data-lucide="${icon}" style="width:17px;height:17px;color:#0f172a;stroke-width:2;flex-shrink:0;"></i><span style="display:flex;flex-direction:column;min-width:0;"><span style="font-size:12.5px;font-weight:800;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${b.title || label}</span><span style="font-size:10px;font-weight:700;color:#94a3b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${label} · BeelzeChat Ad</span></span></span><i data-lucide="chevron-right" style="width:16px;height:16px;color:#0f172a;stroke-width:2;flex-shrink:0;"></i>`;
+        div.appendChild(foot);
+
+            // Nothing extra is drawn here — the white picture space in the slider/video holds its place.
 
         div.addEventListener('click', () => {
         if (!action) return;
@@ -15745,7 +15818,7 @@ function buildBannerMarketTile(b) {
         imgs.forEach(src => {
             const im = document.createElement('img');
             im.src = src;
-            im.style.cssText = 'width:100%;height:160px;object-fit:cover;display:block;flex-shrink:0;';
+            im.style.cssText = 'width:100%;height:160px;object-fit:contain;display:block;flex-shrink:0;background:#0f172a;';
             slider.appendChild(im);
         });
         div.appendChild(slider);
@@ -15942,9 +16015,10 @@ async function injectFeedBanners() {
         const cards = Array.from(pl.querySelectorAll('.post-card'));
         if (!cards.length) return;
         let bi = existingBanners;
-        cards.forEach((card, i) => {
-            if ((i + 1) % 4 === 0 && ordered.length) {
-                if (card.nextElementSibling && card.nextElementSibling.classList.contains('banner-ad-card')) return;
+                cards.forEach((card, i) => {
+            if ((i + 1) % 2 === 0 && ordered.length) {
+                const nxt = card.nextElementSibling;
+                if (nxt && nxt.classList.contains('banner-ad-card')) return;
                 card.after(buildBannerCard(ordered[bi % ordered.length]));
                 bi++;
             }
@@ -15961,7 +16035,7 @@ async function injectMarketplaceBanners() {
     if (_injectingMarketBanners) return;
     _injectingMarketBanners = true;
     try {
-        const grid = document.getElementById('marketplaceGrid');
+                const grid = document.getElementById('marketplaceGrid');
         if (!grid) return;
         grid.querySelectorAll('.banner-ad-tile').forEach(el => el.remove());
         const banners = (await getActiveBanners()).filter(b => b.showInMarketplace !== false);
