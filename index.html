@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>BeelzeChat — Freedom of Informal, Open to All Rich and Business people</title>
+    <title>BeelzeChat — Paid Social Media for Adult Business, Adult Services &amp; Secret Organisations</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="https://i.postimg.cc/mD0dbHM0/1000287857.png" type="image/png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -504,8 +504,8 @@ function coverBroken(img) {
 
 
       <!-- ✅ SEO -->
-<title>BeelzeChat — Sell, Hire & Work. Freedom of Informal Business | beelzechat.co.za</title>
-<meta name="description" content="BeelzeChat is a global platform that was made to weaponize Informal high paying work and businesses for the people to have  freedom outside of the bad elites  . Our mission is to create a community of Wealthy Rich People than poor 9/5 people.This platform is not free the platform will charge R3000 monthly to access the Informal Market stuff and to stay protected against traces . The CEO of the platform never gives permission to the anyone and other bad elites about peoples chats and their work .">
+<title>BeelzeChat — Paid Social Media for Adult Business, Adult Services &amp; Secret Organisations</title>
+<meta name="description" content="BeelzeChat is a paid social media platform for adult business, adult services, secret organisations and adult top interesting content. Share pictures and videos, follow the people and pages you want, and subscribe to a Connection Account for full access.">
 <meta name="keywords" content="BeelzeChat, Online , Money , Gambling , Cocaine ,">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="googlebot" content="index, follow">
@@ -666,6 +666,21 @@ function coverBroken(img) {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
 }
+
+/* Video loading badge: white circle with 1px black border, only the play drawing changes colour */
+@keyframes bzVidPlayHue {
+    0%, 100% { stroke: #dc2626; }
+    25% { stroke: #f59e0b; }
+    50% { stroke: #22c55e; }
+    75% { stroke: #3b82f6; }
+}
+.bzVidLoadBtn {
+    width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff; border: 1px solid #0f172a;
+}
+.bzVidLoadBtn svg { width: 20px; height: 20px; }
+.bzVidLoadBtn svg path { animation: bzVidPlayHue 2.4s linear infinite; }
 
 /* Rich Account picture belt — sliding like a belt, 3 boxes at a time */
 @keyframes richPayBeltScroll {
@@ -4756,7 +4771,7 @@ form input[type="text"] {
                         <button onclick="closeCategoryPopup()" style="background:#f1f5f9;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i data-lucide="x" style="width:17px;height:17px;color:#64748b;"></i></button>
                     </div>
                     <div style="padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="categoryPopupBtns">
-                        <button class="category-btn active" data-category="all" style="display:flex;align-items:center;gap:7px;justify-content:center;"><i data-lucide="layout-grid" style="width:14px;height:14px;"></i> All</button>
+                        <button class="category-btn active" data-category="all" style="display:flex;align-items:center;gap:7px;justify-content:center;"><i data-lucide="layout-grid" style="width:14px;height:14px;"></i> All</button><button class="category-btn" data-category="adults_only" style="display:flex;align-items:center;gap:7px;justify-content:center;"><i data-lucide="flame" style="width:14px;height:14px;"></i> Adults only</button>
                         <button class="category-btn" data-category="entertainment" style="display:flex;align-items:center;gap:7px;justify-content:center;"><i data-lucide="clapperboard" style="width:14px;height:14px;"></i> Entertainment</button>
                         <button class="category-btn" data-category="music" style="display:flex;align-items:center;gap:7px;justify-content:center;"><i data-lucide="music" style="width:14px;height:14px;"></i> Music</button>
                         <button class="category-btn" data-category="fun" style="display:flex;align-items:center;gap:7px;justify-content:center;"><i data-lucide="smile" style="width:14px;height:14px;"></i> Fun</button>
@@ -5506,7 +5521,8 @@ form input[type="text"] {
                 <option value="small_business">Small Business</option>
                 <option value="flexxing">Flexxing</option>
                 <option value="celebration">Celebration</option>
-                <option value="other">Other</option>
+                                <option value="other">Other</option>
+                <option value="adults_only">Adults only</option>
             </select>
             <div id="bzCatRow" style="display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;">
                 <button type="button" class="bz-cat active" data-cat="lifestyle" style="--c:#0f172a;"><i data-lucide="coffee"></i>Lifestyle</button>
@@ -5524,7 +5540,8 @@ form input[type="text"] {
                 <button type="button" class="bz-cat" data-cat="small_business" style="--c:#0d9488;"><i data-lucide="store"></i>Small Business</button>
                 <button type="button" class="bz-cat" data-cat="flexxing" style="--c:#9333ea;"><i data-lucide="gem"></i>Flexxing</button>
                 <button type="button" class="bz-cat" data-cat="celebration" style="--c:#e11d48;"><i data-lucide="party-popper"></i>Celebration</button>
-                <button type="button" class="bz-cat" data-cat="other" style="--c:#64748b;"><i data-lucide="tag"></i>Other</button>
+                                <button type="button" class="bz-cat" data-cat="other" style="--c:#64748b;"><i data-lucide="tag"></i>Other</button>
+                <button type="button" class="bz-cat" data-cat="adults_only" style="--c:#be123c;"><i data-lucide="flame"></i>Adults only</button>
             </div>
 
             <!-- Image preview -->
@@ -5552,7 +5569,9 @@ form input[type="text"] {
                 </label>
                 <button type="button" id="commentsToggle" class="bz-mini active" title="Allow comments"><i data-lucide="message-circle"></i></button>
                 <button type="button" id="likesToggle" class="bz-mini active" title="Allow likes"><i data-lucide="heart"></i></button>
-                <button type="button" id="allowAllBtn" class="bz-mini active" title="Allow all"><i data-lucide="check-check"></i></button>
+                          <button type="button" id="allowAllBtn" class="bz-mini active" title="Allow all"><i data-lucide="check-check"></i></button>
+                <button type="button" id="pinTopToggle" class="bz-opt active" title="Stay at top — never drops to the bottom"><i data-lucide="pin" style="width:16px;height:16px;stroke-width:1;"></i><span>Top</span></button>
+                <button type="button" id="paywallToggle" class="bz-opt" title="Show the R1000 connection-account paywall under this video"><i data-lucide="lock" style="width:16px;height:16px;stroke-width:1;"></i><span>R1000</span></button>
             </div>
 
             <!-- Submit -->
@@ -6049,7 +6068,7 @@ form input[type="text"] {
       <input id="postMgmtSearch" type="text" placeholder="Search posts..." oninput="filterMgmtPosts()" style="border:none;outline:none;width:100%;font-size:14px;background:transparent;">
     </div>
     <div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding-bottom:4px;">
-      <button onclick="selectAllMgmtPosts()" style="display:flex;align-items:center;gap:6px;background:#eff6ff;color:#3b82f6;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="check-square" style="width:15px;height:15px;stroke-width:1.5;"></i> Select All</button>
+      <button onclick="selectAllMgmtPosts()" style="display:flex;align-items:center;gap:6px;background:#eff6ff;color:#3b82f6;border:1px solid #cbd5e1;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="check-square" style="width:15px;height:15px;stroke-width:1.5;"></i> Select All</button>
       <button onclick="bulkDeleteMgmtPosts()" style="display:flex;align-items:center;gap:6px;background:#fef2f2;color:#dc2626;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="trash-2" style="width:15px;height:15px;stroke-width:1.5;"></i> Delete Selected</button>
       <button onclick="bzOpenRichInv()" style="display:flex;align-items:center;justify-content:center;gap:6px;background:#fef2f2;color:#dc2626;border:1px solid #dc2626;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;line-height:1;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="crown" style="width:15px;height:15px;stroke-width:1.5;flex-shrink:0;"></i>Shares Accounts</button>
         <button onclick="openPaidSignups()" style="display:flex;align-items:center;gap:6px;background:#fef2f2;color:#dc2626;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="crown" style="width:15px;height:15px;stroke-width:1.5;"></i> Paid Signups</button>
@@ -6057,6 +6076,8 @@ form input[type="text"] {
       <button onclick="openMktMgmt()" style="display:flex;align-items:center;gap:6px;background:#fff;color:#0f172a;border:1.5px solid #e2e8f0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="store" style="width:15px;height:15px;color:#0f172a;stroke-width:1.5;"></i> Marketplace Products</button>
       <button onclick="openConnectionAccounts()" style="display:flex;align-items:center;gap:6px;background:#0f172a;color:#fff;border:1px solid #0f172a;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="crown" style="width:15px;height:15px;color:#fff;stroke-width:1;"></i> Connection Accounts</button>
             <button onclick="openStoragePayers()" style="display:flex;align-items:center;gap:6px;background:#f0fdf4;color:#15803d;border:1.5px solid #bbf7d0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="database" style="width:15px;height:15px;color:#15803d;stroke-width:1.5;"></i> Storage Payers</button>
+            <button onclick="openTopPosts()" style="display:flex;align-items:center;gap:6px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="pin" style="width:15px;height:15px;color:#c2410c;stroke-width:1;"></i> Top Posts</button>
+      <button onclick="bzOpenMktHTML()" style="display:flex;align-items:center;gap:6px;background:#fff;color:#0f172a;border:1px solid #0f172a;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="mail" style="width:15px;height:15px;color:#0f172a;stroke-width:1;"></i> Marketing HTML</button>
       <button onclick="openBzTotals()" style="display:flex;align-items:center;gap:6px;background:#0f172a;color:#fff;border:1px solid #0f172a;border-radius:10px;padding:9px 14px;font-weight:800;font-size:13px;cursor:pointer;flex-shrink:0;white-space:nowrap;"><i data-lucide="users" style="width:15px;height:15px;color:#fff;stroke-width:1;"></i> Posts &amp; Users</button>
     </div>
   </div>
@@ -9895,10 +9916,10 @@ async function loadAllPosts() {
 
 // One-time fetch of every post older than 24h, shuffled into a random order
 async function _loadOlderPool() {
-    const oneDayAgo = Date.now() - ONE_DAY_MS;
+    const oneDayAgo = Date.now() - BZ_ROTATE_MS;
     // where('timestamp','<',oneDayAgo) = posts OLDER than 24h. (The old .endAt(oneDayAgo) with desc order returned the RECENT set — that's why loading stopped at ~21h.)
-    const snap = await db.collection('posts').where('timestamp', '<', oneDayAgo).get();
-    const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const snap = await db.collection('posts').where('timestamp', '<', oneDayAgo).get();
+    const all = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => !bzIsPinned(p));
     // Fisher–Yates shuffle — older section loads in a different random order every session
     for (let i = all.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -9906,6 +9927,20 @@ async function _loadOlderPool() {
     }
     _olderPool = all;
     _olderServed = 0;
+}
+
+// ===== TOP POSTS — ticked "stay at top": always first, random rotation, any age =====
+let _topPool = null, _topLoadedOnce = false;
+const BZ_ROTATE_MS = 5 * 24 * 60 * 60 * 1000;
+function bzIsPinned(p) { return !!(p && (p.pinTop === true || p.pinTop === 'true')); }
+async function _loadTopPool() {
+    if (_topPool) return;
+    try {
+        const snap = await db.collection('posts').where('pinTop', '==', true).get();
+        const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = all[i]; all[i] = all[j]; all[j] = t; }
+        _topPool = all;
+    } catch (e) { _topPool = []; }
 }
 
 async function loadMorePosts() {
@@ -9919,9 +9954,17 @@ async function loadMorePosts() {
     try {
         let batch = [];   // post objects to render this round (max POSTS_PAGE_SIZE)
 
-        // PHASE 1 — recent posts (last 24h), newest first, paginated by cursor
+                // PHASE 0 — TOP POSTS (ticked "stay at top"): load first, in a random rotation, whatever their age
+        if (!_topLoadedOnce) {
+            _topLoadedOnce = true;
+            await _loadTopPool();
+            if (myEpoch !== _postsEpoch) { _postsLoading = false; return; }
+            batch = _topPool.slice(0, POSTS_PAGE_SIZE);
+        }
+
+        // PHASE 1 — recent posts (last 5 days), newest first, paginated by cursor
         if (!_recentDone) {
-            const oneDayAgo = Date.now() - ONE_DAY_MS;
+            const oneDayAgo = Date.now() - BZ_ROTATE_MS;
             let q = db.collection('posts').where('timestamp', '>=', oneDayAgo).orderBy('timestamp', 'desc').limit(POSTS_PAGE_SIZE);
             if (_postsLastDoc) q = q.startAfter(_postsLastDoc);
             const snap = await q.get();
@@ -9929,7 +9972,7 @@ async function loadMorePosts() {
             if (myEpoch !== _postsEpoch) { _postsLoading = false; return; }
             if (!snap.empty) {
                 _postsLastDoc = snap.docs[snap.docs.length - 1];
-                batch = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                                batch = batch.concat(snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => !bzIsPinned(p)));
             }
             // Fewer than a full page means the recent section is exhausted → move to older
             if (snap.size < POSTS_PAGE_SIZE) _recentDone = true;
@@ -9946,7 +9989,11 @@ async function loadMorePosts() {
         }
 
                         // POST FIRST, THEN VIDEO — text posts come before video posts in every batch
-        batch.sort((a, b) => (a.video ? 1 : 0) - (b.video ? 1 : 0));
+                batch.sort((a, b) => {
+            const pa = bzIsPinned(a) ? 0 : 1, pb = bzIsPinned(b) ? 0 : 1;
+            if (pa !== pb) return pa - pb;
+            return (a.video ? 1 : 0) - (b.video ? 1 : 0);
+        });
         // More than one video? serve them in a random order so the same video doesn't always lead
         const _vidBatch = batch.filter(p => p.video);
         if (_vidBatch.length > 1) {
@@ -10451,8 +10498,9 @@ if (post.commentsEnabled !== false) {
                         ${post.video ? `
             <div class="bzVid" data-src="${post.video}" style="margin-top:9px;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;background:#fff;">
                 <div style="position:relative;line-height:0;">
-                    <video class="post-video bzVidEl" src="${post.video}#t=0.1" playsinline preload="metadata" style="width:100%;max-height:78vh;display:block;background:#fff;object-fit:contain;"></video>
-                    <button type="button" class="bzVidBig" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;padding:0;"><span style="width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.28);"><i data-lucide="play" style="width:22px;height:22px;color:#0f172a;stroke-width:1;"></i></span></button>
+                                                                         <div class="bzVidPoster" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:#fff;"><span class="bzVidLoadBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M9.5 6.5v11l9-5.5z"/></svg></span><span style="font-size:11px;font-weight:800;color:#94a3b8;letter-spacing:.4px;line-height:1;">Video loading...</span></div>
+                    <video class="post-video bzVidEl" src="${post.video}#t=0.1" playsinline preload="metadata" style="width:100%;max-height:78vh;min-height:210px;display:block;background:#fff;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .35s ease;"></video>
+                    <button type="button" class="bzVidBig" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;padding:0;opacity:0;pointer-events:none;transition:opacity .3s;"><span style="width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.28);"><i data-lucide="play" style="width:22px;height:22px;color:#0f172a;stroke-width:1;"></i></span></button>
                 </div>
                 <div class="bzVidBar" style="height:3px;background:#e2e8f0;cursor:pointer;"><div class="bzVidFill" style="height:3px;width:0;background:#0f172a;"></div></div>
                 <div class="bzVidCtl" style="display:flex;align-items:center;gap:2px;padding:5px 6px;">
@@ -10466,7 +10514,7 @@ if (post.commentsEnabled !== false) {
                     <button type="button" data-vact="download" title="Download" style="border:none;background:transparent;padding:6px;cursor:pointer;display:flex;"><i data-lucide="download" style="width:16px;height:16px;color:#0f172a;stroke-width:1;"></i></button>
                     <button type="button" data-vact="full" title="Full screen" style="border:none;background:transparent;padding:6px;cursor:pointer;display:flex;"><i data-lucide="maximize" style="width:16px;height:16px;color:#0f172a;stroke-width:1;"></i></button>
                 </div>
-            </div>` : ''}
+                 </div>${post.paywall ?  `<div onclick="event.stopPropagation();showAccountChoice()" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;background:#0f172a;color:#fff;border-radius:12px;padding:12px 14px;font-size:12.5px;font-weight:800;text-align:center;line-height:1.35;cursor:pointer;"><i data-lucide="lock" style="width:15px;height:15px;stroke-width:1;"></i><span>Subscribe to a R1000 per month connection account to see Full Videos</span></div>` : ''}` : ''}
         </div>
         <div class="post-actions" style="justify-content:flex-start;">
             <div class="post-stat" style="color:#0f172a;font-weight:700;font-size:12.5px;"><i data-lucide="eye" style="color:#0f172a;"></i>${formatCount(tv)}</div>
@@ -11096,7 +11144,9 @@ document.getElementById('createPostForm').addEventListener('submit', async e => 
         timestamp: Date.now(), baseViews: bv, baseLikes: Math.floor(bv * 0.2),
         realViews: 0, realLikes: 0, likedBy: [], viewedBy: [],
         comments: [], commentsEnabled: allowComments,
-        likesEnabled: allowLikes,
+                likesEnabled: allowLikes,
+        pinTop: document.getElementById('pinTopToggle') ? document.getElementById('pinTopToggle').classList.contains('active') : true,
+        paywall: document.getElementById('paywallToggle') ? document.getElementById('paywallToggle').classList.contains('active') : false,
         expiresAt: Date.now() + (30  * 24 * 60 * 60 * 1000),
         protectedFromAutoDelete: bzProtectNewOn()
     };
@@ -17889,5 +17939,387 @@ window.bzSharesEmailUs = function () {
   }, true);
 })();
 </script>
-</body>
+<style>
+.bz-opt{display:flex;align-items:center;gap:5px;padding:0 10px;height:32px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-size:11px;font-weight:800;cursor:pointer;}
+.bz-opt.active{background:#0f172a;border-color:#0f172a;color:#fff;}
+.bz-opt i,.bz-opt svg{stroke-width:1 !important;}
+</style>
+<script>
+(function () {
+    function bindOpt(id) {
+        var b = document.getElementById(id);
+        if (!b || b.dataset.bound) return;
+        b.dataset.bound = '1';
+        b.addEventListener('click', function (e) { e.preventDefault(); b.classList.toggle('active'); });
+    }
+    function initOpts() { bindOpt('pinTopToggle'); bindOpt('paywallToggle'); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initOpts);
+    else initOpts();
+    setTimeout(initOpts, 1500);
+
+    window.bzPostThumb = function (p) {
+        if (p.video) return '<video src="' + p.video + '#t=0.1" muted playsinline preload="metadata" style="width:56px;height:56px;object-fit:cover;border-radius:10px;background:#0f172a;"></video>';
+        if (p.images && p.images.length) return '<img src="' + p.images[0] + '" style="width:56px;height:56px;object-fit:cover;border-radius:10px;background:#f1f5f9;">';
+        return '<div style="width:56px;height:56px;border-radius:10px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;"><i data-lucide="file-text" style="width:20px;height:20px;stroke-width:1;color:#94a3b8;"></i></div>';
+    };
+
+    window.bzTogglePin = async function (id, btn) {
+        var on = btn.dataset.on === '1';
+        btn.disabled = true;
+        try {
+            await db.collection('posts').doc(id).update({ pinTop: !on });
+            btn.dataset.on = on ? '0' : '1';
+            btn.innerHTML = btn.dataset.on === '1'
+                ? '<i data-lucide="pin" style="width:15px;height:15px;stroke-width:1;"></i> At top'
+                : '<i data-lucide="pin-off" style="width:15px;height:15px;stroke-width:1;"></i> Rotate';
+            btn.style.background = btn.dataset.on === '1' ? '#0f172a' : '#fff';
+            btn.style.color = btn.dataset.on === '1' ? '#fff' : '#0f172a';
+            if (window.lucide) lucide.createIcons();
+            if (typeof loadAllPosts === 'function') loadAllPosts();
+        } catch (e) { if (typeof showToast === 'function') showToast('error', 'Failed', 'Could not update this post'); }
+        btn.disabled = false;
+    };
+
+    window.openTopPosts = async function () {
+        var ov = document.getElementById('bzTopPostsOverlay');
+        if (!ov) {
+            ov = document.createElement('div');
+            ov.id = 'bzTopPostsOverlay';
+            ov.style.cssText = 'display:none;position:fixed;inset:0;z-index:999999;background:rgba(15,23,42,0.55);align-items:center;justify-content:center;padding:16px;';
+            ov.innerHTML = '<div style="background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;">'
+              + '<div style="padding:14px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:9px;"><i data-lucide="pin" style="width:18px;height:18px;stroke-width:1;color:#c2410c;"></i><div style="font-size:15px;font-weight:800;color:#0f172a;">Top Posts</div><button type="button" id="bzTopPostsClose" style="margin-left:auto;width:32px;height:32px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="x" style="width:16px;height:16px;stroke-width:1;"></i></button></div>'
+              + '<div style="padding:12px 16px;border-bottom:1px solid #f1f5f9;"><input id="bzTopPostsSearch" placeholder="Search post caption..." style="width:100%;padding:11px 14px;border:1.5px solid #e2e8f0;border-radius:12px;font-size:14px;outline:none;box-sizing:border-box;"></div>'
+              + '<div style="font-size:11px;color:#64748b;padding:8px 16px 0;line-height:1.4;">Ticked posts stay at the top and rotate there forever. Unticked posts rotate at the top for 5 days, then drop to the bottom.</div>'
+              + '<div id="bzTopPostsList" style="padding:12px 16px;overflow-y:auto;"></div></div>';
+            document.body.appendChild(ov);
+            document.getElementById('bzTopPostsClose').addEventListener('click', function () { ov.style.display = 'none'; });
+            document.getElementById('bzTopPostsSearch').addEventListener('input', function () { window.bzRenderTopPosts(); });
+        }
+        ov.style.display = 'flex';
+        if (window.lucide) lucide.createIcons();
+        var list = document.getElementById('bzTopPostsList');
+        list.innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8;font-size:13px;">Loading posts...</div>';
+        try {
+            var snap = await db.collection('posts').orderBy('timestamp', 'desc').limit(300).get();
+            window._bzTopPosts = snap.docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
+        } catch (e) {
+            window._bzTopPosts = [];
+            list.innerHTML = '<div style="text-align:center;padding:30px;color:#dc2626;font-size:13px;">Could not load posts.</div>';
+            return;
+        }
+        window.bzRenderTopPosts();
+    };
+
+    window.bzRenderTopPosts = function () {
+        var list = document.getElementById('bzTopPostsList');
+        if (!list) return;
+        var box = document.getElementById('bzTopPostsSearch');
+        var q = ((box && box.value) || '').toLowerCase().trim();
+        var rows = (window._bzTopPosts || []).filter(function (p) { return !q || (p.text || '').toLowerCase().indexOf(q) > -1; });
+        list.innerHTML = '';
+        if (!rows.length) {
+            list.innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8;font-size:13px;">No posts found.</div>';
+            return;
+        }
+        rows.forEach(function (p) {
+            var on = p.pinTop === true || p.pinTop === 'true';
+            var row = document.createElement('div');
+            row.style.cssText = 'display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f1f5f9;';
+            var thumb = document.createElement('div');
+            thumb.innerHTML = window.bzPostThumb(p);
+            var mid = document.createElement('div');
+            mid.style.cssText = 'flex:1;min-width:0;';
+            var cap = document.createElement('div');
+            cap.style.cssText = 'font-size:12.5px;font-weight:700;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+            cap.textContent = (p.text || '').replace(/<[^>]*>/g, '').slice(0, 90) || '(no caption)';
+            var sub = document.createElement('div');
+            sub.style.cssText = 'font-size:11px;color:#94a3b8;';
+            sub.textContent = (p.category || 'other') + ' · ' + new Date(p.timestamp || Date.now()).toLocaleDateString();
+            mid.appendChild(cap); mid.appendChild(sub);
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.on = on ? '1' : '0';
+            btn.style.cssText = 'flex-shrink:0;display:flex;align-items:center;gap:6px;border:1.5px solid #0f172a;border-radius:10px;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer;background:' + (on ? '#0f172a' : '#fff') + ';color:' + (on ? '#fff' : '#0f172a') + ';';
+            btn.innerHTML = on ? '<i data-lucide="pin" style="width:15px;height:15px;stroke-width:1;"></i> At top' : '<i data-lucide="pin-off" style="width:15px;height:15px;stroke-width:1;"></i> Rotate';
+            btn.addEventListener('click', function () { window.bzTogglePin(p.id, btn); });
+            row.appendChild(thumb); row.appendChild(mid); row.appendChild(btn);
+            list.appendChild(row);
+        });
+        if (window.lucide) lucide.createIcons();
+    };
+})();
+</script>
+<style>
+#bzMkOverlay{display:none;position:fixed;inset:0;z-index:9999998;background:#eef2f7;flex-direction:column;}
+#bzMkOverlay .bzMkHead{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fff;border-bottom:1px solid #e2e8f0;flex-shrink:0;}
+#bzMkOverlay .bzMkHead .bzMkLogo{width:20px;height:20px;stroke-width:1;color:#0f172a;}
+#bzMkOverlay .bzMkBody{flex:1;overflow-y:auto;padding:12px 14px 16px;}
+#bzMkOverlay .bzMkSearch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:10px;}
+#bzMkOverlay .bzMkSearch input{border:none;outline:none;flex:1;font-size:14px;background:transparent;min-width:0;}
+.bzMkRow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px;margin-bottom:8px;}
+.bzMkCap{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:#0f172a;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.bzMkSub{font-size:11px;color:#94a3b8;font-weight:600;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;}
+.bzMkTick{flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.bzMkTick.on{background:#0f172a;border-color:#0f172a;}
+.bzMkTick i{width:16px;height:16px;stroke-width:1;color:#0f172a;}
+.bzMkTick.on i{color:#fff;}
+#bzMkFoot{flex-shrink:0;background:#fff;border-top:1px solid #e2e8f0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;}
+#bzMkFoot .bzMkDomain{display:flex;align-items:center;gap:8px;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;}
+#bzMkFoot .bzMkDomain input{border:none;outline:none;flex:1;font-size:13px;min-width:0;}
+#bzMkFoot .bzMkBtns{display:flex;gap:8px;}
+#bzMkFoot .bzMkBtns button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer;}
+#bzMkPrevBtn{background:#fff;color:#0f172a;border:1px solid #0f172a;}
+#bzMkGenBtn{background:#0f172a;color:#fff;border:1px solid #0f172a;}
+#bzMkFoot .bzMkCount{font-size:11px;color:#64748b;font-weight:700;text-align:center;}
+#bzMkPrevOv{display:none;position:fixed;inset:0;z-index:9999999;background:rgba(15,23,42,.6);padding:10px;}
+#bzMkPrevOv iframe{width:100%;height:100%;border:none;border-radius:14px;background:#fff;}
+#bzMkPrevClose{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;}
+</style>
+<script>
+(function () {
+    var SEL = [], BYID = {}, ALL = [], USERS = {};
+
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function plain(s) { return esc(String(s || '').replace(/<[^>]*>/g, '')).replace(/\n/g, '<br>'); }
+    function pic(u) { try { return (typeof bzPic === 'function') ? bzPic(u) : u; } catch (e) { return u; } }
+    function cnt(n) { try { return (typeof formatCount === 'function') ? formatCount(n) : n; } catch (e) { return n; } }
+    function ago(ts) { try { return (typeof getTimeAgo === 'function') ? getTimeAgo(ts) : new Date(ts || Date.now()).toLocaleDateString(); } catch (e) { return ''; } }
+    function thumb(p) { try { return (typeof bzPostThumb === 'function') ? bzPostThumb(p) : ''; } catch (e) { return ''; } }
+    function toast(t, h, m) { if (typeof showToast === 'function') showToast(t, h, m); }
+
+    function ensureOverlay() {
+        var ov = document.getElementById('bzMkOverlay');
+        if (ov) return ov;
+        ov = document.createElement('div');
+        ov.id = 'bzMkOverlay';
+        ov.innerHTML =
+            '<div class="bzMkHead"><i data-lucide="mail" class="bzMkLogo"></i>' +
+            '<div style="flex:1;min-width:0;"><div style="font-weight:900;font-size:16px;color:#0f172a;">Marketing HTML</div>' +
+            '<div style="font-size:11.5px;color:#64748b;font-weight:600;">Tick posts · build a feed · copy the HTML</div></div>' +
+            '<button type="button" id="bzMkClose" style="width:34px;height:34px;border-radius:50%;border:1px solid #e2e8f0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;"><i data-lucide="x" style="width:17px;height:17px;stroke-width:1;"></i></button></div>' +
+            '<div class="bzMkBody"><div class="bzMkSearch"><i data-lucide="search" style="width:16px;height:16px;stroke-width:1;color:#94a3b8;"></i>' +
+            '<input id="bzMkSearch" type="text" placeholder="Search post descriptions..."></div><div id="bzMkList"></div></div>' +
+            '<div id="bzMkFoot"><div class="bzMkDomain"><i data-lucide="link" style="width:15px;height:15px;stroke-width:1;color:#64748b;"></i>' +
+            '<input id="bzMkDomain" type="text" value="https://beelzechat.co.za"></div>' +
+            '<div class="bzMkBtns"><button type="button" id="bzMkPrevBtn"><i data-lucide="eye" style="width:15px;height:15px;stroke-width:1;"></i> Preview</button>' +
+            '<button type="button" id="bzMkGenBtn"><i data-lucide="copy" style="width:15px;height:15px;stroke-width:1;"></i> Generate &amp; Copy</button></div>' +
+            '<div class="bzMkCount" id="bzMkCount">0 posts selected</div></div>';
+        document.body.appendChild(ov);
+        document.getElementById('bzMkClose').addEventListener('click', function () { ov.style.display = 'none'; });
+        document.getElementById('bzMkSearch').addEventListener('input', function () { render(); });
+        document.getElementById('bzMkPrevBtn').addEventListener('click', preview);
+        document.getElementById('bzMkGenBtn').addEventListener('click', copyHtml);
+        return ov;
+    }
+
+    function render() {
+        var list = document.getElementById('bzMkList');
+        if (!list) return;
+        var q = ((document.getElementById('bzMkSearch').value) || '').toLowerCase().trim();
+        var rows = ALL.filter(function (p) { return !q || String(p.text || '').toLowerCase().indexOf(q) > -1; });
+        document.getElementById('bzMkCount').textContent = SEL.length + (SEL.length === 1 ? ' post selected' : ' posts selected');
+        if (!rows.length) {
+            list.innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8;font-size:13px;font-weight:700;">No posts found.</div>';
+            return;
+        }
+        list.innerHTML = rows.slice(0, 200).map(function (p) {
+            var on = SEL.indexOf(p.id) > -1;
+            var a = USERS[p.userId] || {};
+            var cap = String(p.text || '').replace(/<[^>]*>/g, '').trim().slice(0, 120) || '(no caption)';
+            return '<div class="bzMkRow">' + thumb(p) +
+                '<div class="bzMkCap">' + esc(cap) + '<div class="bzMkSub">' + esc(a.name || 'user') + ' · ' + esc(new Date(p.timestamp || Date.now()).toLocaleDateString()) + '</div></div>' +
+                '<button type="button" class="bzMkTick' + (on ? ' on' : '') + '" data-id="' + esc(p.id) + '"><i data-lucide="check" style="width:16px;height:16px;stroke-width:1;"></i></button></div>';
+        }).join('');
+        list.querySelectorAll('.bzMkTick').forEach(function (b) {
+            b.addEventListener('click', function () { toggle(b.dataset.id); });
+        });
+        if (window.lucide) lucide.createIcons();
+    }
+
+    function toggle(id) {
+        var i = SEL.indexOf(id);
+        if (i > -1) SEL.splice(i, 1); else SEL.push(id);
+        render();
+    }
+
+        var SVG = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+    var ICON = {
+        users: SVG('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
+        bell: SVG('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
+        user: SVG('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>'),
+        eye: SVG('<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'),
+        heart: SVG('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'),
+        comment: SVG('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
+        more: SVG('<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>'),
+        image: SVG('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>'),
+        spark: SVG('<path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="4"/>'),
+        store: SVG('<path d="m2 7 4.4-4.4A2 2 0 0 1 7.8 2h8.4a2 2 0 0 1 1.4.6L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20"/>')
+    };
+    function domain() {
+        var d = (((document.getElementById('bzMkDomain') || {}).value) || 'https://beelzechat.co.za').trim();
+        if (!/^https?:\/\//i.test(d)) d = 'https://' + d;
+        return d;
+    }
+
+    function cardHTML(p) {
+        var a = USERS[p.userId] || {};
+        var name = a.name || 'BeelzeChat user';
+        var av = a.profilePic ? pic(a.profilePic) : 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name) + '&background=000&color=fff&size=128';
+        var media = '';
+        if (p.images && p.images.length) {
+            media = p.images.map(function (u) { return '<img class="bzMedia" src="' + esc(pic(u)) + '" alt="">'; }).join('');
+        }
+        if (p.video) media += '<video class="bzMedia" src="' + esc(p.video) + '" controls playsinline preload="metadata"></video>';
+                var views = (typeof calcPostViews === 'function') ? calcPostViews(p) : (p.views || p.realViews || 0);
+        var likes = (typeof calcPostLikes === 'function') ? calcPostLikes(p) : ((p.likedBy || []).length || p.likes || p.realLikes || 0);
+                var cmts = (p.comments || []).length;
+        if (!cmts) cmts = Math.max(1, Math.round(likes * 0.2));   // no comments yet → 20% of the likes
+        var stats = '<div class="bzSt">'
+            + '<span>' + ICON.eye + cnt(views) + ' views</span>'
+            + (p.likesEnabled === false ? '' : '<span>' + ICON.heart + cnt(likes) + ' likes</span>')
+            + (p.commentsEnabled === false ? '' : '<span>' + ICON.comment + cnt(cmts) + ' comments</span>')
+            + '</div>';
+                return '<a class="bzCard" href="' + esc(domain()) + '" target="_blank">' +
+            '<div class="bzHd"><img class="bzAv" src="' + esc(av) + '" alt="">' +
+            '<div style="flex:1;min-width:0;"><div class="bzNm">' + esc(name) + '</div><div class="bzTm">' + esc(ago(p.timestamp)) + '</div></div>' +
+            '<span class="bzMenu">' + ICON.more + '</span></div>' +
+            (p.text ? '<div class="bzTxt">' + plain(p.text) + '</div>' : '') +
+            media +
+            stats +
+            '</a>';
+    }
+
+        var CSS = "body{margin:0;background:#eef2f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;padding-bottom:104px;}\n"
+        + ".bzHead{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #e2e8f0;padding:11px 14px;text-decoration:none;}\n"
+        + ".bzLogo{display:flex;align-items:center;gap:8px;}\n"
+        + ".bzMark{position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;}\n"
+        + ".bzMark .bzRing{position:absolute;inset:0;width:34px;height:34px;color:#0f172a;}\n"
+        + ".bzMark .bzCrown{position:relative;width:17px;height:17px;color:#0f172a;z-index:2;}\n"
+        + ".bzWord{font-size:19px;font-weight:900;letter-spacing:-.4px;color:#0f172a;}\n"
+        + ".bzHeadIcons{margin-left:auto;display:flex;align-items:center;gap:14px;}\n"
+        + ".bzHeadIcons svg{width:22px;height:22px;color:#0f172a;}\n"
+        + ".bzHeadAv{width:34px;height:34px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;}\n"
+        + ".bzHeadAv svg{width:18px;height:18px;color:#64748b;}\n"
+        + ".bzWrap{max-width:560px;margin:0 auto;padding:10px 10px 0;}\n"
+        + ".bzCard{display:block;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden;margin-bottom:12px;text-decoration:none;color:inherit;}\n"
+        + ".bzHd{display:flex;align-items:center;gap:10px;padding:12px 14px;}\n"
+        + ".bzAv{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#f1f5f9;}\n"
+        + ".bzNm{font-size:14px;font-weight:800;color:#0f172a;}\n"
+        + ".bzTm{font-size:11.5px;font-weight:600;color:#94a3b8;}\n"
+        + ".bzMenu{display:flex;align-items:center;justify-content:center;}\n"
+        + ".bzMenu svg{width:18px;height:18px;color:#94a3b8;}\n"
+        + ".bzTxt{padding:0 14px 12px;font-size:14px;line-height:1.5;color:#0f172a;word-break:break-word;}\n"
+        + ".bzMedia{display:block;width:100%;max-height:520px;object-fit:contain;background:#f1f5f9;border-top:1px solid #f1f5f9;}\n"
+        + ".bzSt{display:flex;align-items:center;gap:20px;padding:11px 14px;border-top:1px solid #f1f5f9;font-size:12.5px;font-weight:800;color:#475569;}\n"
+        + ".bzSt span{display:flex;align-items:center;gap:6px;}\n"
+        + ".bzSt svg{width:16px;height:16px;color:#0f172a;}\n"        
+        + ".bzCta{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e2e8f0;}\n"
+        + ".bzCta a{display:block;text-align:center;background:#0f172a;color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:15px;border-radius:14px;}\n";
+
+        window.bzBuildMktHTML = function () {
+        var dom = domain();
+        var cards = SEL.map(function (id) { return BYID[id]; }).filter(Boolean).map(cardHTML).join('\n');
+                       
+        var head = '<a class="bzHead" href="' + esc(dom) + '" target="_blank">'
+            + '<span class="bzLogo"><span class="bzMark">'
+            + '<svg class="bzRing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'
+            + '<svg class="bzCrown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h14"/><path d="M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.3l4.28-3.67a.5.5 0 0 1 .8.52l-2.84 10.25a1 1 0 0 1-.95.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.3z"/></svg>'
+            + '</span><span class="bzWord">BeelzeChat</span></span>'
+            + '<span class="bzHeadIcons">' + ICON.users + ICON.bell + '<span class="bzHeadAv">' + ICON.user + '</span></span>'
+            + '</a>';
+        return '<!DOCTYPE html>\n<html>\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>BeelzeChat</title>\n<style>\n'
+            + CSS
+            + '</style>\n</head>\n<body>\n' + head
+                        + '<div class="bzWrap">\n' + cards + '\n</div>\n'
+            + '<div class="bzCta"><a href="' + esc(dom) + '" target="_blank">Visit the website</a></div>\n'
+            + '<scr' + 'ipt>document.addEventListener("click",function(e){if(!e.target.closest("a")){window.open("' + esc(dom) + '","_blank");}});<\/scr' + 'ipt>\n'
+            + '</body>\n</html>';
+    };
+
+    function preview() {
+        if (!SEL.length) { toast('info', 'Nothing selected', 'Tick at least one post first.'); return; }
+        var ov = document.getElementById('bzMkPrevOv');
+        if (!ov) {
+            ov = document.createElement('div');
+            ov.id = 'bzMkPrevOv';
+            ov.innerHTML = '<button type="button" id="bzMkPrevClose"><i data-lucide="x" style="width:18px;height:18px;stroke-width:1;"></i></button><iframe id="bzMkPrevFrame"></iframe>';
+            document.body.appendChild(ov);
+            document.getElementById('bzMkPrevClose').addEventListener('click', function () { ov.style.display = 'none'; });
+        }
+        document.getElementById('bzMkPrevFrame').srcdoc = window.bzBuildMktHTML();
+        ov.style.display = 'block';
+        if (window.lucide) lucide.createIcons();
+    }
+
+    async function copyHtml() {
+        if (!SEL.length) { toast('info', 'Nothing selected', 'Tick at least one post first.'); return; }
+        var html = window.bzBuildMktHTML();
+        try { await navigator.clipboard.writeText(html); }
+        catch (e) {
+            var ta = document.createElement('textarea');
+            ta.value = html; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        toast('success', 'HTML copied', SEL.length + ' post(s) ready to paste into your email creator.');
+    }
+
+    window.bzOpenMktHTML = async function () {
+        var ov = ensureOverlay();
+        ov.style.display = 'flex';
+        if (window.lucide) lucide.createIcons();
+        var list = document.getElementById('bzMkList');
+        list.innerHTML = '<div style="text-align:center;padding:30px;color:#94a3b8;font-size:13px;font-weight:700;">Loading posts...</div>';
+        try {
+            var snap = await db.collection('posts').orderBy('timestamp', 'desc').limit(300).get();
+            ALL = snap.docs.map(function (d) { var o = d.data(); o.id = d.id; BYID[d.id] = o; return o; });
+        } catch (e) {
+            ALL = [];
+            list.innerHTML = '<div style="text-align:center;padding:30px;color:#dc2626;font-size:13px;font-weight:700;">Could not load posts.</div>';
+            return;
+        }
+        try {
+            var us = await db.collection('users').limit(500).get();
+            us.forEach(function (d) { USERS[d.id] = d.data(); });
+        } catch (e) {}
+        if (typeof allUsers !== 'undefined' && allUsers) {
+            Object.keys(allUsers).forEach(function (k) { if (!USERS[k]) USERS[k] = allUsers[k]; });
+        }
+        SEL = SEL.filter(function (id) { return !!BYID[id]; });
+        render();
+    };
+})();
+</script>
+<script>
+/* Video cover: the video stays invisible until it has a real frame,
+   so no grey blurry blob ever shows. */
+(function () {
+        function reveal(v) {
+        var box = v.closest('.bzVid');
+        var poster = box ? box.querySelector('.bzVidPoster') : null;
+        var big = box ? box.querySelector('.bzVidBig') : null;
+        v.style.opacity = '1';
+        v.style.pointerEvents = 'auto';
+        if (poster) poster.style.display = 'none';
+        if (big) { big.style.opacity = '1'; big.style.pointerEvents = 'auto'; }
+    }
+        function arm(v) {
+        if (!v || v.dataset.bzArmed === '1') return;
+        v.dataset.bzArmed = '1';
+        var b = v.closest('.bzVid');
+        var pst = b ? b.querySelector('.bzVidPoster') : null;
+        var bigBtn = b ? b.querySelector('.bzVidBig') : null;
+        if (pst) pst.addEventListener('click', function () { if (bigBtn) bigBtn.click(); });
+        if (v.readyState >= 2 && v.videoWidth) { reveal(v); return; }
+        v.addEventListener('loadeddata', function () { reveal(v); });
+        v.addEventListener('canplay', function () { reveal(v); });
+        v.addEventListener('playing', function () { reveal(v); });
+    }
+    function scan() { document.querySelectorAll('video.bzVidEl').forEach(arm); }
+    document.addEventListener('DOMContentLoaded', scan);
+    var mo = new MutationObserver(scan);
+    if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(scan, 600);
+    setTimeout(scan, 2000);
+})();
+</script>
 </html>
