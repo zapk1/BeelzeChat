@@ -1435,17 +1435,30 @@ label[for="postImagesInput"].upload-btn {
         .bz-mini i, .bz-mini svg { width: 17px; height: 17px; stroke-width: 1 !important; color: #94a3b8; }
         .bz-mini.active { background: #0f172a; }
         .bz-mini.active i, .bz-mini.active svg { color: #fff; }
-        /* ===== Allow pills: icon + a word that says on/off ===== */
+                /* ===== Allow switches: icon + word + sliding knob ===== */
         #commentsToggle, #likesToggle, #allowAllBtn {
-            width: auto !important; height: 38px !important; padding: 0 12px !important;
-            gap: 6px; font-size: 11px !important; font-weight: 800 !important;
+            width: auto !important; height: 34px !important; padding: 0 10px 0 11px !important;
+            gap: 7px; font-size: 11px !important; font-weight: 800 !important;
             letter-spacing: .2px; white-space: nowrap; color: #0f172a;
+            border: 1px solid #e2e8f0 !important; border-radius: 999px !important; background: #f8fafc !important;
         }
-        #commentsToggle.active, #likesToggle.active, #allowAllBtn.active { color: #ffffff; }
-        #commentsToggle::after { content: 'Comments on'; }
-        #commentsToggle:not(.active)::after { content: 'Comments off'; }
-        #likesToggle::after { content: 'Likes on'; }
-        #likesToggle:not(.active)::after { content: 'Likes off'; }
+        #commentsToggle.active, #likesToggle.active, #allowAllBtn.active {
+            color: #0f172a !important; border-color: #0f172a !important; background: #fff !important;
+        }
+        #commentsToggle i, #likesToggle i, #allowAllBtn i,
+        #commentsToggle svg, #likesToggle svg, #allowAllBtn svg {
+            width: 15px !important; height: 15px !important; color: #0f172a !important;
+        }
+        #commentsToggle::before, #likesToggle::before {
+            content: ''; order: 3; flex-shrink: 0; width: 30px; height: 17px; border-radius: 999px;
+            background: #cbd5e1 radial-gradient(circle at 8.5px 50%, #fff 0 5.5px, transparent 6px);
+            transition: background .15s;
+        }
+        #commentsToggle.active::before, #likesToggle.active::before {
+            background: #0f172a radial-gradient(circle at 21.5px 50%, #fff 0 5.5px, transparent 6px);
+        }
+        #commentsToggle::after { content: 'Comments'; }
+        #likesToggle::after { content: 'Likes'; }
         #allowAllBtn::after { content: 'Allow all'; }
         .bz-post-btn {
             flex: 1; padding: 13px; border: none; border-radius: 14px; background: #0f172a;
@@ -6837,33 +6850,32 @@ function loginWelcomeToast(name) {
 function showLoadingScreen(force) {
     const ls = document.getElementById('loadingScreen');
     if (!ls) return;
-    if (window._bzAppReady && !force) return;   // app already on screen — never flash the loader again
+        // Skip only when the loader isn't on screen — a sign-in that just opened it must always restart
+    if (window._bzAppReady && !force && ls.style.display !== 'flex') return;
     ls.style.display = 'flex';
     ls.classList.remove('hide');
     const rb = document.getElementById('realLoadingBar');
     const rp = document.getElementById('realLoadingPct');
     const ipb = document.getElementById('innerPhoneBar');
     const ipt = document.getElementById('innerPhonePct');
-    if (rb) rb.style.width = '0%';
-    if (rp) rp.textContent = '0%';
-    if (ipb) ipb.style.width = '0%';
+    if (rb) rb.style.width = '1%';
+    if (rp) rp.textContent = '1%';
+    if (ipb) ipb.style.width = '1%';
     if (ipt) ipt.textContent = 'Starting…';
     if (window._loadingIv) clearInterval(window._loadingIv);
-    // 100% is ONLY ever written by finishLoading(). Here the bar climbs toward the
-    // last REAL step (setLoadingPct) — never a random run to the end.
-    window._bzLoadCap = 95;
-    let _pct = 0;
+    // Count 1 → the last REAL step (setLoadingPct), slowly and evenly. 100% only in finishLoading.
+    window._bzLoadCap = 5;
+    let _pct = 1;
     window._loadingIv = setInterval(() => {
-        const cap = Math.max(5, Math.min(window._bzLoadCap || 95, 99));
-        // Count up to the cap, then keep crawling to 99 — the bar is NEVER frozen.
-        if (_pct < cap) _pct = Math.min(cap, _pct + Math.max(0.6, (cap - _pct) * 0.06));
-        else if (_pct < 99) _pct = Math.min(99, _pct + 0.04);
+        const cap = Math.max(5, Math.min(window._bzLoadCap || 5, 99));
+        if (_pct < cap) _pct = Math.min(cap, _pct + Math.max(0.25, (cap - _pct) * 0.05));
+        else if (_pct < 99) _pct = Math.min(99, _pct + 0.05);   // never frozen, never jumps
         const v = Math.floor(_pct);
         if (rb) rb.style.width = v + '%';
         if (rp) rp.textContent = v + '%';
         if (ipb) ipb.style.width = v + '%';
         if (ipt) ipt.textContent = 'Loading ' + v + '%';
-    }, 120);
+    }, 140);
     clearTimeout(window._loadingSafety);
     // Safety net only — must never fire on a normal signup.
     window._loadingSafety = setTimeout(() => window.finishLoading && window.finishLoading(), 25000);
@@ -6883,7 +6895,10 @@ window.finishLoading = function() {
     const rp = document.getElementById('realLoadingPct');
     const ipb = document.getElementById('innerPhoneBar');
     const ipt = document.getElementById('innerPhonePct');
-    /* never write 100% here — a loader shown later must not start already full */
+    // Land on a real 100% — the next loader always restarts at 1%, so this can never leak
+    if (rb) rb.style.width = '100%';
+    if (rp) rp.textContent = '100%';
+    if (ipb) ipb.style.width = '100%';
     if (ipt) ipt.textContent = 'Ready!';
         // Only bring the app shell back if nothing else is open — this was what painted the
     // feed and chat list on top of an open chat.
@@ -7859,18 +7874,21 @@ if (auth) {
 
         // Load EVERYTHING before showing app
         // Set up the shell, then SHOW the app immediately — don't wait for the lists
+                window.setLoadingPct(20, 'Setting up your account…');
         await initializeApp();
         document.getElementById('app').classList.add('active');
         updateProfileButton();
         if (typeof bzStripGuestProfile === 'function') bzStripGuestProfile();
 
-        // Load the lists in the background
+                // Load the lists in the background — the bar follows the real database work
+        window.setLoadingPct(40, 'Loading people, posts and chats…');
         await Promise.all([
             loadAllUsers(),
             loadAllPosts(),
             loadChats(),
             loadGroups()
         ]);
+        window.setLoadingPct(95, 'Almost ready…');
         document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
         document.querySelector('.nav-item[data-tab="stories"]')?.classList.add('active');
         ['messagesTab','usersTab','groupsTab'].forEach(t => document.getElementById(t).classList.add('hidden'));
@@ -9898,6 +9916,8 @@ async function loadAllPosts() {
     _recentDone = false;
     _olderPool = [];
     _olderServed = 0;
+    _topPool = null;
+    _topServed = 0;
 
     localStorage.setItem('lastSeenPost', Date.now().toString());
     const nb = document.getElementById('newPostsBtn'); if (nb) nb.style.display = 'none';
@@ -9930,7 +9950,7 @@ async function _loadOlderPool() {
 }
 
 // ===== TOP POSTS — ticked "stay at top": always first, random rotation, any age =====
-let _topPool = null, _topLoadedOnce = false;
+let _topPool = null, _topServed = 0;
 const BZ_ROTATE_MS = 5 * 24 * 60 * 60 * 1000;
 function bzIsPinned(p) { return !!(p && (p.pinTop === true || p.pinTop === 'true')); }
 async function _loadTopPool() {
@@ -9955,15 +9975,18 @@ async function loadMorePosts() {
         let batch = [];   // post objects to render this round (max POSTS_PAGE_SIZE)
 
                 // PHASE 0 — TOP POSTS (ticked "stay at top"): load first, in a random rotation, whatever their age
-        if (!_topLoadedOnce) {
-            _topLoadedOnce = true;
+                if (_topPool === null) {
             await _loadTopPool();
             if (myEpoch !== _postsEpoch) { _postsLoading = false; return; }
-            batch = _topPool.slice(0, POSTS_PAGE_SIZE);
+        }
+        const _topLeft = _topServed < _topPool.length;
+        if (_topLeft) {
+            batch = _topPool.slice(_topServed, _topServed + POSTS_PAGE_SIZE);
+            _topServed += batch.length;
         }
 
         // PHASE 1 — recent posts (last 5 days), newest first, paginated by cursor
-        if (!_recentDone) {
+                if (!_recentDone && !_topLeft) {
             const oneDayAgo = Date.now() - BZ_ROTATE_MS;
             let q = db.collection('posts').where('timestamp', '>=', oneDayAgo).orderBy('timestamp', 'desc').limit(POSTS_PAGE_SIZE);
             if (_postsLastDoc) q = q.startAfter(_postsLastDoc);
@@ -9979,7 +10002,7 @@ async function loadMorePosts() {
         }
 
         // PHASE 2 — older posts, served randomly from the shuffled pool (no duplicates)
-        if (_recentDone && batch.length < POSTS_PAGE_SIZE) {
+                if (_recentDone && !_topLeft && batch.length < POSTS_PAGE_SIZE) {
             if (_olderPool.length === 0) await _loadOlderPool();
             if (myEpoch !== _postsEpoch) { _postsLoading = false; return; }
             while (batch.length < POSTS_PAGE_SIZE && _olderServed < _olderPool.length) {
@@ -17940,9 +17963,11 @@ window.bzSharesEmailUs = function () {
 })();
 </script>
 <style>
-.bz-opt{display:flex;align-items:center;gap:5px;padding:0 10px;height:32px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font-size:11px;font-weight:800;cursor:pointer;}
-.bz-opt.active{background:#0f172a;border-color:#0f172a;color:#fff;}
-.bz-opt i,.bz-opt svg{stroke-width:1 !important;}
+.bz-opt{display:flex;align-items:center;gap:7px;padding:0 10px 0 11px;height:34px;border:1px solid #e2e8f0;border-radius:999px;background:#f8fafc;color:#0f172a;font-size:11px;font-weight:800;cursor:pointer;}
+.bz-opt.active{border-color:#0f172a;background:#fff;color:#0f172a;}
+.bz-opt i,.bz-opt svg{stroke-width:1 !important;width:15px;height:15px;color:#0f172a;}
+.bz-opt::after{content:'';flex-shrink:0;width:30px;height:17px;border-radius:999px;background:#cbd5e1 radial-gradient(circle at 8.5px 50%, #fff 0 5.5px, transparent 6px);transition:background .15s;}
+.bz-opt.active::after{background:#0f172a radial-gradient(circle at 21.5px 50%, #fff 0 5.5px, transparent 6px);}
 </style>
 <script>
 (function () {
